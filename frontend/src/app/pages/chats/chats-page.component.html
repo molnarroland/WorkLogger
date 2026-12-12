@@ -61,8 +61,7 @@
       <div class="list" snSelectable [multiple]="false" [(selection)]="selection" [attr.aria-label]="'pane.chats' | t">
         @for (g of byDay(); track g.day) {
           <div class="day-head small sn-text-muted tabular" role="presentation">
-            <span class="section-title">{{ g.title }}</span
-            ><span>{{ g.seconds | duration }}</span>
+            <span class="section-title">{{ g.title }}</span><span>{{ g.seconds | duration }}</span>
           </div>
           @for (c of g.chats; track c.id) {
             <div

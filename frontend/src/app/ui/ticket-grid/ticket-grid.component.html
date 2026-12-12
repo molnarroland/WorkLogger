@@ -4,8 +4,7 @@
       <th scope="col" class="ticket">{{ 'ticket.ticket' | t }}</th>
       @for (c of columns(); track c.day) {
         <th scope="col" class="day tabular" [class.monday]="c.monday" [title]="c.title">
-          <span aria-hidden="true">{{ c.number }}</span
-          ><span class="sr-only">{{ c.title }}</span>
+          <span aria-hidden="true">{{ c.number }}</span><span class="sr-only">{{ c.title }}</span>
         </th>
       }
       <th scope="col" class="sum">{{ 'ticket.toLog' | t }}</th>
