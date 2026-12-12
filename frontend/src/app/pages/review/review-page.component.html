@@ -149,9 +149,11 @@
                   <td hlmTd>
                     <span class="issue-key" [class.missing]="!w.issueKey">{{ w.issueKey ?? ('issue.none' | t) }}</span>
                   </td>
-                  <td hlmTd class="half truncate" [title]="w.comment">
+                  <td hlmTd class="half truncate" [title]="w.needsComment ? w.tempoText : w.comment">
                     @if (w.comment) {
                       {{ w.comment }}
+                    } @else if (w.needsComment && w.tempoText) {
+                      <span class="sn-text-muted">{{ w.tempoText }}</span>
                     } @else {
                       <span class="sn-text-muted">—</span>
                     }

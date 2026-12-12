@@ -77,7 +77,6 @@ export class WailsApi implements Api {
   setIssue = (ids: number[], issueKey: string) => Go.SetIssue(ids, issueKey);
   setEntered = (ids: number[], entered: boolean) => Go.SetEntered(ids, entered);
   setComment = (ids: number[], comment: string) => Go.SetComment(ids, comment);
-  useDescriptionsAsComments = (day: string) => Go.UseDescriptionsAsComments(day);
 
   saveSettings = async (s: SettingsDto) =>
     (await Go.SaveSettings(s as unknown as GoSettings)) as unknown as SettingsDto;

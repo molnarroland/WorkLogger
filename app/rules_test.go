@@ -80,27 +80,37 @@ func TestRulesTheBackendEnforces(t *testing.T) {
 	})
 }
 
-func TestUseDescriptionsAsComments(t *testing.T) {
+func TestReviewedTakesTheDescriptionAsTheComment(t *testing.T) {
 	s, _ := newService(t)
 	day := "2026-03-03"
-	ins := func(desc, comment string, st core.Status) int64 {
-		id, err := s.Store.InsertWorklog(core.Worklog{Day: day, Start: ts.At(day, "09:00"), Duration: 600, Source: core.SourceManual, Status: st, Description: desc, Comment: comment})
+	ins := func(desc, comment string) int64 {
+		id, err := s.Store.InsertWorklog(core.Worklog{Day: day, Start: ts.At(day, "09:00"), Duration: 600, Source: core.SourceManual, Status: core.StatusDraft, Description: desc, Comment: comment})
 		must(t, err)
 		return id
 	}
-	plain := ins("Fix rounding", "", core.StatusDraft)
-	kept := ins("Generated", "My own words", core.StatusDraft)
-	blank := ins("  ", "", core.StatusDraft)
-	must(t, s.UseDescriptionsAsComments(day))
-	for id, want := range map[int64]string{plain: "Fix rounding", kept: "My own words", blank: ""} {
-		w, err := s.one(id)
-		must(t, err)
-		if w.Comment != want {
-			t.Errorf("%d: comment %q, want %q", id, w.Comment, want)
+	plain := ins(" Fix rounding ", "")
+	kept := ins("Generated", "My own words")
+	blank := ins("  ", "")
+	check := func(when string, status core.Status, want map[int64]string) {
+		t.Helper()
+		for id, comment := range want {
+			w, err := s.one(id)
+			must(t, err)
+			if w.Comment != comment || w.Status != status {
+				t.Errorf("%s: %d is %s with comment %q, want %s with %q", when, id, w.Status, w.Comment, status, comment)
+			}
 		}
 	}
+	if err := s.SetStatus([]int64{plain, kept, blank}, "reviewed"); err == nil {
+		t.Error("an entry with neither a comment nor a description was marked reviewed")
+	}
+	check("refused", core.StatusDraft, map[int64]string{plain: "", kept: "My own words", blank: ""})
+	must(t, s.SetStatus([]int64{plain, blank}, "draft"))
+	check("back to draft", core.StatusDraft, map[int64]string{plain: "", blank: ""})
+	must(t, s.SetStatus([]int64{plain, kept}, "reviewed"))
+	check("reviewed", core.StatusReviewed, map[int64]string{plain: "Fix rounding", kept: "My own words"})
 	if w, _ := s.one(plain); !w.Locked {
-		t.Error("an entry given a comment locks")
+		t.Error("a reviewed entry locks")
 	}
 }
 

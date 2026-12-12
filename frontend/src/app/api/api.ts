@@ -879,8 +879,6 @@ export interface Api {
   setIssue(ids: number[], issueKey: string): Promise<void>;
   /** The same comment for Tempo on several entries (they lock). */
   setComment(ids: number[], comment: string): Promise<void>;
-  /** Each of the day's drafts without a comment gets its own description as the comment. */
-  useDescriptionsAsComments(day: string): Promise<void>;
   /** By ticket: ticked = typed into Tempo by hand (exported, locked); unticked goes back to reviewed. */
   setEntered(ids: number[], entered: boolean): Promise<void>;
 

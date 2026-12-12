@@ -294,7 +294,6 @@ export class ShellStore {
   setIssue = (ids: number[], key: string) => this.edit(() => this.api.setIssue(ids, key));
   setComment = (ids: number[], comment: string) => this.edit(() => this.api.setComment(ids, comment));
   logMeeting = (id: string) => this.edit(() => this.api.logMeeting(id));
-  useDescriptionsAsComments = (day: string) => this.edit(() => this.api.useDescriptionsAsComments(day));
   setEntered = (ids: number[], entered: boolean) => this.edit(() => this.api.setEntered(ids, entered));
 
   private async edit(op: () => Promise<unknown>) {

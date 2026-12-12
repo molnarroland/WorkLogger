@@ -19,8 +19,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   entry made from it. The details panel opens when you click an entry.
 - **A bar at the bottom of the day** always has the next step: add the missing ticket, mark reviewed, send the day,
   next day.
-- **A draft's comment for Tempo starts as its description**. Marking the day or the entry reviewed saves it as it shows,
-  so Use the descriptions is gone.
+- **A draft's comment for Tempo starts as its description**. Marking it reviewed saves it as it shows, on Days, on
+  Review (one entry or many) and in the details panel, so Use the descriptions is gone.
 - **Log in Tempo shows the month as a grid**: a row per ticket, a column per day, with the hours still to log or a tick
   for what is in Tempo. The picked ticket's days, to copy and tick off, are under it.
 

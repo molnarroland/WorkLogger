@@ -599,24 +599,21 @@ export class FakeApi implements Api {
   }
 
   async setStatus(ids: number[], status: Status) {
-    const missing = this.each(ids).filter((w) => w.status === 'draft' && !w.comment.trim()).length;
+    const missing = this.each(ids).filter((w) => w.needsComment && !w.tempoText.trim()).length;
     if (status === 'reviewed' && missing)
       throw new Error(
         `${missing} of the entries have no comment for Tempo yet. Write them before marking them reviewed.`,
       );
-    for (const w of this.each(ids)) if (w.status !== 'exported') Object.assign(w, { status, locked: true });
+    for (const w of this.each(ids)) {
+      if (w.status === 'exported') continue;
+      if (status === 'reviewed' && w.needsComment) w.comment = w.tempoText.trim();
+      Object.assign(w, { status, locked: true });
+    }
   }
 
   async setComment(ids: number[], comment: string) {
     for (const w of this.each(ids))
       if (w.status !== 'exported') Object.assign(w, { comment: comment.trim(), locked: true });
-  }
-
-  async useDescriptionsAsComments(day: string) {
-    for (const m of this.months.values())
-      for (const w of m.worklogs)
-        if (w.day === day && w.needsComment && w.description.trim())
-          Object.assign(w, { comment: w.description.trim(), locked: true });
   }
 
   async setIssue(ids: number[], issueKey: string) {

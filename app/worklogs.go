@@ -125,30 +125,6 @@ func (s *Service) loadRange(from, to string) (loaded, error) {
 	return out, nil
 }
 
-// UseDescriptionsAsComments gives each of the day's drafts without a Tempo comment its own description as the
-// comment (they lock, like any edit). Drafts without a description stay as they are.
-func (s *Service) UseDescriptionsAsComments(day string) error {
-	if _, ok := s.Days.Parse(day); !ok {
-		return fmt.Errorf("not a day: %q", day)
-	}
-	return s.Store.Tx(func(db *store.Store) error {
-		logs, err := db.WorklogsOn(day)
-		if err != nil {
-			return err
-		}
-		for _, w := range logs {
-			if !view.NeedsComment(w) || strings.TrimSpace(w.Description) == "" {
-				continue
-			}
-			w.Comment, w.Locked = strings.TrimSpace(w.Description), true
-			if err := db.UpdateWorklog(w); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
-}
-
 // tempoLogs is what the last RefreshTempo read for the days: your worklogs already in Tempo/Jira. It never
 // goes to the network, so the month and week views stay cheap reads (RELEASE_REVIEW C3).
 func (s *Service) tempoLogs(from, to string) []tempo.Worklog {
@@ -448,8 +424,9 @@ func exported(w core.Worklog) bool { return w.Status == core.StatusExported }
 
 var errNeedsComment = core.Err("worklog.needsComment")
 
-// SetStatus is Review's bulk bar. Entries already in Tempo stay. Reviewed needs every entry to have its comment
-// for Tempo; none is changed when one doesn't.
+// SetStatus marks several entries at once (Days, Review, Month). Entries already in Tempo stay. Reviewed needs a
+// comment for Tempo: an entry without one gets its description, as the screens show it. None is changed when one
+// has neither.
 func (s *Service) SetStatus(ids []int64, status string) error {
 	st := core.Status(status)
 	if st != core.StatusDraft && st != core.StatusReviewed && st != core.StatusExported {
@@ -462,7 +439,7 @@ func (s *Service) SetStatus(ids []int64, status string) error {
 		}
 		missing := 0
 		for _, w := range logs {
-			if !exported(w) && w.Status != core.StatusReviewed && strings.TrimSpace(w.Comment) == "" {
+			if !exported(w) && w.Status != core.StatusReviewed && strings.TrimSpace(w.TempoText()) == "" {
 				missing++
 			}
 		}
@@ -470,7 +447,12 @@ func (s *Service) SetStatus(ids []int64, status string) error {
 			return core.Err("worklog.needComments", "n", missing)
 		}
 	}
-	return s.each(ids, exported, func(w *core.Worklog) { w.Status = st })
+	return s.each(ids, exported, func(w *core.Worklog) {
+		if st == core.StatusReviewed && view.NeedsComment(*w) {
+			w.Comment = strings.TrimSpace(w.TempoText())
+		}
+		w.Status = st
+	})
 }
 
 // SetComment gives several entries the same comment for Tempo (they lock, like any edit). Entries already in

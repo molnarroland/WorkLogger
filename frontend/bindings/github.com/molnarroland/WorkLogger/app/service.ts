@@ -568,8 +568,9 @@ export function SetMeetingSkipped(id: string, skipped: boolean): $CancellablePro
 }
 
 /**
- * SetStatus is Review's bulk bar. Entries already in Tempo stay. Reviewed needs every entry to have its comment
- * for Tempo; none is changed when one doesn't.
+ * SetStatus marks several entries at once (Days, Review, Month). Entries already in Tempo stay. Reviewed needs a
+ * comment for Tempo: an entry without one gets its description, as the screens show it. None is changed when one
+ * has neither.
  */
 export function SetStatus(ids: number[] | null, status: string): $CancellablePromise<void> {
     return $Call.ByID(2736677510, ids, status);
@@ -653,14 +654,6 @@ export function UpdateRepo(r: $models.RepoDTO): $CancellablePromise<void> {
  */
 export function UpdateWorklog($in: $models.WorklogDTO): $CancellablePromise<$models.WorklogDTO> {
     return $Call.ByID(4188969042, $in);
-}
-
-/**
- * UseDescriptionsAsComments gives each of the day's drafts without a Tempo comment its own description as the
- * comment (they lock, like any edit). Drafts without a description stay as they are.
- */
-export function UseDescriptionsAsComments(day: string): $CancellablePromise<void> {
-    return $Call.ByID(246567490, day);
 }
 
 /**

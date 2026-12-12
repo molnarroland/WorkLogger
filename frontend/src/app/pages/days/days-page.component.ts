@@ -252,11 +252,12 @@ export class DaysPageComponent {
     return undefined;
   }
 
-  /** Marks the day's drafts reviewed; a comment left as suggested is saved as it shows, from the description. */
-  private async review() {
-    const ids = this.drafts().map((w) => w.id);
-    if (this.drafts().some((w) => w.needsComment)) await this.store.useDescriptionsAsComments(this.current());
-    await this.store.setStatus(ids, 'reviewed');
+  /** Marks the day's drafts reviewed; the backend saves a comment left as suggested as it shows. */
+  private review() {
+    return this.store.setStatus(
+      this.drafts().map((w) => w.id),
+      'reviewed',
+    );
   }
 
   protected sendQuestion() {
