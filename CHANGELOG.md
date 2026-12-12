@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-12
+
 ### Added
 
 - **Log a missed meeting**: a meeting no entry covers says so on the Days page. Log makes its entry and takes the time
@@ -142,6 +144,7 @@ The first public release.
   - Windows: the 64-bit exe in a zip.
   - Linux: the 64-bit binary, compressed with UPX.
 
+[0.4.0]: https://github.com/molnarroland/WorkLogger/releases/tag/0.4.0
 [0.3.1]: https://github.com/molnarroland/WorkLogger/releases/tag/0.3.1
 [0.3.0]: https://github.com/molnarroland/WorkLogger/releases/tag/0.3.0
 [0.2.1]: https://github.com/molnarroland/WorkLogger/releases/tag/0.2.1
