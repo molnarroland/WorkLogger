@@ -24,17 +24,19 @@ export, git repository) read your data or tokens, or act through the app (send w
 The CI runs `govulncheck` on every push. Release builds use the Go toolchain pinned in `go.mod` (`toolchain`),
 which carries the standard library's security fixes.
 
-Audit of 2026-11-13:
+Audit of 2026-12-12:
 
-- **Go (`govulncheck`):** no vulnerabilities with Go 1.27.4. Go 1.27.1 had 12 known standard-library issues
-  (`net/http`, `crypto/x509`, `crypto/tls`, `mime/multipart`), all fixed in 1.27.4, which `go.mod` now requires.
+- **Go (`govulncheck`):** no vulnerabilities with Go 1.27.5, which `go.mod` requires.
 - **npm, what ships in the app (`npm audit --omit=dev`):** 0 vulnerabilities.
-- **npm, development tools only (`npm audit`):** 20 advisories (18 moderate, 2 high), none in the app bundle:
-  - `minimatch` (moderate, denial of service by crafted glob patterns), through ESLint, typescript-eslint, Nx and
-    ts-morph. npm's suggested fixes are major-version downgrades of ESLint and typescript-eslint. These tools only
-    match globs from this repository's own configuration.
-  - `zod` (high, memory exhaustion validating oversized input), through `@spartan-ng/cli`, the component generator.
-    No fixed version is available for its dependency range. It only validates the generator's own options.
+- **npm, development tools only (`npm audit`):** 17 entries (6 low, 7 moderate, 4 high), none in the app bundle. They
+  come from five packages:
+  - `minimatch` (moderate, denial of service by crafted glob patterns), through Nx and ts-morph. These tools only match
+    globs from this repository's own configuration.
+  - `zod` (high, memory exhaustion validating oversized input) and `css-what` (moderate), through `@spartan-ng/cli`, the
+    component generator. No fixed version is available for its dependency range. It only reads its own options and this
+    repository's templates.
+  - `http-proxy-middleware` (high, a remote crash of a proxying dev server) and `terser` (moderate, source maps), through
+    `@angular-devkit/build-angular`. The project builds and serves with `@angular/build`, so neither runs.
 
   Recorded rather than forced: overriding them would put the tools on major versions they don't support. To be
-  revisited when ESLint, Nx and `@spartan-ng/cli` move to fixed versions.
+  revisited when Nx and `@spartan-ng/cli` move to fixed versions.

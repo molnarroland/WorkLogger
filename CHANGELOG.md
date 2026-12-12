@@ -27,6 +27,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   Review (one entry or many) and in the details panel, so Use the descriptions is gone.
 - **Log in Tempo shows the month as a grid**: a row per ticket, a column per day, with the hours still to log or a tick
   for what is in Tempo. The picked ticket's days, to copy and tick off, are under it.
+- **Easier to read**: Spartan Native 0.2.2 gives muted, accent and red text more contrast, most visibly in dark mode.
+- Updated Angular, SQLite, Go and the other libraries to their latest versions.
 
 ## [0.3.1] - 2026-11-25
 
