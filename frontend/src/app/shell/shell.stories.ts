@@ -135,8 +135,13 @@ export const SmokeUnlockCollectReviewSend: Story = {
     await userEvent.click(canvas.getByRole('link', { name: /^Days/ }));
     const day = () => canvas.findByRole('heading', { level: 2, name: /October \d+/ }, { timeout: 5000 });
     const goTo26 = async () => {
-      for (let i = 0; i < 5 && !/October 26/.test((await day()).textContent ?? ''); i++)
+      for (let i = 0; i < 5; i++) {
+        const title = (await day()).textContent;
+        if (/October 26/.test(title ?? '')) break;
         await userEvent.click(canvas.getByRole('button', { name: 'Previous day' }));
+        // The page moves on its own time: another click before it has would skip a day.
+        await waitFor(async () => expect((await day()).textContent).not.toBe(title));
+      }
       await expect(await day()).toHaveTextContent(/October 26/);
     };
     await goTo26();
