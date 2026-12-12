@@ -5,7 +5,8 @@ import { parseDay } from '../../shared/worklogs';
 import { DayCardComponent, type DropEvent } from '../day-card/day-card.component';
 
 /**
- * Seven columns, Monday first, the weekend's narrow unless it has work or should have some; the weeks share the height the window has left.
+ * Seven columns, Monday first, the weekend's narrow unless it has work or should have some. The weeks share the height
+ * the window has left; one with only such a weekend or the neighbouring months' days in it stays low.
  * `weeks` is the month's grid as the backend lays it out (MonthDto.weeks).
  */
 @Component({
@@ -42,6 +43,12 @@ export class MonthGridComponent {
   protected readonly columns = computed(() =>
     this.narrow()
       .map((n) => (n ? '2.5rem' : 'minmax(0, 1fr)'))
+      .join(' '),
+  );
+  protected readonly rows = computed(() =>
+    this.weeks()
+      .map((week) => week.some((day, i) => !this.narrow()[i] && this.days().has(day)))
+      .map((full) => (full ? 'minmax(5.25rem, auto)' : '2.25rem'))
       .join(' '),
   );
   protected readonly weekdays = computed(() => {

@@ -3,11 +3,7 @@
     <span>{{ name }}</span>
   }
 </div>
-<div
-  class="grid"
-  [style.grid-template-columns]="columns()"
-  [style.grid-template-rows]="'repeat(' + weeks().length + ', minmax(5.5rem, auto))'"
->
+<div class="grid" [style.grid-template-columns]="columns()" [style.grid-template-rows]="rows()">
   @for (week of weeks(); track $index) {
     @for (day of week; track day) {
       <wl-day-card

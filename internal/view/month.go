@@ -279,7 +279,11 @@ func monthGroups(days []Day, entries []Entry) []MonthGroup {
 		}
 	}
 	groups := []MonthGroup{
-		{Kind: GroupInTempo}, {Kind: GroupReady}, {Kind: GroupDrafts}, {Kind: GroupNoTicket}, {Kind: GroupToFill},
+		{Kind: GroupInTempo},
+		{Kind: GroupReady},
+		{Kind: GroupDrafts},
+		{Kind: GroupNoTicket},
+		{Kind: GroupToFill},
 		{Kind: GroupUpcoming},
 	}
 	for _, d := range days {

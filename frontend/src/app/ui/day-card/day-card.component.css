@@ -5,7 +5,7 @@
 :host {
   position: relative;
   display: block;
-  min-block-size: 3.5rem;
+  min-block-size: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--state, var(--sn-color-border)) 45%, transparent);
   border-radius: var(--sn-radius-surface);

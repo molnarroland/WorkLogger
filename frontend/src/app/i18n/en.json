@@ -986,7 +986,7 @@
     "one": "Sources: {n} setup step left",
     "other": "Sources: {n} setup steps left"
   },
-  "side.month": "Month",
+  "side.month": "Finish the month",
   "side.sources": "Where your time comes from",
   "side.calendar": "Your calendar",
   "side.setUp": "Set up",
