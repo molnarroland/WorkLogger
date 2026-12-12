@@ -126,3 +126,54 @@ func TestSetDurationParsesWhatWasTyped(t *testing.T) {
 		t.Error("accepted")
 	}
 }
+
+func TestLogMeeting(t *testing.T) {
+	s, _ := newService(t)
+	day := "2026-03-03"
+	must(t, s.update(func(st *core.Settings) {
+		st.Modules = append(st.Modules, core.ModuleCalendar)
+		st.MeetingRules = []core.MeetingRule{{ID: "m", Contains: "planning", IssueKey: "TEAM-7"}}
+	}))
+	start, end := s.Days.Bounds(day)
+	must(t, s.Store.SyncMeetings(start, end, map[string]bool{"c": true}, map[string]bool{"c": true}, []core.Meeting{
+		{ID: "plan", CalendarID: "c", Title: "Sprint planning", Start: ts.At(day, "09:15"), End: ts.At(day, "10:15")},
+		{ID: "off", CalendarID: "c", Title: "Optional", Start: ts.At(day, "12:00"), End: ts.At(day, "12:30"), Skipped: true},
+	}))
+	work, err := s.Store.InsertWorklog(core.Worklog{Day: day, Start: ts.At(day, "09:15"), Duration: 4 * 3600, Source: core.SourceGit, Status: core.StatusDraft})
+	must(t, err)
+	unlogged := func() map[string]bool {
+		got, err := s.Meetings(day, day)
+		must(t, err)
+		out := map[string]bool{}
+		for _, m := range got.Meetings {
+			out[m.ID] = m.Unlogged
+		}
+		return out
+	}
+	if u := unlogged(); !u["plan"] || u["off"] {
+		t.Errorf("before: %v", u)
+	}
+	// Logging it twice makes one entry and takes its time once.
+	must(t, s.LogMeeting("plan"))
+	must(t, s.LogMeeting("plan"))
+	if u := unlogged(); u["plan"] {
+		t.Errorf("after: %v", u)
+	}
+	logs, err := s.Store.WorklogsOn(day)
+	must(t, err)
+	if len(logs) != 2 || core.TotalDuration(logs) != 4*3600 {
+		t.Fatalf("%d entries, %d seconds", len(logs), core.TotalDuration(logs))
+	}
+	for _, w := range logs {
+		if w.ID == work {
+			if w.Duration != 3*3600 || !w.Start.Equal(ts.At(day, "10:15")) {
+				t.Errorf("work: %+v", w)
+			}
+		} else if str(w.IssueKey) != "TEAM-7" || !w.Locked || w.Status != core.StatusDraft {
+			t.Errorf("meeting: %+v", w)
+		}
+	}
+	if err := s.LogMeeting("gone"); err == nil {
+		t.Error("a missing meeting is logged")
+	}
+}

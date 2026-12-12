@@ -115,6 +115,7 @@ export class WailsApi implements Api {
 
   meetings = async (from: string, to: string) => (await Go.Meetings(from, to)) as unknown as MeetingsDto;
   setMeetingSkipped = (id: string, skipped: boolean) => Go.SetMeetingSkipped(id, skipped);
+  logMeeting = (id: string) => Go.LogMeeting(id);
   calendarStatus = () => Go.CalendarStatus();
   connectGoogle = () => Go.ConnectGoogle();
   disconnectGoogle = () => Go.DisconnectGoogle();

@@ -11,6 +11,8 @@ type MeetingRow struct {
 	core.Meeting
 	IssueKey         *string
 	SkippedByKeyword bool
+	// Unlogged: it took place, it counts, and no entry covers it.
+	Unlogged bool
 }
 
 // Suggestion is the most frequent untagged meeting title, worth a rule.

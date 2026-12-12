@@ -302,6 +302,14 @@ export function LogChat(id: string, issueKey: string): $CancellablePromise<void>
 }
 
 /**
+ * LogMeeting makes the entry a meeting should have had, taking its time out of the estimated work it overlaps so the
+ * day still adds up to the same (core.SplitOut). Does nothing when an entry already covers the meeting.
+ */
+export function LogMeeting(id: string): $CancellablePromise<void> {
+    return $Call.ByID(2707306403, id);
+}
+
+/**
  * Meetings is the meetings starting on the days, with the issue the rules give each, and the untagged title
  * worth a rule.
  */

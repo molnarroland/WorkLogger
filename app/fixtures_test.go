@@ -151,12 +151,13 @@ func buildStoryData() storyData {
 	} {
 		d.Setup[name] = setupDTOs(view.SetupSteps(s))
 	}
+	_, sampleLogs := storySample(false)
 	for _, m := range []string{"2026-09", "2026-10", "2026-11"} {
 		d.Months[m] = storyMonth(m, false)
 		d.EmptyMonths[m] = storyMonth(m, true)
 		sessions, records := ts.SampleSessions(m)
 		d.Sessions[m] = sessionsDTO(view.SessionDays(sessions, sessionRecords(records, ts.Days)), ts.Days)
-		d.Meetings[m] = meetingsDTO(meetingRows(storyBuilder, ts.SampleMeetings(m)), ts.Days)
+		d.Meetings[m] = meetingsDTO(meetingRows(storyBuilder, ts.SampleMeetings(m), sampleLogs, nil, storyToday), ts.Days)
 		d.Chats[m] = chatsDTO(storyChats(m))
 		for _, week := range view.WeeksOfMonth(ts.Days, m) {
 			d.Weeks[week[0]] = storyWeek(week[0], false)

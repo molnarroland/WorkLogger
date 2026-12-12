@@ -1,0 +1,197 @@
+/* Layout, the entry surface from theme tokens, orange for "needs a ticket". */
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Time, what happened, what goes to Tempo. */
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  padding-block: 0.625rem;
+}
+
+.rows .row {
+  border-block-start: 1px solid var(--sn-color-stroke);
+}
+
+.heads {
+  padding-block: 0 0.375rem;
+}
+
+.time {
+  padding-block-start: 0.5rem;
+}
+
+.happened {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  padding-block-start: 0.5rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  max-inline-size: 100%;
+}
+
+.item.skipped .title {
+  text-decoration: line-through;
+}
+
+.item-head,
+.facts,
+.unlogged,
+.unlogged .needs-ticket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.375rem;
+}
+
+/* The open button is taller than its line; the line keeps the text's height. */
+.item-head button {
+  margin-block: -0.375rem;
+}
+
+.unlogged {
+  gap: 0.25rem 0.5rem;
+  margin-block-start: 0.25rem;
+}
+
+.chip {
+  padding: 0.0625rem 0.375rem;
+  border: 0;
+  border-radius: var(--sn-radius-control);
+  background: var(--sn-color-secondary);
+  color: var(--sn-color-secondary-fg);
+  font-size: var(--sn-font-size-small);
+  cursor: pointer;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--sn-color-ring);
+  outline-offset: 1px;
+}
+
+/* hlmBtn link, in line with the text above it. */
+.commits {
+  padding-inline: 0;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sn-color-stroke);
+  border-radius: var(--sn-list-item-radius, 0.5rem);
+  background: var(--sn-color-surface);
+}
+
+.entry.missing {
+  border-color: var(--wl-needs-ticket);
+  background: color-mix(in srgb, var(--wl-needs-ticket) 10%, var(--sn-color-surface));
+}
+
+.entry.selected {
+  border-color: var(--sn-color-primary);
+  outline: 2px solid var(--sn-color-primary);
+  outline-offset: -1px;
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.swatch {
+  flex: none;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 3px;
+}
+
+/* The entry's heading is the button that selects it: it looks like text. */
+.describe {
+  all: unset;
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.describe:hover .what {
+  text-decoration: underline;
+}
+
+.describe:focus-visible {
+  outline: 2px solid var(--sn-color-ring);
+}
+
+.what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duration {
+  min-inline-size: 3.5rem;
+  font-weight: var(--sn-font-weight-strong);
+  text-align: end;
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.ticket {
+  flex: 1 1 8rem;
+  inline-size: auto;
+  min-inline-size: 8rem;
+}
+
+.comment {
+  inline-size: 100%;
+}
+
+/* Too narrow for two columns: the entry goes under what happened. */
+@container (max-width: 40rem) {
+  .row {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+  .heads {
+    display: none;
+  }
+  .entry {
+    grid-column: 2;
+  }
+}
+
+@media (forced-colors: active) {
+  .chip,
+  .swatch {
+    border: 1px solid CanvasText;
+  }
+}

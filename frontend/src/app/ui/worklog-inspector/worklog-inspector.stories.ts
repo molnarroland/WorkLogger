@@ -46,9 +46,21 @@ export const EditDuration: Story = {
 };
 export const WritesTheComment: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.type(canvas.getByLabelText('Comment for Tempo'), 'Offline mode fix');
+    const field = canvas.getByLabelText('Comment for Tempo');
+    await expect(field).toHaveValue(git.description); // what Tempo gets until you write your own
+    await userEvent.clear(field);
+    await userEvent.type(field, 'Offline mode fix');
     await userEvent.tab();
     await expect(args.changed).toHaveBeenCalledWith(expect.objectContaining({ comment: 'Offline mode fix' }));
+  },
+};
+/** Reviewed saves the suggested comment along, since the backend wants one. */
+export const ReviewedTakesTheDescription: Story = {
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByText('Reviewed'));
+    await expect(args.changed).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 'reviewed', comment: git.description }),
+    );
   },
 };
 

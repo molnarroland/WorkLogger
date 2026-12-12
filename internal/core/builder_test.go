@@ -523,3 +523,41 @@ func TestEmailThreads(t *testing.T) {
 		t.Error("ref")
 	}
 }
+
+func TestSplitOut(t *testing.T) {
+	day := "2026-03-03"
+	meeting := core.Worklog{Day: day, Start: ts.At(day, "10:00"), Duration: 3600, Source: core.SourceMeeting}
+	entry := func(id int64, hm string, seconds int, source core.Source, status core.Status) core.Worklog {
+		return core.Worklog{ID: id, Day: day, Start: ts.At(day, hm), Duration: seconds, Source: source, Status: status}
+	}
+	cases := []struct {
+		name  string
+		logs  []core.Worklog
+		start string // of the first changed entry; "" when nothing changes
+		want  []int  // the changed entries' durations
+	}{
+		{"work that starts with the meeting moves to its end", []core.Worklog{entry(1, "10:00", 4*3600, core.SourceGit, core.StatusDraft)}, "11:00", []int{3 * 3600}},
+		{"work around the meeting only gets shorter", []core.Worklog{entry(1, "09:00", 4*3600, core.SourceGit, core.StatusDraft)}, "09:00", []int{3 * 3600}},
+		{"work keeps its minimum", []core.Worklog{entry(1, "09:30", 3600, core.SourceManual, core.StatusDraft)}, "09:30", []int{g}},
+		{"the rest comes from the next", []core.Worklog{entry(1, "09:30", 2700, core.SourceGit, core.StatusDraft), entry(2, "10:15", 7200, core.SourceJira, core.StatusReviewed)}, "09:30", []int{g, 7200 - 1800}},
+		{"work elsewhere in the day stays", []core.Worklog{entry(1, "11:00", 3600, core.SourceGit, core.StatusDraft), entry(2, "09:00", 3600, core.SourceGit, core.StatusDraft)}, "", nil},
+		{"meetings, chats and leave have their own time", []core.Worklog{entry(1, "10:00", 7200, core.SourceMeeting, core.StatusDraft), entry(2, "10:00", 7200, core.SourceChat, core.StatusDraft), entry(3, "08:00", 8*3600, core.SourceAbsence, core.StatusDraft)}, "", nil},
+		{"what is in Tempo stays", []core.Worklog{entry(1, "09:00", 4*3600, core.SourceGit, core.StatusExported)}, "", nil},
+	}
+	for _, c := range cases {
+		got := core.SplitOut(c.logs, meeting, g)
+		var durations []int
+		for _, w := range got {
+			durations = append(durations, w.Duration)
+			if !w.Locked {
+				t.Errorf("%s: %d isn't locked", c.name, w.ID)
+			}
+		}
+		if !reflect.DeepEqual(durations, c.want) {
+			t.Errorf("%s: got %v, want %v", c.name, durations, c.want)
+		}
+		if len(got) > 0 && !got[0].Start.Equal(ts.At(day, c.start)) {
+			t.Errorf("%s: starts %s, want %s", c.name, got[0].Start, c.start)
+		}
+	}
+}

@@ -216,6 +216,8 @@ export interface MeetingDto {
   skippedByKeyword: boolean;
   /** Issue from the title, a rule or the default; null when none applies. */
   issueKey: string | null;
+  /** It took place, it counts, and no entry covers it (logMeeting makes one). */
+  unlogged: boolean;
 }
 
 /** A range's meetings, and the untagged title worth a rule (null: none comes up twice). */
@@ -921,6 +923,8 @@ export interface Api {
 
   meetings(from: string, to: string): Promise<MeetingsDto>;
   setMeetingSkipped(id: string, skipped: boolean): Promise<void>;
+  /** Makes the entry of an unlogged meeting; its time comes out of the estimated work it overlaps. */
+  logMeeting(id: string): Promise<void>;
   calendarStatus(): Promise<CalendarStatus>;
   /** OAuth loopback + PKCE in the system browser. */
   connectGoogle(): Promise<void>;

@@ -14,12 +14,18 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
   block-size: 100%;
+  min-block-size: 0;
+}
+
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
   min-block-size: 0;
   overflow: auto;
   padding: 0.5rem 1rem 1rem;
-  box-sizing: border-box;
 }
 
 .day-head {
@@ -52,21 +58,17 @@
   margin-inline-start: auto;
 }
 
-.hint {
+/* The day's next step, always in view under the entries. */
+.steps {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
-  margin: 0;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 1rem;
+  border-block-start: 1px solid var(--sn-color-stroke);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.next {
+.message {
   margin-inline-start: auto;
 }
 

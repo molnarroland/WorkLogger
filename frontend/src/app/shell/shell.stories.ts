@@ -131,7 +131,7 @@ export const SmokeUnlockCollectReviewSend: Story = {
     await userEvent.click(await canvas.findByRole('button', { name: 'All' }));
     await expect((await canvas.findAllByRole('row')).length).toBeGreaterThan(1);
 
-    // Send one day by hand: the 26th, its drafts reviewed first (they need their descriptions as comments).
+    // Send one day by hand: the 26th, its drafts reviewed first (their descriptions become the comments).
     await userEvent.click(canvas.getByRole('link', { name: /^Days/ }));
     const day = () => canvas.findByRole('heading', { level: 2, name: /October \d+/ }, { timeout: 5000 });
     const goTo26 = async () => {
@@ -140,10 +140,7 @@ export const SmokeUnlockCollectReviewSend: Story = {
       await expect(await day()).toHaveTextContent(/October 26/);
     };
     await goTo26();
-    await userEvent.click(await canvas.findByRole('button', { name: 'Use the descriptions' }));
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Mark reviewed and go to next' })).toBeEnabled());
-    await userEvent.click(canvas.getByRole('button', { name: 'Mark reviewed and go to next' }));
-    await goTo26();
+    await userEvent.click(await canvas.findByRole('button', { name: 'Mark reviewed' }));
     const send = await canvas.findByRole('button', { name: 'Send day to Tempo' });
     await waitFor(() => expect(send).toBeEnabled());
     await userEvent.click(send);
@@ -171,7 +168,7 @@ export const ShowAnEntrysSource: Story = {
   beforeEach: () => history.replaceState(null, '', location.pathname + location.search),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(await canvas.findByRole('link', { name: /^Days/ }));
-    await userEvent.click(await canvas.findByText('Daily standup', {}, { timeout: 5000 }));
+    await userEvent.click(await canvas.findByRole('button', { name: /^TEAM-12\s+Daily standup$/ }, { timeout: 5000 }));
     await userEvent.click(await canvas.findByRole('button', { name: 'Show in Meetings' }));
     await expect(await canvas.findByRole('heading', { name: 'Meetings' }, { timeout: 5000 })).toBeVisible();
     await expect(await canvas.findByText(/^Only /)).toBeVisible();

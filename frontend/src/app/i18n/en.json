@@ -617,16 +617,10 @@
   "days.noDescription": "No description",
   "days.commentFor": "Tempo comment for {what}",
   "days.commentPlaceholder": "Comment for Tempo…",
-  "days.needComments": {
-    "one": "{n} draft needs a comment for Tempo before it can be reviewed.",
-    "other": "{n} drafts need a comment for Tempo before they can be reviewed."
-  },
-  "days.useDescriptions": "Use the descriptions",
   "days.markReviewed": "Mark reviewed",
   "days.next": "Next day to do",
   "days.send": "Send day to Tempo",
   "days.sendHelp": "Sends this day's reviewed entries to Tempo. What Tempo already has for the day is left out.",
-  "days.sendNeedsReview": "Review every draft of the day before sending it to Tempo.",
   "days.sendQuestion": {
     "one": "Send {n} worklog ({d}) for {day} to Tempo?",
     "other": "Send {n} worklogs ({d}) for {day} to Tempo?"
@@ -637,7 +631,27 @@
   "days.freeTitle": "Nothing expected",
   "days.freeBody": "No work is expected on this day. Add an entry if you worked anyway.",
   "days.happened": "What happened",
-  "days.happenedHelp": "Meetings and chats collected for the day. Click a ticket to use it for the selected entry, or for the entries without one.",
+  "days.toTempo": "What goes to Tempo",
+  "days.details": "Show or hide the details",
+  "days.logTo": "Log {what} to {key}",
+  "days.noEntry": "No entry for it",
+  "days.logMeeting": "Log {d}",
+  "days.logMeetingFor": "Log {d}: {title}",
+  "days.commitsOf": "Commits: {title}",
+  "days.logMeetingHelp": "Makes an entry for the meeting and takes its time from the work it overlaps, so the day's total stays the same.",
+  "days.stepTicket": {
+    "one": "{n} entry needs a ticket",
+    "other": "{n} entries need a ticket"
+  },
+  "days.stepTicketAction": "Add the missing ticket",
+  "days.stepComment": {
+    "one": "{n} draft needs a comment for Tempo",
+    "other": "{n} drafts need a comment for Tempo"
+  },
+  "days.stepCommentAction": "Write the comment",
+  "days.stepReview": "Every entry has a ticket and a comment",
+  "days.stepSend": "Reviewed, ready for Tempo",
+  "days.stepNext": "Nothing left to do on this day",
   "days.meeting": "Meeting",
   "days.chat": "Chat",
   "days.messages": {
@@ -646,7 +660,6 @@
   },
   "days.skipped": "Not logged",
   "days.useTicket": "Use {key}",
-  "days.nothingCollected": "Nothing collected for this day.",
   "week.previous": "Previous week",
   "week.next": "Next week",
   "week.pick": "Go to the week of a day",

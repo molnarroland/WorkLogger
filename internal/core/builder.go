@@ -270,6 +270,50 @@ func (b Builder) Expected(day string, sessions []WorkSession, info *DayRecord) i
 	return 0
 }
 
+// Granularity is the step durations are rounded to, in seconds.
+func (b Builder) Granularity() int { return max(1, b.Settings.GranularityMinutes) * 60 }
+
+// MeetingWorklog is the draft a meeting becomes: its real time slot, its length rounded.
+func (b Builder) MeetingWorklog(m Meeting) Worklog {
+	gran := b.Granularity()
+	return Worklog{
+		Day: b.Days.Key(m.Start), Start: m.Start, Duration: roundTo(m.Duration(), gran, gran), IssueKey: b.MeetingIssue(m),
+		Description: m.Title, Source: SourceMeeting, SourceRef: m.ID, Estimated: m.Duration(), Status: StatusDraft,
+	}
+}
+
+// SplitOut takes the time of entry out of the work it overlaps and returns the entries that changed (locked, like any
+// edit). Only estimated work gives time: meetings, chats and leave have their own, and what is in Tempo stays. Each
+// keeps at least minimum seconds, so when the work is too short the day grows by the rest. Work that starts inside
+// the entry moves to its end; work that starts earlier only gets shorter, as blocks the builder places around
+// meetings do.
+func SplitOut(logs []Worklog, entry Worklog, minimum int) []Worklog {
+	var changed []Worklog
+	left := entry.Duration
+	for _, w := range logs {
+		switch w.Source {
+		case SourceMeeting, SourceChat, SourceAbsence:
+			continue
+		default:
+		}
+		if w.Status == StatusExported || !w.Start.Before(entry.End()) || !w.End().After(entry.Start) {
+			continue
+		}
+		take := min(left, w.Duration-minimum)
+		if take <= 0 {
+			continue
+		}
+		w.Duration -= take
+		left -= take
+		if !w.Start.Before(entry.Start) {
+			w.Start = entry.End()
+		}
+		w.Locked = true
+		changed = append(changed, w)
+	}
+	return changed
+}
+
 type block struct {
 	key      string
 	issue    *string
@@ -321,7 +365,7 @@ func (b Builder) Build(in DayInput) []Worklog {
 	}
 
 	windows, fromSessions := b.WorkWindows(in)
-	gran := max(1, b.Settings.GranularityMinutes) * 60
+	gran := b.Granularity()
 	var out []Worklog
 	if absence != nil {
 		out = append(out, *absence)
@@ -336,10 +380,9 @@ func (b Builder) Build(in DayInput) []Worklog {
 	}
 	sort.SliceStable(meetings, func(i, j int) bool { return meetings[i].Start.Before(meetings[j].Start) })
 	for _, m := range meetings {
-		out = append(out, Worklog{
-			Day: in.Day, Start: m.Start, Duration: roundTo(m.Duration(), gran, gran), IssueKey: b.MeetingIssue(m),
-			Description: m.Title, Source: SourceMeeting, SourceRef: m.ID, Estimated: m.Duration(), Status: StatusDraft,
-		})
+		w := b.MeetingWorklog(m)
+		w.Day = in.Day
+		out = append(out, w)
 	}
 	var busy []Interval
 	for _, m := range meetings {
@@ -583,7 +626,7 @@ const ChatDraftMinSeconds = 15 * 60
 // they show in Review and Totals but need a ticket before they are logged. Shorter chats are logged from the Chats
 // page.
 func (b Builder) chatDrafts(in DayInput, used map[string]bool) []Worklog {
-	gran := max(1, b.Settings.GranularityMinutes) * 60
+	gran := b.Granularity()
 	var out []Worklog
 	for _, c := range in.Chats {
 		active := c.ActiveSeconds()

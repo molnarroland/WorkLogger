@@ -65,8 +65,10 @@ export class WorklogInspectorComponent {
   /** Sent through the Tempo API: only the lock and WorkLogger's own note may change (the backend enforces it). */
   protected readonly sent = computed(() => !this.w().canDelete);
   protected readonly id = computed(() => `wl-${this.w().id}`);
+  /** The comment, or for a draft without one its description, which is saved when the entry is marked reviewed. */
+  protected readonly commentText = computed(() => (this.w().needsComment ? this.w().tempoText : this.w().comment));
   /** Reviewed needs the comment for Tempo. */
-  protected readonly noComment = computed(() => this.w().needsComment);
+  protected readonly noComment = computed(() => this.w().needsComment && !this.commentText().trim());
   /** A meeting with a ticket can make it the rule for its title (the description is the meeting's title). */
   protected readonly meetingRule = computed(() => {
     const w = this.w();
@@ -106,11 +108,12 @@ export class WorklogInspectorComponent {
 
   protected setComment(value: string) {
     const c = value.trim();
-    if (c !== this.w().comment) this.emit({ comment: c });
+    if (c !== this.commentText().trim()) this.emit({ comment: c });
   }
 
   protected setStatus(value: unknown) {
-    if (typeof value === 'string' && value !== this.w().status) this.emit({ status: value as Status });
+    if (typeof value === 'string' && value !== this.w().status)
+      this.emit({ status: value as Status, ...(value === 'reviewed' && { comment: this.commentText() }) });
   }
 
   protected durationText() {

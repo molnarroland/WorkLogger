@@ -617,16 +617,10 @@
   "days.noDescription": "Nincs leírás",
   "days.commentFor": "Tempo-megjegyzés ehhez: {what}",
   "days.commentPlaceholder": "Megjegyzés a Tempóba…",
-  "days.needComments": {
-    "one": "{n} piszkozatnak Tempo-megjegyzés kell, mielőtt átnézettnek jelölöd.",
-    "other": "{n} piszkozatnak Tempo-megjegyzés kell, mielőtt átnézettnek jelölöd."
-  },
-  "days.useDescriptions": "A leírások használata",
   "days.markReviewed": "Átnézve",
   "days.next": "Következő teendő nap",
   "days.send": "Nap küldése a Tempóba",
   "days.sendHelp": "Elküldi a nap átnézett bejegyzéseit a Tempóba. Amit a Tempo már tartalmaz a napra, az kimarad.",
-  "days.sendNeedsReview": "Küldés előtt nézd át a nap összes vázlatát.",
   "days.sendQuestion": {
     "one": "Elküldöd {day} {n} munkanaplóját ({d}) a Tempóba?",
     "other": "Elküldöd {day} {n} munkanaplóját ({d}) a Tempóba?"
@@ -637,7 +631,27 @@
   "days.freeTitle": "Nincs elvárt munkaidő",
   "days.freeBody": "Erre a napra nincs elvárt munka. Ha mégis dolgoztál, adj hozzá bejegyzést.",
   "days.happened": "Mi történt",
-  "days.happenedHelp": "A napra begyűjtött megbeszélések és csevegések. Egy jegyre kattintva a kijelölt bejegyzéshez, vagy a jegy nélküli bejegyzésekhez rendeled.",
+  "days.toTempo": "Ami a Tempóba kerül",
+  "days.details": "Részletek megjelenítése vagy elrejtése",
+  "days.logTo": "{what} rögzítése ide: {key}",
+  "days.noEntry": "Nincs hozzá bejegyzés",
+  "days.logMeeting": "{d} rögzítése",
+  "days.logMeetingFor": "{d} rögzítése: {title}",
+  "days.commitsOf": "Commitok: {title}",
+  "days.logMeetingHelp": "Bejegyzést készít a megbeszéléshez, és az idejét a vele átfedő munkából veszi el, így a nap összege nem változik.",
+  "days.stepTicket": {
+    "one": "{n} bejegyzéshez jegy kell",
+    "other": "{n} bejegyzéshez jegy kell"
+  },
+  "days.stepTicketAction": "A hiányzó jegy megadása",
+  "days.stepComment": {
+    "one": "{n} vázlathoz Tempo-megjegyzés kell",
+    "other": "{n} vázlathoz Tempo-megjegyzés kell"
+  },
+  "days.stepCommentAction": "Megjegyzés írása",
+  "days.stepReview": "Minden bejegyzésnek van jegye és megjegyzése",
+  "days.stepSend": "Átnézve, mehet a Tempóba",
+  "days.stepNext": "Ezen a napon nincs több teendő",
   "days.meeting": "Megbeszélés",
   "days.chat": "Csevegés",
   "days.messages": {
@@ -646,7 +660,6 @@
   },
   "days.skipped": "Nincs rögzítve",
   "days.useTicket": "{key} használata",
-  "days.nothingCollected": "Erre a napra nem gyűlt be semmi.",
   "week.previous": "Előző hét",
   "week.next": "Következő hét",
   "week.pick": "Ugrás egy nap hetére",

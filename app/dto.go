@@ -386,7 +386,7 @@ func meetingsDTO(rows []view.MeetingRow, d core.Days) MeetingsDTO {
 	for _, m := range rows {
 		out.Meetings = append(out.Meetings, MeetingDTO{
 			ID: m.ID, Day: d.Key(m.Start), Title: m.Title, Start: rfc(m.Start), End: rfc(m.End), Seconds: m.Duration(),
-			Skipped: m.Skipped, SkippedByKeyword: m.SkippedByKeyword, IssueKey: m.IssueKey,
+			Skipped: m.Skipped, SkippedByKeyword: m.SkippedByKeyword, IssueKey: m.IssueKey, Unlogged: m.Unlogged,
 		})
 	}
 	if sug := view.MeetingSuggestion(rows); sug != nil {
@@ -458,6 +458,8 @@ type MeetingDTO struct {
 	Skipped          bool    `json:"skipped"`
 	SkippedByKeyword bool    `json:"skippedByKeyword"`
 	IssueKey         *string `json:"issueKey"`
+	// Unlogged: it took place, it counts, and no entry covers it (LogMeeting makes one).
+	Unlogged bool `json:"unlogged"`
 }
 
 type CalendarStatus struct {

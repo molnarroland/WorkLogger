@@ -322,6 +322,15 @@ func (s *Store) Meetings(from, to time.Time) ([]core.Meeting, error) {
 	return s.scanMeetings("start_ts >= ? AND start_ts < ?", unix(from), unix(to))
 }
 
+// Meeting is one stored meeting, nil when there is none with the id.
+func (s *Store) Meeting(id string) (*core.Meeting, error) {
+	list, err := s.scanMeetings("event_id = ?", id)
+	if err != nil || len(list) == 0 {
+		return nil, err
+	}
+	return &list[0], nil
+}
+
 // SyncMeetings stores the events of the given calendars for an interval. Events deleted in the calendar, and events
 // of calendars that are no longer read, are removed. Keeps the "skipped" choice.
 func (s *Store) SyncMeetings(from, to time.Time, calendarIDs, activeCalendarIDs map[string]bool, events []core.Meeting) error {

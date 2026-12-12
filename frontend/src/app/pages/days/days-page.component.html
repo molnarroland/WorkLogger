@@ -18,91 +18,103 @@
 
 <sn-inspector-layout class="layout">
   <section class="main" [attr.aria-labelledby]="'day-title'">
-    <header class="day-head">
-      <span class="dot" [style.background]="color()" aria-hidden="true"></span>
-      <h2 id="day-title" class="day-title">{{ title() }}</h2>
-      @if (info(); as d) {
-        <span class="tabular sn-text-muted">{{
-          'timesheet.loggedOf' | t: { logged: (logged() | duration), expected: (d.expected | duration) }
-        }}</span>
-        <wl-source-bar class="bar" [parts]="parts()" [scale]="d.expected" />
-        @if (d.label) {
-          <span class="small sn-text-muted label">{{ d.label }}</span>
+    <div class="scroll">
+      <header class="day-head">
+        <span class="dot" [style.background]="color()" aria-hidden="true"></span>
+        <h2 id="day-title" class="day-title">{{ title() }}</h2>
+        @if (info(); as d) {
+          <span class="tabular sn-text-muted">{{
+            'timesheet.loggedOf' | t: { logged: (logged() | duration), expected: (d.expected | duration) }
+          }}</span>
+          <wl-source-bar class="bar" [parts]="parts()" [scale]="d.expected" />
+          @if (d.label) {
+            <span class="small sn-text-muted label">{{ d.label }}</span>
+          }
+        }
+      </header>
+
+      @if (logs().length) {
+        <wl-day-timeline
+          [logs]="logs()"
+          [meetings]="evidence.value()?.meetings ?? []"
+          [chats]="evidence.value()?.chats ?? []"
+          [options]="options.value() ?? []"
+          [panes]="store.paneIds()"
+          [canUse]="ticketTargets().length > 0"
+          [(selected)]="selected"
+          (issue)="setIssue($event)"
+          (comment)="setComment($event)"
+          (chooseIssue)="sheets.chooseIssue($event)"
+          (showCommits)="sheets.showCommits($event)"
+          (use)="useTicket($event)"
+          (logMeeting)="store.logMeeting($event)"
+          (open)="open($event)"
+        />
+      } @else {
+        <sn-status-page
+          class="fill"
+          icon="phosphorCalendarX"
+          [title]="
+            (info()?.expected ? 'days.emptyTitle' : 'days.freeTitle') | t: { d: (info()?.expected ?? 0 | duration) }
+          "
+          [description]="(info()?.expected ? 'days.emptyBody' : 'days.freeBody') | t"
+        >
+          <button hlmBtn type="button" [disabled]="store.busy()" (click)="store.run('collect')">
+            {{ 'toolbar.collect' | t }}
+          </button>
+          <button hlmBtn variant="outline" type="button" (click)="store.addWorklog(current())">
+            {{ 'day.addEntry' | t }}
+          </button>
+        </sn-status-page>
+        @if (evidence.value()?.meetings?.length || evidence.value()?.chats?.length) {
+          <wl-day-timeline
+            [logs]="[]"
+            [meetings]="evidence.value()?.meetings ?? []"
+            [chats]="evidence.value()?.chats ?? []"
+            [panes]="store.paneIds()"
+            (logMeeting)="store.logMeeting($event)"
+            (open)="open($event)"
+          />
         }
       }
-    </header>
+    </div>
 
     @if (logs().length) {
-      <wl-day-entries
-        [logs]="logs()"
-        [(selected)]="selected"
-        (issue)="setIssue($event)"
-        (comment)="setComment($event)"
-      />
-
-      @if (noComment().length) {
-        <p class="hint small" role="status">
-          {{ 'days.needComments' | t: { n: noComment().length } }}
-          <button hlmBtn variant="link" size="xs" type="button" (click)="useDescriptions()">
-            {{ 'days.useDescriptions' | t }}
-          </button>
-        </p>
-      }
-
-      <div class="actions">
+      <div class="steps">
         <button hlmBtn variant="outline" size="sm" type="button" (click)="store.addWorklog(current())">
           <ng-icon name="phosphorPlus" aria-hidden="true" /> {{ 'day.addEntry' | t }}
         </button>
-        @switch (mainAction()) {
-          @case ('review') {
-            <button
-              hlmBtn
-              size="sm"
-              type="button"
-              class="next"
-              [disabled]="noComment().length > 0"
-              [title]="'days.sendNeedsReview' | t"
-              (click)="main()"
-            >
-              <ng-icon name="phosphorCheck" aria-hidden="true" /> {{ 'days.markReviewed' | t }}
-            </button>
+        <span class="message sn-text-muted" role="status">
+          @switch (step()) {
+            @case ('ticket') {
+              {{ 'days.stepTicket' | t: { n: missing().length } }}
+            }
+            @case ('comment') {
+              {{ 'days.stepComment' | t: { n: noComment().length } }}
+            }
+            @case ('review') {
+              {{ 'days.stepReview' | t }}
+            }
+            @case ('send') {
+              {{ 'days.stepSend' | t }}
+            }
+            @case ('next') {
+              {{ 'days.stepNext' | t }}
+            }
           }
-          @case ('send') {
-            <button
-              hlmBtn
-              size="sm"
-              type="button"
-              class="next"
-              [disabled]="!canSend()"
-              [title]="'days.sendHelp' | t"
-              (click)="main()"
-            >
-              <ng-icon name="phosphorPaperPlaneTilt" aria-hidden="true" /> {{ 'days.send' | t }}
-            </button>
-          }
-          @default {
-            <button hlmBtn variant="outline" size="sm" type="button" class="next" [disabled]="!next()" (click)="main()">
-              <ng-icon name="phosphorArrowRight" aria-hidden="true" /> {{ 'days.next' | t }}
-            </button>
-          }
-        }
+        </span>
+        <button
+          hlmBtn
+          size="sm"
+          type="button"
+          [variant]="step() === 'next' ? 'outline' : 'default'"
+          [disabled]="(step() === 'send' && !canSend()) || (step() === 'next' && !next())"
+          [title]="step() === 'send' ? ('days.sendHelp' | t) : ''"
+          (click)="act()"
+        >
+          <ng-icon [name]="stepIcon[step()]" aria-hidden="true" /> {{ stepLabel[step()] | t }}
+        </button>
       </div>
-    } @else {
-      <sn-status-page
-        class="fill"
-        icon="phosphorCalendarX"
-        [title]="
-          (info()?.expected ? 'days.emptyTitle' : 'days.freeTitle') | t: { d: (info()?.expected ?? 0 | duration) }
-        "
-        [description]="(info()?.expected ? 'days.emptyBody' : 'days.freeBody') | t"
-      >
-        <button hlmBtn type="button" [disabled]="store.busy()" (click)="store.run('collect')">
-          {{ 'toolbar.collect' | t }}
-        </button>
-        <button hlmBtn variant="outline" type="button" (click)="store.addWorklog(current())">
-          {{ 'day.addEntry' | t }}
-        </button>
-      </sn-status-page>
     }
   </section>
 
@@ -112,10 +124,10 @@
     [resizeMin]="224"
     [resizeMaxRatio]="0.6"
     [resizeLabel]="'panel.resizeInspector' | t"
-    [open]="panelOpen()"
-    (openChange)="!$event && (inspected() ? selected.set(null) : panelOpen.set(false))"
-    [title]="inspected() ? (inspected()!.issueKey ?? ('issue.none' | t)) : ('days.happened' | t)"
-    icon="phosphorCalendarDots"
+    [open]="!!inspected()"
+    (openChange)="!$event && selected.set(null)"
+    [title]="inspected()?.issueKey ?? ('issue.none' | t)"
+    icon="phosphorPencilSimple"
   >
     @if (inspected(); as w) {
       <wl-worklog-inspector
@@ -128,16 +140,6 @@
         (always)="store.alwaysForMeeting($event.title, $event.issueKey)"
         (chooseIssue)="sheets.chooseIssue($event)"
         (showCommits)="sheets.showCommits($event)"
-      />
-    } @else {
-      <p class="small sn-text-muted">{{ 'days.happenedHelp' | t }}</p>
-      <wl-day-evidence
-        [meetings]="evidence.value()?.meetings ?? []"
-        [chats]="evidence.value()?.chats ?? []"
-        [canUse]="ticketTargets().length > 0"
-        (use)="useTicket($event)"
-        [panes]="store.paneIds()"
-        (open)="open($event)"
       />
     }
   </sn-inspector>

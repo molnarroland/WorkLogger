@@ -2,11 +2,13 @@ package app
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
 	"github.com/molnarroland/WorkLogger/internal/calendar"
 	"github.com/molnarroland/WorkLogger/internal/core"
+	"github.com/molnarroland/WorkLogger/internal/store"
 	"github.com/molnarroland/WorkLogger/internal/view"
 	"github.com/molnarroland/WorkLogger/internal/web"
 )
@@ -29,15 +31,73 @@ func (s *Service) Meetings(from, to string) (MeetingsDTO, error) {
 	if err != nil {
 		return out, err
 	}
-	return meetingsDTO(meetingRows(b, list), s.Days), nil
+	// Entries can be moved to another day, so the days around count too.
+	logs, err := s.Store.Worklogs(s.Days.Shift(from, -store.PaddingDays), s.Days.Shift(to, store.PaddingDays))
+	if err != nil {
+		return out, err
+	}
+	records := map[string]*core.DayRecord{}
+	if b.Settings.Has(core.ModuleWorkTimes) {
+		if records, err = s.Store.DayRecordMap(from, to); err != nil {
+			return out, err
+		}
+	}
+	return meetingsDTO(meetingRows(b, list, logs, records, s.today()), s.Days), nil
 }
 
-func meetingRows(b core.Builder, list []core.Meeting) []view.MeetingRow {
+// meetingRows is the meetings with what the rules make of them. Meetings on leave and those still to come are never
+// unlogged: the builder doesn't log the first, and the second may not happen.
+func meetingRows(b core.Builder, list []core.Meeting, logs []core.Worklog, records map[string]*core.DayRecord, today string) []view.MeetingRow {
+	logged := map[string]bool{}
+	for _, w := range logs {
+		for _, r := range w.Refs() {
+			logged[r] = true
+		}
+	}
 	var rows []view.MeetingRow
 	for _, m := range list {
-		rows = append(rows, view.MeetingRow{Meeting: m, IssueKey: b.MeetingIssue(m), SkippedByKeyword: b.SkippedByKeyword(m)})
+		day := b.Days.Key(m.Start)
+		leave := records[day] != nil && records[day].Status == core.DayLeave
+		rows = append(rows, view.MeetingRow{
+			Meeting: m, IssueKey: b.MeetingIssue(m), SkippedByKeyword: b.SkippedByKeyword(m),
+			Unlogged: !logged[m.ID] && !b.IsSkipped(m) && m.End.After(m.Start) && !leave && day <= today,
+		})
 	}
 	return rows
+}
+
+// LogMeeting makes the entry a meeting should have had, taking its time out of the estimated work it overlaps so the
+// day still adds up to the same (core.SplitOut). Does nothing when an entry already covers the meeting.
+func (s *Service) LogMeeting(id string) error {
+	b, err := s.builder()
+	if err != nil {
+		return err
+	}
+	return s.Store.Tx(func(db *store.Store) error {
+		m, err := db.Meeting(id)
+		if err != nil {
+			return err
+		}
+		if m == nil || !m.End.After(m.Start) {
+			return fmt.Errorf("no meeting %q", id)
+		}
+		if w, err := db.WorklogBySourceRef(core.SourceMeeting, id); err != nil || w != nil {
+			return err
+		}
+		logs, err := db.WorklogsOn(s.Days.Key(m.Start))
+		if err != nil {
+			return err
+		}
+		entry := b.MeetingWorklog(*m)
+		entry.Locked = true
+		for _, w := range core.SplitOut(logs, entry, b.Granularity()) {
+			if err := db.UpdateWorklog(w); err != nil {
+				return err
+			}
+		}
+		_, err = db.InsertWorklog(entry)
+		return err
+	})
 }
 
 func (s *Service) SetMeetingSkipped(id string, skipped bool) error {

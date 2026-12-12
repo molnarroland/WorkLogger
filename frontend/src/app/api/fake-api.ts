@@ -677,10 +677,45 @@ export class FakeApi implements Api {
   async meetings(from: string, to: string) {
     if (this.opts.empty) return { meetings: [], suggestion: null };
     const m = sampleMeetings(from.slice(0, 7));
+    const logged = new Set(this.get(from.slice(0, 7)).worklogs.map((w) => w.focus?.id));
     m.meetings = m.meetings
       .filter((x) => from !== to || x.day === from)
-      .map((x) => ({ ...x, skipped: this.skipped.has(x.id) }));
+      .map((x) => {
+        const skipped = this.skipped.has(x.id);
+        return { ...x, skipped, unlogged: x.unlogged && !skipped && !logged.has(x.id) };
+      });
     return m;
+  }
+
+  /** Naive: the time comes out of the one entry that runs at the meeting's start. */
+  async logMeeting(id: string) {
+    const meeting = sampleMeetings(id.slice(0, 7)).meetings.find((x) => x.id === id);
+    if (!meeting) throw new Error(`No meeting ${id}`);
+    const logs = this.get(meeting.day.slice(0, 7)).worklogs;
+    const from = Date.parse(meeting.start);
+    const work = logs.find(
+      (w) =>
+        w.day === meeting.day &&
+        !['meeting', 'chat', 'absence'].includes(w.source) &&
+        Date.parse(w.start) <= from &&
+        Date.parse(w.start) + w.duration * 1000 > from,
+    );
+    if (work) {
+      work.duration -= meeting.seconds;
+      if (Date.parse(work.start) === from) work.start = meeting.end;
+    }
+    const { id: entry } = await this.addWorklog(meeting.day);
+    Object.assign(this.find(entry)!, {
+      start: meeting.start,
+      end: meeting.end,
+      duration: meeting.seconds,
+      estimated: meeting.seconds,
+      issueKey: meeting.issueKey,
+      description: meeting.title,
+      source: 'meeting',
+      focus: { pane: 'meetings', day: meeting.day, id },
+    });
+    logs.sort((a, b) => a.day.localeCompare(b.day) || Date.parse(a.start) - Date.parse(b.start));
   }
 
   async setMeetingSkipped(id: string, skipped: boolean) {

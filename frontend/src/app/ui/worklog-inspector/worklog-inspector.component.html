@@ -78,7 +78,7 @@
         rows="2"
         [id]="id() + '-comment'"
         [placeholder]="'worklog.commentPlaceholder' | t"
-        [value]="w().comment"
+        [value]="commentText()"
         [disabled]="sent()"
         (blur)="setComment(comment.value)"
       ></textarea>

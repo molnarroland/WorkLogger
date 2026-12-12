@@ -5,6 +5,22 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Log a missed meeting**: a meeting no entry covers says so on the Days page. Log makes its entry and takes the time
+  from the work it overlaps, so the day's total stays the same.
+- **Ticket suggestions** on an entry without a ticket: what Tempo planned for the day, the day's other tickets and the
+  project period's, one click each. Choose… opens the ticket picker.
+
+### Changed
+
+- **Days shows what happened beside what goes to Tempo**, in time order: each meeting, chat and commit next to the
+  entry made from it. The details panel opens when you click an entry.
+- **A bar at the bottom of the day** always has the next step: add the missing ticket, mark reviewed, send the day,
+  next day.
+- **A draft's comment for Tempo starts as its description**. Marking the day or the entry reviewed saves it as it shows,
+  so Use the descriptions is gone.
+
 ## [0.3.1] - 2026-11-25
 
 ### Fixed

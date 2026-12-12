@@ -1,0 +1,185 @@
+<div class="row heads">
+  <span></span>
+  <h3 class="section-title">{{ 'days.happened' | t }}</h3>
+  <h3 class="section-title">{{ 'days.toTempo' | t }}</h3>
+</div>
+<ul class="rows">
+  @for (r of rows(); track r.entry?.id ?? 'before') {
+    <li class="row">
+      <span class="time tabular sn-text-muted">{{ hm(r.entry?.start ?? r.items[0].from) }}</span>
+
+      <div class="happened">
+        @for (e of r.items; track e.id) {
+          <div class="item" [class.skipped]="e.skipped">
+            <span class="item-head small sn-text-muted">
+              <ng-icon [name]="icon[e.kind]" aria-hidden="true" />
+              <span>{{ (e.kind === 'meeting' ? 'days.meeting' : 'days.chat') | t }}</span>
+              <span class="tabular">{{ hm(e.from) }}–{{ hm(e.to) }}</span>
+              @if (panes().includes(e.focus.pane)) {
+                <button
+                  hlmBtn
+                  variant="ghost"
+                  size="icon-xs"
+                  type="button"
+                  [attr.aria-label]="'focus.showItemIn' | t: { title: e.title, page: ('pane.' + e.focus.pane | t) }"
+                  [snTooltip]="'focus.showIn' | t: { page: ('pane.' + e.focus.pane | t) }"
+                  (click)="open.emit(e.focus)"
+                >
+                  <ng-icon name="phosphorArrowUpRight" aria-hidden="true" />
+                </button>
+              }
+            </span>
+            <span class="title">{{ e.title }}</span>
+            @if (e.issueKey || e.count || e.skipped) {
+              <span class="facts small sn-text-muted">
+                @if (e.issueKey) {
+                  @if (canUse()) {
+                    <button
+                      type="button"
+                      class="chip issue-key"
+                      [attr.aria-label]="'days.useTicket' | t: { key: e.issueKey }"
+                      (click)="use.emit(e.issueKey)"
+                    >
+                      {{ e.issueKey }}
+                    </button>
+                  } @else {
+                    <span class="issue-key">{{ e.issueKey }}</span>
+                  }
+                }
+                @if (e.count) {
+                  <span>{{ 'days.messages' | t: { n: e.count } }}</span>
+                }
+                @if (e.skipped) {
+                  <span>{{ 'days.skipped' | t }}</span>
+                }
+              </span>
+            }
+            @if (e.unlogged) {
+              <span class="unlogged small">
+                <span class="needs-ticket"
+                  ><ng-icon name="phosphorWarning" aria-hidden="true" /> {{ 'days.noEntry' | t }}</span
+                >
+                <button
+                  hlmBtn
+                  variant="outline"
+                  size="xs"
+                  type="button"
+                  [attr.aria-label]="'days.logMeetingFor' | t: { title: e.title, d: (e.seconds | duration) }"
+                  [snTooltip]="'days.logMeetingHelp' | t"
+                  (click)="logMeeting.emit(e.id)"
+                >
+                  {{ 'days.logMeeting' | t: { d: (e.seconds | duration) } }}
+                </button>
+              </span>
+            }
+          </div>
+        } @empty {
+          @if (r.entry; as w) {
+            <span class="item-head small sn-text-muted">
+              <ng-icon [name]="icon[w.source]" aria-hidden="true" /> {{ 'source.' + w.source | t }}
+            </span>
+          }
+        }
+        @if (r.entry?.source === 'git') {
+          <button
+            hlmBtn
+            variant="link"
+            size="xs"
+            type="button"
+            class="commits"
+            [attr.aria-label]="'days.commitsOf' | t: { title: r.entry!.description }"
+            (click)="showCommits.emit(r.entry!)"
+          >
+            <ng-icon name="phosphorGitCommit" aria-hidden="true" /> {{ 'commits.show' | t }}
+          </button>
+        }
+      </div>
+
+      @if (r.entry; as w) {
+        @let status = w.effectiveStatus;
+        @let missing = w.needsIssue && status !== 'exported';
+        <div class="entry" [class.missing]="missing" [class.selected]="w.id === selected()">
+          <div class="entry-head">
+            <span class="swatch" [style.background]="color(w)" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="describe"
+              [attr.aria-pressed]="w.id === selected()"
+              [snTooltip]="'days.details' | t"
+              (click)="toggle(w)"
+            >
+              @if (w.issueKey) {
+                <span class="issue-key">{{ w.issueKey }}</span>
+              } @else if (!missing) {
+                <span class="issue-key missing">{{ 'issue.none' | t }}</span>
+              }
+              <span class="what">{{ w.description || ('days.noDescription' | t) }}</span>
+            </button>
+            @switch (status) {
+              @case ('reviewed') {
+                <span hlmBadge class="sn-tone-success">{{ 'status.reviewed' | t }}</span>
+              }
+              @case ('exported') {
+                <span hlmBadge class="sn-tone-accent">{{ 'status.exported' | t }}</span>
+              }
+              @default {
+                <span hlmBadge variant="outline">{{ 'status.draft' | t }}</span>
+              }
+            }
+            <span class="duration tabular">{{ w.duration | duration }}</span>
+          </div>
+
+          @if (missing) {
+            <div class="pick" role="group" [attr.aria-label]="'days.ticketFor' | t: { what: w.description }">
+              @for (key of suggestions(w); track key) {
+                <button
+                  hlmBtn
+                  variant="outline"
+                  size="sm"
+                  type="button"
+                  class="issue-key"
+                  [attr.aria-label]="'days.logTo' | t: { what: w.description, key }"
+                  (click)="issue.emit({ id: w.id, key })"
+                >
+                  {{ key }}
+                </button>
+              }
+              <input
+                hlmInput
+                class="key-field ticket"
+                [attr.aria-label]="'days.ticketFor' | t: { what: w.description }"
+                [placeholder]="'days.addTicket' | t"
+                (change)="setIssue(w, $any($event.target))"
+                (keydown.enter)="commit($event)"
+              />
+              <button
+                hlmBtn
+                variant="ghost"
+                size="sm"
+                type="button"
+                [snTooltip]="'worklog.chooseIssueHelp' | t"
+                (click)="chooseIssue.emit(w)"
+              >
+                <ng-icon name="phosphorListMagnifyingGlass" aria-hidden="true" /> {{ 'worklog.chooseIssue' | t }}
+              </button>
+            </div>
+          }
+
+          @if (status === 'draft') {
+            <input
+              hlmInput
+              class="comment"
+              [attr.aria-label]="'days.commentFor' | t: { what: w.description }"
+              [placeholder]="'days.commentPlaceholder' | t"
+              [value]="w.tempoText"
+              (change)="setComment(w, $any($event.target))"
+              (keydown.enter)="commit($event)"
+            />
+          } @else if (w.comment && w.comment !== w.description) {
+            <span class="small sn-text-muted">{{ w.comment }}</span>
+          }
+        </div>
+      }
+    </li>
+  }
+</ul>

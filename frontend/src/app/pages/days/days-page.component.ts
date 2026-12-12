@@ -9,17 +9,19 @@ import {
   linkedSignal,
   resource,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   phosphorArrowRight,
-  phosphorCalendarDots,
   phosphorCalendarX,
   phosphorCheck,
   phosphorChats,
+  phosphorPencilSimple,
   phosphorPlus,
   phosphorPaperPlaneTilt,
+  phosphorTag,
 } from '@ng-icons/phosphor-icons/regular';
 import {
   SnAlert,
@@ -36,26 +38,27 @@ import { DurationPipe } from '../../shared/duration.pipe';
 import { TRIAGE_COLOR, toBarParts } from '../../shared/colors';
 import { formatDuration, parseDay } from '../../shared/worklogs';
 import { ShellStore, providePageHeader } from '../../state/shell.store';
-import { DayEntriesComponent } from '../../ui/day-entries/day-entries.component';
 import { openFocus } from '../../shared/focus';
-import { DayEvidenceComponent } from '../../ui/day-evidence/day-evidence.component';
+import { DayTimelineComponent } from '../../ui/day-timeline/day-timeline.component';
 import { SourceBarComponent } from '../../ui/source-bar/source-bar.component';
 import { EntrySheetsComponent } from '../../shell/entry-sheets/entry-sheets.component';
 import { WorklogInspectorComponent } from '../../ui/worklog-inspector/worklog-inspector.component';
 
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
+/** What the day still needs, one step at a time; the bar at the bottom names it and does it. */
+type DayStep = 'ticket' | 'comment' | 'review' | 'send' | 'next';
+
 /**
- * One day at a time (layout C): its entries with what blocks Tempo fixed in place, and beside them what was
- * collected that day (meetings, chats), whose tickets can be used with one click. The side panel lists the days
- * that need it; "Mark reviewed and go to next" walks that list. `/days` alone opens the first day left to do.
+ * One day at a time: what was collected beside the entries that go to Tempo, with what blocks Tempo fixed in place
+ * (ui/day-timeline), and a bar that always has the next step. The side panel lists the days that need work; the last
+ * step goes to the next of them. `/days` alone opens the first day left to do.
  */
 @Component({
   selector: 'wl-days-page',
   imports: [
     SnResizable,
-    DayEntriesComponent,
-    DayEvidenceComponent,
+    DayTimelineComponent,
     DurationPipe,
     HlmButtonImports,
     NgIcon,
@@ -71,12 +74,13 @@ const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
   providers: [
     provideIcons({
       phosphorArrowRight,
-      phosphorCalendarDots,
       phosphorCalendarX,
       phosphorCheck,
       phosphorChats,
+      phosphorPencilSimple,
       phosphorPlus,
       phosphorPaperPlaneTilt,
+      phosphorTag,
     }),
   ],
   templateUrl: './days-page.component.html',
@@ -123,12 +127,12 @@ export class DaysPageComponent {
     computation: ({ focus }): number | null => (focus ? Number(focus) || null : null),
   });
   protected readonly inspected = computed(() => this.logs().find((w) => w.id === this.selected()) ?? null);
-  /** The inspector column: closed by hand, it comes back with the next day or selection. */
-  protected readonly panelOpen = linkedSignal(() => (this.current(), this.selected(), true));
-
   protected readonly drafts = computed(() => this.logs().filter((w) => w.status === 'draft'));
-  protected readonly noComment = computed(() => this.logs().filter((w) => w.needsComment));
-  protected readonly missing = computed(() => this.logs().filter((w) => w.needsIssue));
+  /** Drafts with neither a comment nor a description to use as one. */
+  protected readonly noComment = computed(() => this.drafts().filter((w) => w.needsComment && !w.tempoText.trim()));
+  protected readonly missing = computed(() =>
+    this.logs().filter((w) => w.needsIssue && w.effectiveStatus !== 'exported'),
+  );
   /**
    * What "Send day to Tempo" sends: the reviewed entries with a ticket and time that aren't in Tempo yet. Sending
    * is by hand and one day at a time; the backend also leaves out what Tempo already has for the day.
@@ -173,6 +177,12 @@ export class DaysPageComponent {
     },
   });
 
+  /** The tickets to suggest, while an entry of the day needs one. */
+  protected readonly options = resource({
+    params: () => (this.missing().length && !this.store.locked() ? this.current() : undefined),
+    loader: async ({ params: day }) => (await this.store.attempt(() => this.api.issueOptions(day))) ?? [],
+  });
+
   /** The day's chats (conversations), once collected. */
   protected readonly chatCount = computed(() => this.evidence.value()?.chats.length ?? 0);
   /** A past day whose chats are in: the button opens them instead of reading Google Chat again. Today still grows. */
@@ -191,7 +201,7 @@ export class DaysPageComponent {
     providePageHeader(this.store, destroy, {
       previous: 'days.previousDay',
       next: 'days.nextDay',
-      step: (by) => this.step(by),
+      step: (by) => this.move(by),
       stepDays: 1,
       today: {
         label: 'days.today',
@@ -200,6 +210,16 @@ export class DaysPageComponent {
         current: computed(() => this.current() === this.store.today()),
       },
       pick: { label: 'days.pick', mode: 'day', value: this.current, go: (day) => this.go(day) },
+    });
+    // Entries that come or go change which meetings still lack one.
+    const ids = computed(() =>
+      this.logs()
+        .map((w) => w.id)
+        .join(),
+    );
+    effect(() => {
+      ids();
+      untracked(() => this.evidence.reload());
     });
     // A day in another month (a link, the week view): bring that month in.
     effect(() => {
@@ -213,7 +233,7 @@ export class DaysPageComponent {
     if (day) this.router.navigate(['/days', day]);
   }
 
-  protected step(by: -1 | 1) {
+  protected move(by: -1 | 1) {
     const d = this.info();
     if (d) this.go(by < 0 ? d.prevDay : d.nextDay);
   }
@@ -232,9 +252,11 @@ export class DaysPageComponent {
     return undefined;
   }
 
-  /** Each draft without a comment gets its own description as the Tempo comment. */
-  protected useDescriptions() {
-    return this.store.useDescriptionsAsComments(this.current());
+  /** Marks the day's drafts reviewed; a comment left as suggested is saved as it shows, from the description. */
+  private async review() {
+    const ids = this.drafts().map((w) => w.id);
+    if (this.drafts().some((w) => w.needsComment)) await this.store.useDescriptionsAsComments(this.current());
+    await this.store.setStatus(ids, 'reviewed');
   }
 
   protected sendQuestion() {
@@ -255,23 +277,43 @@ export class DaysPageComponent {
     if (yes) await this.store.pushDay(this.current());
   }
 
-  /** The day's main action, one step at a time: review the drafts, then send the day to Tempo, then the next day. */
-  protected readonly mainAction = computed(() => {
+  /** The day's next step: fix what blocks Tempo, review the drafts, send the day, then on to the next one. */
+  protected readonly step = computed<DayStep>(() => {
+    if (this.missing().length) return 'ticket';
+    if (this.noComment().length) return 'comment';
     if (this.drafts().length) return 'review';
     if (this.sendable().length) return 'send';
     return 'next';
   });
 
-  protected async main() {
-    switch (this.mainAction()) {
+  protected readonly stepLabel: Record<DayStep, string> = {
+    ticket: 'days.stepTicketAction',
+    comment: 'days.stepCommentAction',
+    review: 'days.markReviewed',
+    send: 'days.send',
+    next: 'days.next',
+  };
+  protected readonly stepIcon: Record<DayStep, string> = {
+    ticket: 'phosphorTag',
+    comment: 'phosphorPencilSimple',
+    review: 'phosphorCheck',
+    send: 'phosphorPaperPlaneTilt',
+    next: 'phosphorArrowRight',
+  };
+
+  private readonly timeline = viewChild(DayTimelineComponent);
+
+  protected async act() {
+    const step = this.step();
+    switch (step) {
+      case 'ticket':
+      case 'comment':
+        return this.timeline()?.focusFirst(step);
       case 'review':
-        return this.store.setStatus(
-          this.drafts().map((w) => w.id),
-          'reviewed',
-        );
+        return this.review();
       case 'send':
         return this.confirmSend();
-      default:
+      case 'next':
         return this.go(this.next());
     }
   }

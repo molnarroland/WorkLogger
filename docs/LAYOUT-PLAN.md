@@ -96,3 +96,17 @@ Left for later:
   have them, git and calendar don't).
 - Ticket suggestions as chips in the details panel (Days → What happened already offers "Use KEY").
 - ⌘1 / ⌘2 for the side panel tabs.
+
+## Phase 5: what happened beside what goes to Tempo
+
+Mockups: https://claude.ai/artifact/7yjp22gfuaqDkFSYixgUuc
+
+**Days (done)**
+
+- `ui/day-timeline` replaces `ui/day-entries` and `ui/day-evidence`: one row per entry, with the meetings, chats and
+  commits it came from beside it (`day-rows.ts`). The details panel opens only for a selected entry.
+- A meeting no entry covers (`MeetingDTO.Unlogged`) can be logged there. `LogMeeting` takes its time from the estimated
+  work it overlaps (`core.SplitOut`), so the day's total stays the same.
+- An entry without a ticket offers up to three tickets (planned, the day's, the period's) and the picker.
+- A draft's comment starts as its description and is saved when the entry is marked reviewed.
+- The bar at the bottom has the next step: ticket, comment, review, send, next day.

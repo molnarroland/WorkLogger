@@ -432,6 +432,11 @@ export interface MeetingDTO {
     "skipped": boolean;
     "skippedByKeyword": boolean;
     "issueKey": string | null;
+
+    /**
+     * Unlogged: it took place, it counts, and no entry covers it (LogMeeting makes one).
+     */
+    "unlogged": boolean;
 }
 
 /**
