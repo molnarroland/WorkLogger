@@ -1,17 +1,23 @@
-<div class="weekdays sn-text-muted small" aria-hidden="true">
+<div class="weekdays sn-text-muted small" aria-hidden="true" [style.grid-template-columns]="columns()">
   @for (name of weekdays(); track $index) {
     <span>{{ name }}</span>
   }
 </div>
-<div class="grid" [style.grid-template-rows]="'repeat(' + weeks().length + ', minmax(6rem, 1fr))'">
+<div
+  class="grid"
+  [style.grid-template-columns]="columns()"
+  [style.grid-template-rows]="'repeat(' + weeks().length + ', minmax(5.5rem, auto))'"
+>
   @for (week of weeks(); track $index) {
     @for (day of week; track day) {
       <wl-day-card
         [day]="day"
         [info]="days().get(day)"
+        [group]="groups().get(day) ?? null"
         [logs]="logsByDay().get(day) ?? []"
         [today]="today()"
         [selected]="day === selected()"
+        [narrow]="narrow()[$index]"
         (daySelect)="daySelect.emit($event)"
         (dropped)="dropped.emit($event)"
       />

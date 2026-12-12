@@ -1,0 +1,27 @@
+<div class="bar" aria-hidden="true">
+  @for (g of groups(); track g.kind) {
+    <span [class.hollow]="g.kind === 'toFill'" [style.--group]="color[g.kind]" [style.flex-grow]="g.days.length"></span>
+  }
+</div>
+<ul class="groups">
+  @for (g of groups(); track g.kind) {
+    <li class="group" [style.--group]="color[g.kind]">
+      <span class="name">
+        <span class="dot" [class.hollow]="g.kind === 'toFill'" aria-hidden="true"></span>{{ 'group.' + g.kind | t }}
+      </span>
+      <span class="count tabular">{{ 'group.days' | t: { n: g.days.length } }}</span>
+      <span class="small sn-text-muted tabular detail">{{ detail(g) }}</span>
+      @if (g.kind !== 'upcoming') {
+        <button
+          hlmBtn
+          size="sm"
+          type="button"
+          [variant]="g.kind === first() ? 'default' : 'outline'"
+          (click)="act.emit(g)"
+        >
+          {{ 'group.action.' + g.kind | t }}
+        </button>
+      }
+    </li>
+  }
+</ul>

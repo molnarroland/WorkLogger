@@ -112,7 +112,7 @@
     }
     @case ('collect') {
       <button hlmBtn snSheetPrimary type="button" [disabled]="!ready() || store.busy()" (click)="finish()">
-        {{ (store.attention().length ? 'onboard.goToDay' : 'onboard.goToOverview') | t }}
+        {{ (store.attention().length ? 'onboard.goToDay' : 'onboard.goToMonth') | t }}
       </button>
     }
     @default {

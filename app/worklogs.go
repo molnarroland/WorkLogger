@@ -322,7 +322,7 @@ func (s *Service) endOfDay(db *store.Store, day string) (time.Time, error) {
 	return s.Days.Date(day), nil
 }
 
-// MoveWorklogs is drag & drop on the timesheet: entries go to another day, after its last entry, and are locked
+// MoveWorklogs is drag & drop on the Month page: entries go to another day, after its last entry, and are locked
 // so a rebuild keeps them. Exported entries stay put.
 func (s *Service) MoveWorklogs(ids []int64, toDay string) error {
 	if _, ok := s.Days.Parse(toDay); !ok {

@@ -171,10 +171,10 @@ export class OnboardingComponent {
     this.collected.set(true);
   }
 
-  /** Done: the sheet goes, and the first day that needs work opens (the overview when there is none). */
+  /** Done: the sheet goes, and the first day that needs work opens (Month when there is none). */
   protected async finish() {
     await this.store.saveSettings({ welcomed: true });
     const day = this.store.attention()[0]?.day;
-    await this.router.navigate(day ? ['/days', day] : ['/overview']);
+    await this.router.navigate(day ? ['/days', day] : ['/month']);
   }
 }

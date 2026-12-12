@@ -2,7 +2,7 @@
  * Display helpers: durations, local dates and times, drag payloads. Pure: no Angular, no Api. What a value means
  * (totals, states, rules) comes from the backend; this only formats it.
  */
-import type { DayDto, WorklogDto } from '../api/api';
+import type { DayDto, GroupKind, MonthGroupDto, WorklogDto } from '../api/api';
 
 // ── Durations ────────────────────────────────────────────────────────────────
 
@@ -73,7 +73,7 @@ export function dragIds(text: string): number[] {
     .map(Number);
 }
 
-/** The line under a day (side panel, Overview's Next up): what it still needs. `t` is I18n.t. */
+/** The line under a day (side panel): what it still needs. `t` is I18n.t. */
 export function dayNote(d: DayDto, t: (key: string, params?: Record<string, string | number>) => string): string {
   switch (d.state) {
     case 'empty':
@@ -85,4 +85,9 @@ export function dayNote(d: DayDto, t: (key: string, params?: Record<string, stri
     default:
       return t('side.toReview', { n: d.drafts });
   }
+}
+
+/** The month's groups by day, for the calendar's cards. */
+export function groupOfDay(groups: readonly MonthGroupDto[]): Map<string, GroupKind> {
+  return new Map(groups.flatMap((g) => g.days.map((day) => [day, g.kind] as const)));
 }

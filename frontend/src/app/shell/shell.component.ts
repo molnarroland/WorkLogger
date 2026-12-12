@@ -36,7 +36,6 @@ import {
   phosphorClock,
   phosphorFlag,
   phosphorHardDrive,
-  phosphorHouse,
   phosphorTray,
   phosphorListChecks,
   phosphorLock,
@@ -96,7 +95,7 @@ import { SETUP_PANE, type SetupStep, setupLink, toSetupSteps } from '../shared/s
 /** The pages the bottom dock lists, in its order (the backend's SourceCounts keys). */
 const DOCK_PANES = ['repositories', 'meetings', 'sessions', 'chats', 'jira', 'confluence', 'email', 'periods'];
 /** The finishing pages, in the dock's glass group at its right end. */
-const DOCK_END = ['timesheet', 'review'];
+const DOCK_END = ['month', 'review'];
 /** The days a month step stands for on the outer pager buttons. */
 const MONTH_DAYS = 30;
 
@@ -157,7 +156,6 @@ const MONTH_DAYS = 30;
       phosphorClock,
       phosphorFlag,
       phosphorHardDrive,
-      phosphorHouse,
       phosphorTray,
       phosphorListChecks,
       phosphorLock,
@@ -305,7 +303,7 @@ export class ShellComponent {
     switch (id) {
       case 'periods':
         return (this.store.settings()?.periods ?? []).filter((p) => p.issueKey && p.from <= to && p.to >= from).length;
-      case 'timesheet':
+      case 'month':
         return [...this.store.days().values()].filter(
           (d) => inScope(d.day) && ['empty', 'partial', 'noTicket', 'draft'].includes(d.state),
         ).length;
@@ -568,9 +566,9 @@ export class ShellComponent {
 
   protected setModules(modules: Module[]) {
     this.store.saveSettings({ modules });
-    // A page whose module was switched off is gone from the sidebar: go to the Timesheet.
+    // A page whose module was switched off is gone from the sidebar: go to Month.
     const visible = this.store.panes().some((p) => p.id === this.pane());
-    if (!visible && this.pane() !== 'settings') this.go('overview');
+    if (!visible && this.pane() !== 'settings') this.go('month');
   }
 
   protected finishWelcome() {

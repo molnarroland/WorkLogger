@@ -24,6 +24,7 @@ export type {
     ConfluenceDayDTO,
     ConfluencePageDTO,
     DayDTO,
+    DayTopDTO,
     EmailDayDTO,
     EmailThreadDTO,
     EmailsDTO,
@@ -38,6 +39,7 @@ export type {
     MeetingDTO,
     MeetingsDTO,
     MonthDTO,
+    MonthGroupDTO,
     PartDTO,
     PlanDayDTO,
     PlanEntryDTO,
@@ -60,7 +62,6 @@ export type {
     TempoProgressDTO,
     TicketDayDTO,
     TicketGroupDTO,
-    TodoDTO,
     WeekDTO,
     WorklogDTO
 } from "./models.js";

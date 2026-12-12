@@ -34,7 +34,7 @@ export const SetUpHrmasterThenCollect: Story = {
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await expect(await screen.findByRole('heading', { name: /^Collecting / })).toBeVisible();
     await waitFor(
-      () => expect(screen.getByRole('button', { name: /^(Go to the first day|Open the overview)$/ })).toBeEnabled(),
+      () => expect(screen.getByRole('button', { name: /^(Go to the first day|Open the month)$/ })).toBeEnabled(),
       {
         timeout: 5000,
       },

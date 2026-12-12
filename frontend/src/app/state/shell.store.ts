@@ -63,7 +63,7 @@ export function providePageHeader(store: ShellStore, destroy: DestroyRef, header
 
 /**
  * Window-wide state: lock, modules, the selected month as the backend computed it (days with their states,
- * worklogs, to-dos, tickets), and the one long job that may be running. Timesheet, Review, By ticket and Totals
+ * worklogs, groups, tickets), and the one long job that may be running. Month, Review, By ticket and Totals
  * all read the same month, so it lives here, once. Nothing here computes domain values: it holds what Go sent.
  */
 @Injectable({ providedIn: 'root' })
@@ -114,7 +114,8 @@ export class ShellStore {
   readonly needsTicket = computed(() => this.data()?.needsTicket ?? 0);
   readonly progress = computed(() => this.data()?.tempoProgress ?? { entered: 0, total: 0 });
   readonly summary = computed(() => this.data()?.summary ?? null);
-  readonly todos = computed(() => this.data()?.todos ?? []);
+  /** The month's days by where they stand on their way to Tempo. */
+  readonly groups = computed(() => this.data()?.groups ?? []);
   /** The side panel's lists, and the Days view's order. */
   readonly attention = computed(() => this.dayList(this.data()?.attention));
   readonly drafts = computed(() => this.dayList(this.data()?.drafts));

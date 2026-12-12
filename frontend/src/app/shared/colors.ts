@@ -2,7 +2,7 @@
  * Colour tokens for what the backend classifies: sources, day states, day progress, periods. Presentation only:
  * the states and totals come from Go (internal/view); this maps them to `--wl-*` / `--sn-color-*` tokens.
  */
-import type { DayProgress, DayState, PartDto, Source } from '../api/api';
+import type { DayState, GroupKind, PartDto, Source } from '../api/api';
 
 /** A stacked-bar segment ready to draw. */
 export interface BarPart {
@@ -51,18 +51,17 @@ export const TRIAGE_COLOR: Record<DayState, string> = {
   absence: 'var(--wl-state-leave)',
 };
 
-/** Which state colour a day's progress gets (DESIGN.md, day states). */
-export const PROGRESS_COLOR: Record<DayProgress, string> = {
-  absence: 'var(--wl-state-leave)',
-  free: 'var(--wl-state-idle)',
+/** Colour of a month group: the same states, with "ready to send" between draft and done. */
+export const GROUP_COLOR: Record<GroupKind, string> = {
+  inTempo: 'var(--wl-state-complete)',
+  ready: 'var(--wl-state-ready)',
+  drafts: 'var(--sn-color-primary)',
+  noTicket: NO_TICKET_COLOR,
+  toFill: 'var(--wl-state-empty)',
   upcoming: 'var(--wl-state-idle)',
-  extra: 'var(--wl-state-extra)',
-  complete: 'var(--wl-state-complete)',
-  empty: 'var(--wl-state-empty)',
-  partial: 'var(--wl-state-partial)',
 };
 
-/** Period colours by position (PeriodsView.palette), the same on the Periods page and the Timesheet. */
+/** Period colours by position (PeriodsView.palette), the same on the Periods page and its calendar. */
 export const PERIOD_COLORS = [
   'var(--sn-color-primary)',
   'var(--wl-source-meeting)',

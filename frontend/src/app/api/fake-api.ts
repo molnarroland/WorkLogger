@@ -78,7 +78,7 @@ export interface FakeApiOptions {
 /**
  * In-memory Api for Storybook, specs, e2e and `ng serve` in a plain browser. Months come from the Go-generated
  * sample (fixtures.ts). Mutations persist per instance but are naive: an edited entry's own flags follow its
- * fields (as WorklogDto documents them), but what the backend derives across entries (day states, totals, to-dos,
+ * fields (as WorklogDto documents them), but what the backend derives across entries (day states, totals, groups,
  * tickets) stays as generated.
  */
 export class FakeApi implements Api {

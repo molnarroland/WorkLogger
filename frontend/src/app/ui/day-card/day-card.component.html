@@ -1,5 +1,5 @@
 @if (info(); as d) {
-  <!-- The card is the button; the lines above it are only for dragging. -->
+  <!-- The card is the button; the ticket line above it is only for dragging. -->
   <button
     type="button"
     class="hit"
@@ -10,33 +10,42 @@
   <div class="face small" aria-hidden="true">
     <div class="top">
       <span class="number" [class.today]="isToday()">{{ dayNumber() }}</span>
-      @if (missing()) {
-        <ng-icon name="phosphorWarning" class="needs-ticket" />
-      }
-      @if (hrLabel()) {
-        <span class="label">{{ hrLabel() }}</span>
+      @if (!narrow()) {
+        @if (tag()) {
+          <span class="tag truncate"><span class="dot"></span>{{ tag() | t }}</span>
+        } @else if (hrLabel()) {
+          <span class="tag truncate sn-text-muted">{{ hrLabel() }}</span>
+        }
       }
     </div>
-    @for (s of sources(); track s.source) {
-      <div
-        class="line tabular"
-        draggable="true"
-        [title]="('source.' + s.source | t) + ' — ' + ('timesheet.dragHint' | t)"
-        (dragstart)="onDragStart($event, s.source)"
-      >
-        <ng-icon [name]="icon[s.source]" class="sn-text-muted" />
-        <span class="end">{{ s.seconds | duration }}</span>
-      </div>
-    }
-    @if (d.expected > 0 || logged() > 0) {
+    @if (!narrow()) {
+      @if (d.top; as top) {
+        <div
+          class="line"
+          [class.movable]="canDrag()"
+          [attr.draggable]="canDrag()"
+          [title]="canDrag() ? ('timesheet.dragHint' | t) : top.text"
+          (click)="daySelect.emit(day())"
+          (dragstart)="onDragStart($event)"
+        >
+          <span class="issue-key truncate">{{ top.key ?? (top.seconds | duration) }}</span>
+          <span class="text truncate sn-text-muted">{{ top.text }}</span>
+        </div>
+      }
       <div class="foot">
-        <wl-source-bar [parts]="parts()" [scale]="d.expected" />
-        <span class="tabular sn-text-muted truncate"
-          >{{ logged() | duration }}
-          @if (d.expected > 0) {
-            / {{ d.expected | duration }}
-          }
-        </span>
+        @if (group() === 'toFill') {
+          <span class="tabular truncate">{{ 'group.toFill.hours' | t: { d: (d.short | duration) } }}</span>
+        } @else if (d.logged > 0 && d.logged !== d.expected) {
+          <span class="tabular sn-text-muted truncate">
+            {{ d.logged | duration }}
+            @if (d.expected > 0) {
+              / {{ d.expected | duration }}
+            }
+          </span>
+        }
+        @if (d.logged > 0) {
+          <wl-source-bar [parts]="parts()" [scale]="d.expected" />
+        }
       </div>
     }
   </div>

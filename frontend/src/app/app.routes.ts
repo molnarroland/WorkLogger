@@ -4,10 +4,9 @@ import { PANES } from './shell/panes';
 
 /** Each page loads on first visit. */
 const PAGES: Record<string, () => Promise<Type<unknown>>> = {
-  overview: () => import('./pages/overview/overview-page.component').then((m) => m.OverviewPageComponent),
+  month: () => import('./pages/month/month-page.component').then((m) => m.MonthPageComponent),
   days: () => import('./pages/days/days-page.component').then((m) => m.DaysPageComponent),
   week: () => import('./pages/week/week-page.component').then((m) => m.WeekPageComponent),
-  timesheet: () => import('./pages/timesheet/timesheet-page.component').then((m) => m.TimesheetPageComponent),
   review: () => import('./pages/review/review-page.component').then((m) => m.ReviewPageComponent),
   'by-ticket': () => import('./pages/by-ticket/by-ticket-page.component').then((m) => m.ByTicketPageComponent),
   totals: () => import('./pages/totals/totals-page.component').then((m) => m.TotalsPageComponent),
@@ -27,7 +26,7 @@ const PAGES: Record<string, () => Promise<Type<unknown>>> = {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'overview' },
+  { path: '', pathMatch: 'full', redirectTo: 'month' },
   ...PANES.map((p) => ({ path: p.id, loadComponent: PAGES[p.id] })),
   // A day of the Days view, and the week holding a day ("YYYY-MM-DD", bound to the page's `day` input).
   { path: 'days/:day', loadComponent: PAGES['days'] },
@@ -36,5 +35,5 @@ export const routes: Routes = [
     path: 'settings',
     loadComponent: () => import('./pages/settings/settings-page.component').then((m) => m.SettingsPageComponent),
   },
-  { path: '**', redirectTo: 'overview' },
+  { path: '**', redirectTo: 'month' },
 ];

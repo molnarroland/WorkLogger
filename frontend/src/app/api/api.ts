@@ -619,6 +619,16 @@ export interface DayDto {
   /** The calendar neighbours. */
   prevDay: string;
   nextDay: string;
+  /** The day's main work, for its card; null on a day without entries. */
+  top: DayTopDto | null;
+}
+
+/** The longest entry without a ticket when there is one, else the ticket with the most time on the day. */
+export interface DayTopDto {
+  /** null: no ticket yet. */
+  key: string | null;
+  text: string;
+  seconds: number;
 }
 
 export interface SummaryDto {
@@ -626,34 +636,23 @@ export interface SummaryDto {
   expected: number;
   /** Still to log this month: expected minus logged, never below zero. */
   short: number;
-  /** Target left on past workdays (today included): what's late, not what's upcoming. */
-  behind: number;
-  behindDays: string[];
-  inTempo: number;
-  /** Days whose entries are all in Tempo. */
-  inTempoDays: number;
   /** Logged but not in Tempo yet (drafts and reviewed). */
   toLog: number;
-  draftDays: string[];
-  /** Ids of the entries without a ticket, oldest first, and their days. */
-  missing: number[];
-  missingDays: string[];
-  missingSeconds: number;
-  /** Logged time per source. */
-  parts: PartDto[];
-  /** The same, with the time without a ticket split off, last. */
+  /** Logged time per source, with the time without a ticket split off, last. */
   barParts: PartDto[];
 }
 
-export type TodoKind = 'fillDays' | 'addTickets' | 'reviewDrafts' | 'logInTempo';
+/**
+ * Where a day stands on its way to Tempo: all of it there, reviewed but not sent, drafts to review, an entry without
+ * a ticket, a past day short of time, or still to come.
+ */
+export type GroupKind = 'inTempo' | 'ready' | 'drafts' | 'noTicket' | 'toFill' | 'upcoming';
 
-/** One row of the Overview's "What's left". */
-export interface TodoDto {
-  kind: TodoKind;
-  count: number;
+export interface MonthGroupDto {
+  kind: GroupKind;
+  days: string[];
+  /** The time logged; for noTicket the time without a ticket; for toFill and upcoming the time still to log. */
   seconds: number;
-  /** Where its action opens; null for the By ticket page. */
-  day: string | null;
 }
 
 export interface TicketDayDto {
@@ -723,7 +722,8 @@ export interface MonthDto {
   /** The month's days in weeks Tempo has in full: Collect skips them, and they can be cleaned up. */
   settled: string[];
   summary: SummaryDto;
-  todos: TodoDto[];
+  /** Every day with something to log, in exactly one group, from done to still to come. Empty groups are left out. */
+  groups: MonthGroupDto[];
   /** Past days short of time, and any day with an entry that has no ticket. */
   attention: string[];
   /** Full days with drafts left. */

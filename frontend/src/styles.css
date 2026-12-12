@@ -17,13 +17,15 @@ body {
 }
 
 /*
- * WorkLogger's data-visualisation colours: day states and work sources in the Timesheet, Totals and Periods.
+ * WorkLogger's data-visualisation colours: day states and work sources in Month, Totals and Periods.
  * Where a meaning matches a theme token (done = success, needs a ticket = warning, coding = the accent) it uses
  * that token; the other series use the theme's categorical colours (the OS's own purple, teal, pink), which
  * follow the skin and the colour scheme. Orange always means "needs a ticket".
  */
 :root {
   --wl-state-complete: var(--sn-color-success);
+  /* Reviewed, not sent yet: between a draft (the accent) and done. */
+  --wl-state-ready: color-mix(in srgb, var(--sn-color-success) 50%, var(--sn-color-primary));
   --wl-state-partial: var(--sn-color-warning);
   --wl-state-empty: var(--sn-color-danger);
   --wl-state-extra: var(--sn-color-primary);

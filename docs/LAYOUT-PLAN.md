@@ -118,4 +118,15 @@ Mockups: https://claude.ai/artifact/7yjp22gfuaqDkFSYixgUuc
 - The picked ticket's days stay under it for logging by hand. Planned time shows there, not in the grid.
 - Send reviewed to Tempo… is the Week page's `sendRange` for the whole month.
 
-Not started: Month (Overview and Timesheet in one page), and the worded status bar instead of the source dock.
+**Month (done)**
+
+- `pages/month` replaces Overview and Timesheet; their old routes land on it.
+- `MonthDTO.groups` puts every day with something to log in exactly one group (in Tempo, ready to send, drafts, needs a
+  ticket, to fill, still to come). It replaces the to-do list. `ui/month-groups` draws the groups, `ui/month-grid` tints
+  the days by them.
+- The groups count days, not hours: a partly logged day can then be in one group without its hours being split.
+- A card shows `DayDTO.top` (the entry without a ticket, else the main ticket); dragging it moves that ticket's entries.
+- A day opens in the side panel, not on the Days page as in the mockup: moving entries between days needs the calendar
+  in view. Open day goes to the Days page.
+
+Not started: the worded status bar instead of the source dock.

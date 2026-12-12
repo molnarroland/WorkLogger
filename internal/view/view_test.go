@@ -1,6 +1,7 @@
 package view
 
 import (
+	"fmt"
 	"reflect"
 	"testing"
 
@@ -91,20 +92,37 @@ func TestTriageOfTheSampleOctober(t *testing.T) {
 		}
 		eq(t, m.Queue[:3], []string{"2026-10-27", "2026-10-29", "2026-10-30"})
 	})
-	t.Run("sums up the month and lists what is left in order", func(t *testing.T) {
+	t.Run("sums up the month", func(t *testing.T) {
 		s := m.Summary
-		eq(t, s.Behind, 16*3600)
-		eq(t, len(s.Missing), 1)
-		eq(t, s.Logged, s.InTempo+s.ToLog)
 		eq(t, s.Short, max(0, s.Expected-s.Logged))
 		if s.Short == 0 {
 			t.Error("the sample month is short (the 29th and 30th are empty)")
 		}
-		var got [][2]string
-		for _, x := range m.Todos {
-			got = append(got, [2]string{string(x.Kind), deref(x.Day)})
+	})
+	t.Run("puts every working day in one group", func(t *testing.T) {
+		got := map[GroupKind]int{}
+		seen := map[string]bool{}
+		for _, g := range m.Groups {
+			got[g.Kind] = len(g.Days)
+			for _, d := range g.Days {
+				if seen[d] {
+					t.Errorf("%s is in two groups", d)
+				}
+				seen[d] = true
+			}
+			switch g.Kind {
+			case GroupNoTicket:
+				eq(t, g.Days, []string{"2026-10-27"})
+			case GroupToFill:
+				eq(t, g, MonthGroup{GroupToFill, []string{"2026-10-29", "2026-10-30"}, 16 * 3600})
+			}
 		}
-		eq(t, got, [][2]string{{"fillDays", "2026-10-29"}, {"addTickets", "2026-10-27"}, {"reviewDrafts", "2026-10-16"}, {"logInTempo", ""}})
+		eq(t, got[GroupDrafts], len(m.Drafts))
+		for _, d := range m.Days {
+			if (d.Expected > 0) != seen[d.Day] {
+				t.Errorf("%s (%d expected): in a group is %v", d.Day, d.Expected, seen[d.Day])
+			}
+		}
 	})
 	t.Run("knows its grid, neighbours and the queue's next day", func(t *testing.T) {
 		eq(t, [4]string{m.From, m.To, m.Prev, m.Next}, [4]string{"2026-10-01", "2026-10-31", "2026-09", "2026-11"})
@@ -125,6 +143,61 @@ func TestTriageOfTheSampleOctober(t *testing.T) {
 		n := BuildMonth(MonthInput{Month: "2026-12", Today: "2026-10-30", Days: days})
 		eq(t, [2]string{n.OpenDay, n.AnchorDay}, [2]string{"2026-12-01", "2026-12-01"})
 	})
+}
+
+// One month with a day of every kind, the ones the sample October doesn't have included.
+func TestMonthGroups(t *testing.T) {
+	const h8 = 8 * 3600
+	st := func(s core.Status) func(*core.Worklog) { return func(w *core.Worklog) { w.Status = s } }
+	var info []DayInfo
+	for d := 2; d <= 13; d++ {
+		day := fmt.Sprintf("2026-03-%02d", d)
+		expected := h8
+		if d == 7 || d == 8 {
+			expected = 0
+		}
+		info = append(info, DayInfo{Day: day, Expected: expected, Absence: d == 11, Label: "x"})
+	}
+	m := BuildMonth(MonthInput{
+		Month: "2026-03", Today: "2026-03-11", Days: days, Info: info,
+		InTempo: map[string]bool{"PROJ-9|2026-03-03": true},
+		Worklogs: []core.Worklog{
+			log("2026-03-02", "09:00", h8, "PROJ-1", st(core.StatusExported)),
+			log("2026-03-03", "09:00", h8, "PROJ-9", st(core.StatusReviewed)), // found in Tempo by read-back
+			log("2026-03-04", "09:00", 3600, "PROJ-1", st(core.StatusExported)),
+			log("2026-03-04", "10:00", h8-3600, "PROJ-2", st(core.StatusReviewed)), // one of two is in Tempo
+			log("2026-03-05", "09:00", h8, "PROJ-1", st(core.StatusDraft)),
+			log("2026-03-06", "09:00", 3600, "PROJ-1", st(core.StatusDraft)), // without a ticket and short: ticket first
+			log("2026-03-06", "10:00", 1800, "", st(core.StatusDraft)),
+			log("2026-03-07", "09:00", 3600, "PROJ-1", st(core.StatusReviewed)), // a rest day with work
+			log("2026-03-09", "09:00", 5*3600, "PROJ-1", st(core.StatusReviewed)),
+			log("2026-03-11", "09:00", h8, "LEAVE-1", st(core.StatusDraft)), // leave waiting for review
+			log("2026-03-12", "09:00", 3600, "PROJ-1", st(core.StatusDraft)),
+		},
+	})
+	eq(t, m.Groups, []MonthGroup{
+		{GroupInTempo, []string{"2026-03-02", "2026-03-03"}, 2 * h8},
+		{GroupReady, []string{"2026-03-04", "2026-03-07"}, h8 + 3600},
+		{GroupDrafts, []string{"2026-03-05", "2026-03-11"}, 2 * h8},
+		{GroupNoTicket, []string{"2026-03-06"}, 1800},
+		{GroupToFill, []string{"2026-03-09", "2026-03-10"}, 3*3600 + h8},
+		{GroupUpcoming, []string{"2026-03-12", "2026-03-13"}, 2*h8 - 3600},
+	})
+	eq(t, BuildMonth(MonthInput{Month: "2026-03", Today: "2026-03-11", Days: days}).Groups, []MonthGroup{})
+}
+
+func TestDayTop(t *testing.T) {
+	const day = "2026-03-03"
+	text := func(s string) func(*core.Worklog) { return func(w *core.Worklog) { w.Description = s } }
+	a := log(day, "09:00", 3600, "PROJ-1", text("first"))
+	b := log(day, "10:00", 5400, "PROJ-2", text("other"))
+	c := log(day, "12:00", 2700, "PROJ-1", text("second"))
+	none := log(day, "13:00", 600, "", text("review"))
+	if topOf(nil) != nil {
+		t.Error("a day without entries has no main work")
+	}
+	eq(t, *topOf([]core.Worklog{a, b, c}), DayTop{core.Ptr("PROJ-1"), "first", 6300})
+	eq(t, *topOf([]core.Worklog{a, none, b, c}), DayTop{nil, "review", 600})
 }
 
 func contains(list []string, s string) bool {

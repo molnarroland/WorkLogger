@@ -13,7 +13,7 @@ const meta: Meta<SourceDockComponent> = {
       { id: 'chats', label: 'pane.chats', icon: 'phosphorChats', count: 12 },
       { id: 'jira', label: 'pane.jira', icon: 'phosphorPulse', count: 120 },
       { id: 'periods', label: 'pane.periods', icon: 'phosphorFlag', count: 1 },
-      { id: 'timesheet', label: 'pane.timesheet', icon: 'phosphorCalendarBlank', count: 3, end: true },
+      { id: 'month', label: 'pane.month', icon: 'phosphorCalendarBlank', count: 3, end: true },
       { id: 'review', label: 'pane.review', icon: 'phosphorListChecks', count: 7, end: true },
     ],
   },

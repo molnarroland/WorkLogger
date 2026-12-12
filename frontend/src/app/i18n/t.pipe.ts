@@ -72,7 +72,7 @@ export class I18n {
   }
 }
 
-/** `{{ 'pane.timesheet' | t }}`, `{{ 'status.needsTicket' | t: { n: 3 } }}`. Impure so a language switch re-renders. */
+/** `{{ 'pane.month' | t }}`, `{{ 'status.needsTicket' | t: { n: 3 } }}`. Impure so a language switch re-renders. */
 @Pipe({ name: 't', pure: false })
 export class TPipe implements PipeTransform {
   private readonly i18n = inject(I18n);

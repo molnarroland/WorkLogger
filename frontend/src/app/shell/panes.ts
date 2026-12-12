@@ -25,14 +25,14 @@ export type SideTab = 'days' | 'sources';
 export const TAB_OF: Record<Place, SideTab> = { view: 'days', month: 'days', source: 'sources', calendar: 'sources' };
 
 /**
- * The three views first (Overview, Days, Week: the side panel's top), then the other panes in workflow order
+ * The three views first (Month, Days, Week: the side panel's top), then the other panes in workflow order
  * (PRODUCT.md). Ctrl+1…9 follow this order.
  */
 export const PANES: Pane[] = [
   {
-    id: 'overview',
-    label: 'pane.overview',
-    icon: 'phosphorHouse',
+    id: 'month',
+    label: 'pane.month',
+    icon: 'phosphorCalendarBlank',
     step: 'fill',
     place: 'view',
   },
@@ -112,13 +112,6 @@ export const PANES: Pane[] = [
     step: 'gather',
     module: 'email',
     place: 'source',
-  },
-  {
-    id: 'timesheet',
-    label: 'pane.timesheet',
-    icon: 'phosphorCalendarBlank',
-    step: 'fill',
-    place: 'month',
   },
   {
     id: 'review',

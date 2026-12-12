@@ -105,7 +105,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-08-31",
-     "nextDay": "2026-09-02"
+     "nextDay": "2026-09-02",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-02",
@@ -153,7 +158,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-01",
-     "nextDay": "2026-09-03"
+     "nextDay": "2026-09-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-03",
@@ -201,7 +211,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-02",
-     "nextDay": "2026-09-04"
+     "nextDay": "2026-09-04",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-04",
@@ -249,7 +264,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-03",
-     "nextDay": "2026-09-05"
+     "nextDay": "2026-09-05",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-05",
@@ -271,7 +291,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-04",
-     "nextDay": "2026-09-06"
+     "nextDay": "2026-09-06",
+     "top": null
     },
     {
      "day": "2026-09-06",
@@ -293,7 +314,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-05",
-     "nextDay": "2026-09-07"
+     "nextDay": "2026-09-07",
+     "top": null
     },
     {
      "day": "2026-09-07",
@@ -341,7 +363,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-06",
-     "nextDay": "2026-09-08"
+     "nextDay": "2026-09-08",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-08",
@@ -389,7 +416,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-07",
-     "nextDay": "2026-09-09"
+     "nextDay": "2026-09-09",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-09",
@@ -421,7 +453,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-08",
-     "nextDay": "2026-09-10"
+     "nextDay": "2026-09-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-09-10",
@@ -469,7 +506,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-09",
-     "nextDay": "2026-09-11"
+     "nextDay": "2026-09-11",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-11",
@@ -517,7 +559,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-10",
-     "nextDay": "2026-09-12"
+     "nextDay": "2026-09-12",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-12",
@@ -539,7 +586,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-11",
-     "nextDay": "2026-09-13"
+     "nextDay": "2026-09-13",
+     "top": null
     },
     {
      "day": "2026-09-13",
@@ -561,7 +609,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-12",
-     "nextDay": "2026-09-14"
+     "nextDay": "2026-09-14",
+     "top": null
     },
     {
      "day": "2026-09-14",
@@ -609,7 +658,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-13",
-     "nextDay": "2026-09-15"
+     "nextDay": "2026-09-15",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-15",
@@ -657,7 +711,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-14",
-     "nextDay": "2026-09-16"
+     "nextDay": "2026-09-16",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-16",
@@ -705,7 +764,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-15",
-     "nextDay": "2026-09-17"
+     "nextDay": "2026-09-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-17",
@@ -753,7 +817,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-16",
-     "nextDay": "2026-09-18"
+     "nextDay": "2026-09-18",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-18",
@@ -801,7 +870,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-17",
-     "nextDay": "2026-09-19"
+     "nextDay": "2026-09-19",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-09-19",
@@ -823,7 +897,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-18",
-     "nextDay": "2026-09-20"
+     "nextDay": "2026-09-20",
+     "top": null
     },
     {
      "day": "2026-09-20",
@@ -845,7 +920,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-19",
-     "nextDay": "2026-09-21"
+     "nextDay": "2026-09-21",
+     "top": null
     },
     {
      "day": "2026-09-21",
@@ -893,7 +969,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-20",
-     "nextDay": "2026-09-22"
+     "nextDay": "2026-09-22",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-22",
@@ -941,7 +1022,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-21",
-     "nextDay": "2026-09-23"
+     "nextDay": "2026-09-23",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-23",
@@ -989,7 +1075,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-22",
-     "nextDay": "2026-09-24"
+     "nextDay": "2026-09-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-24",
@@ -1037,7 +1128,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-23",
-     "nextDay": "2026-09-25"
+     "nextDay": "2026-09-25",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-09-25",
@@ -1085,7 +1181,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-24",
-     "nextDay": "2026-09-26"
+     "nextDay": "2026-09-26",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-26",
@@ -1107,7 +1208,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-25",
-     "nextDay": "2026-09-27"
+     "nextDay": "2026-09-27",
+     "top": null
     },
     {
      "day": "2026-09-27",
@@ -1129,7 +1231,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-26",
-     "nextDay": "2026-09-28"
+     "nextDay": "2026-09-28",
+     "top": null
     },
     {
      "day": "2026-09-28",
@@ -1177,7 +1280,12 @@
      ],
      "next": "2026-09-29",
      "prevDay": "2026-09-27",
-     "nextDay": "2026-09-29"
+     "nextDay": "2026-09-29",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-29",
@@ -1199,7 +1307,8 @@
      "sources": [],
      "next": "2026-09-30",
      "prevDay": "2026-09-28",
-     "nextDay": "2026-09-30"
+     "nextDay": "2026-09-30",
+     "top": null
     },
     {
      "day": "2026-09-30",
@@ -1221,7 +1330,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-29",
-     "nextDay": "2026-10-01"
+     "nextDay": "2026-10-01",
+     "top": null
     }
    ],
    "worklogs": [
@@ -3030,46 +3140,7 @@
     "logged": 576000,
     "expected": 633600,
     "short": 57600,
-    "behind": 57600,
-    "behindDays": [
-     "2026-09-29",
-     "2026-09-30"
-    ],
-    "inTempo": 316800,
-    "inTempoDays": 11,
     "toLog": 259200,
-    "draftDays": [
-     "2026-09-16",
-     "2026-09-17",
-     "2026-09-18",
-     "2026-09-21",
-     "2026-09-22",
-     "2026-09-23",
-     "2026-09-24",
-     "2026-09-25",
-     "2026-09-28"
-    ],
-    "missing": [],
-    "missingDays": [],
-    "missingSeconds": 0,
-    "parts": [
-     {
-      "kind": "git",
-      "seconds": 481500
-     },
-     {
-      "kind": "chat",
-      "seconds": 34200
-     },
-     {
-      "kind": "meeting",
-      "seconds": 31500
-     },
-     {
-      "kind": "absence",
-      "seconds": 28800
-     }
-    ],
     "barParts": [
      {
       "kind": "git",
@@ -3089,24 +3160,46 @@
      }
     ]
    },
-   "todos": [
+   "groups": [
     {
-     "kind": "fillDays",
-     "count": 2,
-     "seconds": 57600,
-     "day": "2026-09-29"
+     "kind": "inTempo",
+     "days": [
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15"
+     ],
+     "seconds": 316800
     },
     {
-     "kind": "reviewDrafts",
-     "count": 9,
-     "seconds": 0,
-     "day": "2026-09-16"
+     "kind": "drafts",
+     "days": [
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-28"
+     ],
+     "seconds": 259200
     },
     {
-     "kind": "logInTempo",
-     "count": 0,
-     "seconds": 259200,
-     "day": null
+     "kind": "toFill",
+     "days": [
+      "2026-09-29",
+      "2026-09-30"
+     ],
+     "seconds": 57600
     }
    ],
    "attention": [
@@ -5150,7 +5243,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-09-30",
-     "nextDay": "2026-10-02"
+     "nextDay": "2026-10-02",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-02",
@@ -5198,7 +5296,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-01",
-     "nextDay": "2026-10-03"
+     "nextDay": "2026-10-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-03",
@@ -5220,7 +5323,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-02",
-     "nextDay": "2026-10-04"
+     "nextDay": "2026-10-04",
+     "top": null
     },
     {
      "day": "2026-10-04",
@@ -5242,7 +5346,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-03",
-     "nextDay": "2026-10-05"
+     "nextDay": "2026-10-05",
+     "top": null
     },
     {
      "day": "2026-10-05",
@@ -5290,7 +5395,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-04",
-     "nextDay": "2026-10-06"
+     "nextDay": "2026-10-06",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-06",
@@ -5338,7 +5448,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-05",
-     "nextDay": "2026-10-07"
+     "nextDay": "2026-10-07",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 24300
+     }
     },
     {
      "day": "2026-10-07",
@@ -5386,7 +5501,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-06",
-     "nextDay": "2026-10-08"
+     "nextDay": "2026-10-08",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-08",
@@ -5434,7 +5554,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-07",
-     "nextDay": "2026-10-09"
+     "nextDay": "2026-10-09",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-09",
@@ -5466,7 +5591,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-08",
-     "nextDay": "2026-10-10"
+     "nextDay": "2026-10-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-10-10",
@@ -5488,7 +5618,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-09",
-     "nextDay": "2026-10-11"
+     "nextDay": "2026-10-11",
+     "top": null
     },
     {
      "day": "2026-10-11",
@@ -5510,7 +5641,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-10",
-     "nextDay": "2026-10-12"
+     "nextDay": "2026-10-12",
+     "top": null
     },
     {
      "day": "2026-10-12",
@@ -5558,7 +5690,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-11",
-     "nextDay": "2026-10-13"
+     "nextDay": "2026-10-13",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-10-13",
@@ -5606,7 +5743,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-12",
-     "nextDay": "2026-10-14"
+     "nextDay": "2026-10-14",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-10-14",
@@ -5654,7 +5796,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-13",
-     "nextDay": "2026-10-15"
+     "nextDay": "2026-10-15",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-15",
@@ -5702,7 +5849,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-14",
-     "nextDay": "2026-10-16"
+     "nextDay": "2026-10-16",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-16",
@@ -5750,7 +5902,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-15",
-     "nextDay": "2026-10-17"
+     "nextDay": "2026-10-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-17",
@@ -5772,7 +5929,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-16",
-     "nextDay": "2026-10-18"
+     "nextDay": "2026-10-18",
+     "top": null
     },
     {
      "day": "2026-10-18",
@@ -5794,7 +5952,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-17",
-     "nextDay": "2026-10-19"
+     "nextDay": "2026-10-19",
+     "top": null
     },
     {
      "day": "2026-10-19",
@@ -5842,7 +6001,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-18",
-     "nextDay": "2026-10-20"
+     "nextDay": "2026-10-20",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-20",
@@ -5890,7 +6054,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-19",
-     "nextDay": "2026-10-21"
+     "nextDay": "2026-10-21",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-10-21",
@@ -5938,7 +6107,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-20",
-     "nextDay": "2026-10-22"
+     "nextDay": "2026-10-22",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-22",
@@ -5986,7 +6160,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-21",
-     "nextDay": "2026-10-23"
+     "nextDay": "2026-10-23",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-23",
@@ -6034,7 +6213,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-22",
-     "nextDay": "2026-10-24"
+     "nextDay": "2026-10-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-24",
@@ -6056,7 +6240,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-23",
-     "nextDay": "2026-10-25"
+     "nextDay": "2026-10-25",
+     "top": null
     },
     {
      "day": "2026-10-25",
@@ -6078,7 +6263,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-24",
-     "nextDay": "2026-10-26"
+     "nextDay": "2026-10-26",
+     "top": null
     },
     {
      "day": "2026-10-26",
@@ -6126,7 +6312,12 @@
      ],
      "next": "2026-10-27",
      "prevDay": "2026-10-25",
-     "nextDay": "2026-10-27"
+     "nextDay": "2026-10-27",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-27",
@@ -6182,7 +6373,12 @@
      ],
      "next": "2026-10-29",
      "prevDay": "2026-10-26",
-     "nextDay": "2026-10-28"
+     "nextDay": "2026-10-28",
+     "top": {
+      "key": null,
+      "text": "Code review",
+      "seconds": 14400
+     }
     },
     {
      "day": "2026-10-28",
@@ -6230,7 +6426,12 @@
      ],
      "next": "2026-10-29",
      "prevDay": "2026-10-27",
-     "nextDay": "2026-10-29"
+     "nextDay": "2026-10-29",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-29",
@@ -6252,7 +6453,8 @@
      "sources": [],
      "next": "2026-10-30",
      "prevDay": "2026-10-28",
-     "nextDay": "2026-10-30"
+     "nextDay": "2026-10-30",
+     "top": null
     },
     {
      "day": "2026-10-30",
@@ -6274,7 +6476,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-29",
-     "nextDay": "2026-10-31"
+     "nextDay": "2026-10-31",
+     "top": null
     },
     {
      "day": "2026-10-31",
@@ -6296,7 +6499,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-30",
-     "nextDay": "2026-11-01"
+     "nextDay": "2026-11-01",
+     "top": null
     }
    ],
    "worklogs": [
@@ -8101,53 +8305,7 @@
     "logged": 576000,
     "expected": 633600,
     "short": 57600,
-    "behind": 57600,
-    "behindDays": [
-     "2026-10-29",
-     "2026-10-30"
-    ],
-    "inTempo": 316800,
-    "inTempoDays": 11,
     "toLog": 259200,
-    "draftDays": [
-     "2026-10-16",
-     "2026-10-19",
-     "2026-10-20",
-     "2026-10-21",
-     "2026-10-22",
-     "2026-10-23",
-     "2026-10-26",
-     "2026-10-28"
-    ],
-    "missing": [
-     186
-    ],
-    "missingDays": [
-     "2026-10-27"
-    ],
-    "missingSeconds": 14400,
-    "parts": [
-     {
-      "kind": "git",
-      "seconds": 470700
-     },
-     {
-      "kind": "chat",
-      "seconds": 34200
-     },
-     {
-      "kind": "absence",
-      "seconds": 28800
-     },
-     {
-      "kind": "meeting",
-      "seconds": 27900
-     },
-     {
-      "kind": "manual",
-      "seconds": 14400
-     }
-    ],
     "barParts": [
      {
       "kind": "git",
@@ -8171,30 +8329,52 @@
      }
     ]
    },
-   "todos": [
+   "groups": [
     {
-     "kind": "fillDays",
-     "count": 2,
-     "seconds": 57600,
-     "day": "2026-10-29"
+     "kind": "inTempo",
+     "days": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15"
+     ],
+     "seconds": 316800
     },
     {
-     "kind": "addTickets",
-     "count": 1,
-     "seconds": 14400,
-     "day": "2026-10-27"
+     "kind": "drafts",
+     "days": [
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-28"
+     ],
+     "seconds": 230400
     },
     {
-     "kind": "reviewDrafts",
-     "count": 8,
-     "seconds": 0,
-     "day": "2026-10-16"
+     "kind": "noTicket",
+     "days": [
+      "2026-10-27"
+     ],
+     "seconds": 14400
     },
     {
-     "kind": "logInTempo",
-     "count": 0,
-     "seconds": 259200,
-     "day": null
+     "kind": "toFill",
+     "days": [
+      "2026-10-29",
+      "2026-10-30"
+     ],
+     "seconds": 57600
     }
    ],
    "attention": [
@@ -10247,7 +10427,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-10-31",
-     "nextDay": "2026-11-02"
+     "nextDay": "2026-11-02",
+     "top": null
     },
     {
      "day": "2026-11-02",
@@ -10295,7 +10476,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-01",
-     "nextDay": "2026-11-03"
+     "nextDay": "2026-11-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-03",
@@ -10343,7 +10529,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-02",
-     "nextDay": "2026-11-04"
+     "nextDay": "2026-11-04",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-04",
@@ -10391,7 +10582,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-03",
-     "nextDay": "2026-11-05"
+     "nextDay": "2026-11-05",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-05",
@@ -10439,7 +10635,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-04",
-     "nextDay": "2026-11-06"
+     "nextDay": "2026-11-06",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-06",
@@ -10487,7 +10688,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-05",
-     "nextDay": "2026-11-07"
+     "nextDay": "2026-11-07",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-07",
@@ -10509,7 +10715,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-06",
-     "nextDay": "2026-11-08"
+     "nextDay": "2026-11-08",
+     "top": null
     },
     {
      "day": "2026-11-08",
@@ -10531,7 +10738,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-07",
-     "nextDay": "2026-11-09"
+     "nextDay": "2026-11-09",
+     "top": null
     },
     {
      "day": "2026-11-09",
@@ -10563,7 +10771,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-08",
-     "nextDay": "2026-11-10"
+     "nextDay": "2026-11-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-11-10",
@@ -10611,7 +10824,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-09",
-     "nextDay": "2026-11-11"
+     "nextDay": "2026-11-11",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-11",
@@ -10659,7 +10877,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-10",
-     "nextDay": "2026-11-12"
+     "nextDay": "2026-11-12",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-12",
@@ -10707,7 +10930,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-11",
-     "nextDay": "2026-11-13"
+     "nextDay": "2026-11-13",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-13",
@@ -10755,7 +10983,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-12",
-     "nextDay": "2026-11-14"
+     "nextDay": "2026-11-14",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-14",
@@ -10777,7 +11010,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-13",
-     "nextDay": "2026-11-15"
+     "nextDay": "2026-11-15",
+     "top": null
     },
     {
      "day": "2026-11-15",
@@ -10799,7 +11033,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-14",
-     "nextDay": "2026-11-16"
+     "nextDay": "2026-11-16",
+     "top": null
     },
     {
      "day": "2026-11-16",
@@ -10847,7 +11082,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-15",
-     "nextDay": "2026-11-17"
+     "nextDay": "2026-11-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-17",
@@ -10895,7 +11135,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-16",
-     "nextDay": "2026-11-18"
+     "nextDay": "2026-11-18",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-18",
@@ -10943,7 +11188,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-17",
-     "nextDay": "2026-11-19"
+     "nextDay": "2026-11-19",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-19",
@@ -10991,7 +11241,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-18",
-     "nextDay": "2026-11-20"
+     "nextDay": "2026-11-20",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-20",
@@ -11039,7 +11294,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-19",
-     "nextDay": "2026-11-21"
+     "nextDay": "2026-11-21",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-21",
@@ -11061,7 +11321,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-20",
-     "nextDay": "2026-11-22"
+     "nextDay": "2026-11-22",
+     "top": null
     },
     {
      "day": "2026-11-22",
@@ -11083,7 +11344,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-21",
-     "nextDay": "2026-11-23"
+     "nextDay": "2026-11-23",
+     "top": null
     },
     {
      "day": "2026-11-23",
@@ -11131,7 +11393,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-22",
-     "nextDay": "2026-11-24"
+     "nextDay": "2026-11-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-24",
@@ -11179,7 +11446,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-23",
-     "nextDay": "2026-11-25"
+     "nextDay": "2026-11-25",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 24300
+     }
     },
     {
      "day": "2026-11-25",
@@ -11227,7 +11499,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-24",
-     "nextDay": "2026-11-26"
+     "nextDay": "2026-11-26",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-26",
@@ -11275,7 +11552,12 @@
      ],
      "next": "2026-11-27",
      "prevDay": "2026-11-25",
-     "nextDay": "2026-11-27"
+     "nextDay": "2026-11-27",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-27",
@@ -11331,7 +11613,12 @@
      ],
      "next": "2026-11-16",
      "prevDay": "2026-11-26",
-     "nextDay": "2026-11-28"
+     "nextDay": "2026-11-28",
+     "top": {
+      "key": null,
+      "text": "Code review",
+      "seconds": 14400
+     }
     },
     {
      "day": "2026-11-28",
@@ -11353,7 +11640,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-27",
-     "nextDay": "2026-11-29"
+     "nextDay": "2026-11-29",
+     "top": null
     },
     {
      "day": "2026-11-29",
@@ -11375,7 +11663,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-28",
-     "nextDay": "2026-11-30"
+     "nextDay": "2026-11-30",
+     "top": null
     },
     {
      "day": "2026-11-30",
@@ -11397,7 +11686,8 @@
      "sources": [],
      "next": "2026-11-27",
      "prevDay": "2026-11-29",
-     "nextDay": "2026-12-01"
+     "nextDay": "2026-12-01",
+     "top": null
     }
    ],
    "worklogs": [
@@ -13231,51 +13521,7 @@
     "logged": 576000,
     "expected": 604800,
     "short": 28800,
-    "behind": 0,
-    "behindDays": [],
-    "inTempo": 288000,
-    "inTempoDays": 10,
     "toLog": 288000,
-    "draftDays": [
-     "2026-11-16",
-     "2026-11-17",
-     "2026-11-18",
-     "2026-11-19",
-     "2026-11-20",
-     "2026-11-23",
-     "2026-11-24",
-     "2026-11-25",
-     "2026-11-26"
-    ],
-    "missing": [
-     252
-    ],
-    "missingDays": [
-     "2026-11-27"
-    ],
-    "missingSeconds": 14400,
-    "parts": [
-     {
-      "kind": "git",
-      "seconds": 467100
-     },
-     {
-      "kind": "chat",
-      "seconds": 34200
-     },
-     {
-      "kind": "meeting",
-      "seconds": 31500
-     },
-     {
-      "kind": "absence",
-      "seconds": 28800
-     },
-     {
-      "kind": "manual",
-      "seconds": 14400
-     }
-    ],
     "barParts": [
      {
       "kind": "git",
@@ -13299,24 +13545,51 @@
      }
     ]
    },
-   "todos": [
+   "groups": [
     {
-     "kind": "addTickets",
-     "count": 1,
-     "seconds": 14400,
-     "day": "2026-11-27"
+     "kind": "inTempo",
+     "days": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13"
+     ],
+     "seconds": 288000
     },
     {
-     "kind": "reviewDrafts",
-     "count": 9,
-     "seconds": 0,
-     "day": "2026-11-16"
+     "kind": "drafts",
+     "days": [
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26"
+     ],
+     "seconds": 259200
     },
     {
-     "kind": "logInTempo",
-     "count": 0,
-     "seconds": 288000,
-     "day": null
+     "kind": "noTicket",
+     "days": [
+      "2026-11-27"
+     ],
+     "seconds": 14400
+    },
+    {
+     "kind": "upcoming",
+     "days": [
+      "2026-11-30"
+     ],
+     "seconds": 28800
     }
    ],
    "attention": [
@@ -15318,7 +15591,8 @@
      "sources": [],
      "next": "2026-09-02",
      "prevDay": "2026-08-31",
-     "nextDay": "2026-09-02"
+     "nextDay": "2026-09-02",
+     "top": null
     },
     {
      "day": "2026-09-02",
@@ -15340,7 +15614,8 @@
      "sources": [],
      "next": "2026-09-03",
      "prevDay": "2026-09-01",
-     "nextDay": "2026-09-03"
+     "nextDay": "2026-09-03",
+     "top": null
     },
     {
      "day": "2026-09-03",
@@ -15362,7 +15637,8 @@
      "sources": [],
      "next": "2026-09-04",
      "prevDay": "2026-09-02",
-     "nextDay": "2026-09-04"
+     "nextDay": "2026-09-04",
+     "top": null
     },
     {
      "day": "2026-09-04",
@@ -15384,7 +15660,8 @@
      "sources": [],
      "next": "2026-09-07",
      "prevDay": "2026-09-03",
-     "nextDay": "2026-09-05"
+     "nextDay": "2026-09-05",
+     "top": null
     },
     {
      "day": "2026-09-05",
@@ -15406,7 +15683,8 @@
      "sources": [],
      "next": "2026-09-07",
      "prevDay": "2026-09-04",
-     "nextDay": "2026-09-06"
+     "nextDay": "2026-09-06",
+     "top": null
     },
     {
      "day": "2026-09-06",
@@ -15428,7 +15706,8 @@
      "sources": [],
      "next": "2026-09-07",
      "prevDay": "2026-09-05",
-     "nextDay": "2026-09-07"
+     "nextDay": "2026-09-07",
+     "top": null
     },
     {
      "day": "2026-09-07",
@@ -15450,7 +15729,8 @@
      "sources": [],
      "next": "2026-09-08",
      "prevDay": "2026-09-06",
-     "nextDay": "2026-09-08"
+     "nextDay": "2026-09-08",
+     "top": null
     },
     {
      "day": "2026-09-08",
@@ -15472,7 +15752,8 @@
      "sources": [],
      "next": "2026-09-10",
      "prevDay": "2026-09-07",
-     "nextDay": "2026-09-09"
+     "nextDay": "2026-09-09",
+     "top": null
     },
     {
      "day": "2026-09-09",
@@ -15494,7 +15775,8 @@
      "sources": [],
      "next": "2026-09-10",
      "prevDay": "2026-09-08",
-     "nextDay": "2026-09-10"
+     "nextDay": "2026-09-10",
+     "top": null
     },
     {
      "day": "2026-09-10",
@@ -15516,7 +15798,8 @@
      "sources": [],
      "next": "2026-09-11",
      "prevDay": "2026-09-09",
-     "nextDay": "2026-09-11"
+     "nextDay": "2026-09-11",
+     "top": null
     },
     {
      "day": "2026-09-11",
@@ -15538,7 +15821,8 @@
      "sources": [],
      "next": "2026-09-14",
      "prevDay": "2026-09-10",
-     "nextDay": "2026-09-12"
+     "nextDay": "2026-09-12",
+     "top": null
     },
     {
      "day": "2026-09-12",
@@ -15560,7 +15844,8 @@
      "sources": [],
      "next": "2026-09-14",
      "prevDay": "2026-09-11",
-     "nextDay": "2026-09-13"
+     "nextDay": "2026-09-13",
+     "top": null
     },
     {
      "day": "2026-09-13",
@@ -15582,7 +15867,8 @@
      "sources": [],
      "next": "2026-09-14",
      "prevDay": "2026-09-12",
-     "nextDay": "2026-09-14"
+     "nextDay": "2026-09-14",
+     "top": null
     },
     {
      "day": "2026-09-14",
@@ -15604,7 +15890,8 @@
      "sources": [],
      "next": "2026-09-15",
      "prevDay": "2026-09-13",
-     "nextDay": "2026-09-15"
+     "nextDay": "2026-09-15",
+     "top": null
     },
     {
      "day": "2026-09-15",
@@ -15626,7 +15913,8 @@
      "sources": [],
      "next": "2026-09-16",
      "prevDay": "2026-09-14",
-     "nextDay": "2026-09-16"
+     "nextDay": "2026-09-16",
+     "top": null
     },
     {
      "day": "2026-09-16",
@@ -15648,7 +15936,8 @@
      "sources": [],
      "next": "2026-09-17",
      "prevDay": "2026-09-15",
-     "nextDay": "2026-09-17"
+     "nextDay": "2026-09-17",
+     "top": null
     },
     {
      "day": "2026-09-17",
@@ -15670,7 +15959,8 @@
      "sources": [],
      "next": "2026-09-18",
      "prevDay": "2026-09-16",
-     "nextDay": "2026-09-18"
+     "nextDay": "2026-09-18",
+     "top": null
     },
     {
      "day": "2026-09-18",
@@ -15692,7 +15982,8 @@
      "sources": [],
      "next": "2026-09-21",
      "prevDay": "2026-09-17",
-     "nextDay": "2026-09-19"
+     "nextDay": "2026-09-19",
+     "top": null
     },
     {
      "day": "2026-09-19",
@@ -15714,7 +16005,8 @@
      "sources": [],
      "next": "2026-09-21",
      "prevDay": "2026-09-18",
-     "nextDay": "2026-09-20"
+     "nextDay": "2026-09-20",
+     "top": null
     },
     {
      "day": "2026-09-20",
@@ -15736,7 +16028,8 @@
      "sources": [],
      "next": "2026-09-21",
      "prevDay": "2026-09-19",
-     "nextDay": "2026-09-21"
+     "nextDay": "2026-09-21",
+     "top": null
     },
     {
      "day": "2026-09-21",
@@ -15758,7 +16051,8 @@
      "sources": [],
      "next": "2026-09-22",
      "prevDay": "2026-09-20",
-     "nextDay": "2026-09-22"
+     "nextDay": "2026-09-22",
+     "top": null
     },
     {
      "day": "2026-09-22",
@@ -15780,7 +16074,8 @@
      "sources": [],
      "next": "2026-09-23",
      "prevDay": "2026-09-21",
-     "nextDay": "2026-09-23"
+     "nextDay": "2026-09-23",
+     "top": null
     },
     {
      "day": "2026-09-23",
@@ -15802,7 +16097,8 @@
      "sources": [],
      "next": "2026-09-24",
      "prevDay": "2026-09-22",
-     "nextDay": "2026-09-24"
+     "nextDay": "2026-09-24",
+     "top": null
     },
     {
      "day": "2026-09-24",
@@ -15824,7 +16120,8 @@
      "sources": [],
      "next": "2026-09-25",
      "prevDay": "2026-09-23",
-     "nextDay": "2026-09-25"
+     "nextDay": "2026-09-25",
+     "top": null
     },
     {
      "day": "2026-09-25",
@@ -15846,7 +16143,8 @@
      "sources": [],
      "next": "2026-09-28",
      "prevDay": "2026-09-24",
-     "nextDay": "2026-09-26"
+     "nextDay": "2026-09-26",
+     "top": null
     },
     {
      "day": "2026-09-26",
@@ -15868,7 +16166,8 @@
      "sources": [],
      "next": "2026-09-28",
      "prevDay": "2026-09-25",
-     "nextDay": "2026-09-27"
+     "nextDay": "2026-09-27",
+     "top": null
     },
     {
      "day": "2026-09-27",
@@ -15890,7 +16189,8 @@
      "sources": [],
      "next": "2026-09-28",
      "prevDay": "2026-09-26",
-     "nextDay": "2026-09-28"
+     "nextDay": "2026-09-28",
+     "top": null
     },
     {
      "day": "2026-09-28",
@@ -15912,7 +16212,8 @@
      "sources": [],
      "next": "2026-09-29",
      "prevDay": "2026-09-27",
-     "nextDay": "2026-09-29"
+     "nextDay": "2026-09-29",
+     "top": null
     },
     {
      "day": "2026-09-29",
@@ -15934,7 +16235,8 @@
      "sources": [],
      "next": "2026-09-30",
      "prevDay": "2026-09-28",
-     "nextDay": "2026-09-30"
+     "nextDay": "2026-09-30",
+     "top": null
     },
     {
      "day": "2026-09-30",
@@ -15956,7 +16258,8 @@
      "sources": [],
      "next": "2026-09-01",
      "prevDay": "2026-09-29",
-     "nextDay": "2026-10-01"
+     "nextDay": "2026-10-01",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -15966,46 +16269,36 @@
     "logged": 0,
     "expected": 633600,
     "short": 633600,
-    "behind": 604800,
-    "behindDays": [
-     "2026-09-01",
-     "2026-09-02",
-     "2026-09-03",
-     "2026-09-04",
-     "2026-09-07",
-     "2026-09-08",
-     "2026-09-10",
-     "2026-09-11",
-     "2026-09-14",
-     "2026-09-15",
-     "2026-09-16",
-     "2026-09-17",
-     "2026-09-18",
-     "2026-09-21",
-     "2026-09-22",
-     "2026-09-23",
-     "2026-09-24",
-     "2026-09-25",
-     "2026-09-28",
-     "2026-09-29",
-     "2026-09-30"
-    ],
-    "inTempo": 0,
-    "inTempoDays": 0,
     "toLog": 0,
-    "draftDays": [],
-    "missing": [],
-    "missingDays": [],
-    "missingSeconds": 0,
-    "parts": [],
     "barParts": []
    },
-   "todos": [
+   "groups": [
     {
-     "kind": "fillDays",
-     "count": 21,
-     "seconds": 604800,
-     "day": "2026-09-01"
+     "kind": "toFill",
+     "days": [
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30"
+     ],
+     "seconds": 604800
     }
    ],
    "attention": [
@@ -16175,7 +16468,8 @@
      "sources": [],
      "next": "2026-10-02",
      "prevDay": "2026-09-30",
-     "nextDay": "2026-10-02"
+     "nextDay": "2026-10-02",
+     "top": null
     },
     {
      "day": "2026-10-02",
@@ -16197,7 +16491,8 @@
      "sources": [],
      "next": "2026-10-05",
      "prevDay": "2026-10-01",
-     "nextDay": "2026-10-03"
+     "nextDay": "2026-10-03",
+     "top": null
     },
     {
      "day": "2026-10-03",
@@ -16219,7 +16514,8 @@
      "sources": [],
      "next": "2026-10-05",
      "prevDay": "2026-10-02",
-     "nextDay": "2026-10-04"
+     "nextDay": "2026-10-04",
+     "top": null
     },
     {
      "day": "2026-10-04",
@@ -16241,7 +16537,8 @@
      "sources": [],
      "next": "2026-10-05",
      "prevDay": "2026-10-03",
-     "nextDay": "2026-10-05"
+     "nextDay": "2026-10-05",
+     "top": null
     },
     {
      "day": "2026-10-05",
@@ -16263,7 +16560,8 @@
      "sources": [],
      "next": "2026-10-06",
      "prevDay": "2026-10-04",
-     "nextDay": "2026-10-06"
+     "nextDay": "2026-10-06",
+     "top": null
     },
     {
      "day": "2026-10-06",
@@ -16285,7 +16583,8 @@
      "sources": [],
      "next": "2026-10-07",
      "prevDay": "2026-10-05",
-     "nextDay": "2026-10-07"
+     "nextDay": "2026-10-07",
+     "top": null
     },
     {
      "day": "2026-10-07",
@@ -16307,7 +16606,8 @@
      "sources": [],
      "next": "2026-10-08",
      "prevDay": "2026-10-06",
-     "nextDay": "2026-10-08"
+     "nextDay": "2026-10-08",
+     "top": null
     },
     {
      "day": "2026-10-08",
@@ -16329,7 +16629,8 @@
      "sources": [],
      "next": "2026-10-12",
      "prevDay": "2026-10-07",
-     "nextDay": "2026-10-09"
+     "nextDay": "2026-10-09",
+     "top": null
     },
     {
      "day": "2026-10-09",
@@ -16351,7 +16652,8 @@
      "sources": [],
      "next": "2026-10-12",
      "prevDay": "2026-10-08",
-     "nextDay": "2026-10-10"
+     "nextDay": "2026-10-10",
+     "top": null
     },
     {
      "day": "2026-10-10",
@@ -16373,7 +16675,8 @@
      "sources": [],
      "next": "2026-10-12",
      "prevDay": "2026-10-09",
-     "nextDay": "2026-10-11"
+     "nextDay": "2026-10-11",
+     "top": null
     },
     {
      "day": "2026-10-11",
@@ -16395,7 +16698,8 @@
      "sources": [],
      "next": "2026-10-12",
      "prevDay": "2026-10-10",
-     "nextDay": "2026-10-12"
+     "nextDay": "2026-10-12",
+     "top": null
     },
     {
      "day": "2026-10-12",
@@ -16417,7 +16721,8 @@
      "sources": [],
      "next": "2026-10-13",
      "prevDay": "2026-10-11",
-     "nextDay": "2026-10-13"
+     "nextDay": "2026-10-13",
+     "top": null
     },
     {
      "day": "2026-10-13",
@@ -16439,7 +16744,8 @@
      "sources": [],
      "next": "2026-10-14",
      "prevDay": "2026-10-12",
-     "nextDay": "2026-10-14"
+     "nextDay": "2026-10-14",
+     "top": null
     },
     {
      "day": "2026-10-14",
@@ -16461,7 +16767,8 @@
      "sources": [],
      "next": "2026-10-15",
      "prevDay": "2026-10-13",
-     "nextDay": "2026-10-15"
+     "nextDay": "2026-10-15",
+     "top": null
     },
     {
      "day": "2026-10-15",
@@ -16483,7 +16790,8 @@
      "sources": [],
      "next": "2026-10-16",
      "prevDay": "2026-10-14",
-     "nextDay": "2026-10-16"
+     "nextDay": "2026-10-16",
+     "top": null
     },
     {
      "day": "2026-10-16",
@@ -16505,7 +16813,8 @@
      "sources": [],
      "next": "2026-10-19",
      "prevDay": "2026-10-15",
-     "nextDay": "2026-10-17"
+     "nextDay": "2026-10-17",
+     "top": null
     },
     {
      "day": "2026-10-17",
@@ -16527,7 +16836,8 @@
      "sources": [],
      "next": "2026-10-19",
      "prevDay": "2026-10-16",
-     "nextDay": "2026-10-18"
+     "nextDay": "2026-10-18",
+     "top": null
     },
     {
      "day": "2026-10-18",
@@ -16549,7 +16859,8 @@
      "sources": [],
      "next": "2026-10-19",
      "prevDay": "2026-10-17",
-     "nextDay": "2026-10-19"
+     "nextDay": "2026-10-19",
+     "top": null
     },
     {
      "day": "2026-10-19",
@@ -16571,7 +16882,8 @@
      "sources": [],
      "next": "2026-10-20",
      "prevDay": "2026-10-18",
-     "nextDay": "2026-10-20"
+     "nextDay": "2026-10-20",
+     "top": null
     },
     {
      "day": "2026-10-20",
@@ -16593,7 +16905,8 @@
      "sources": [],
      "next": "2026-10-21",
      "prevDay": "2026-10-19",
-     "nextDay": "2026-10-21"
+     "nextDay": "2026-10-21",
+     "top": null
     },
     {
      "day": "2026-10-21",
@@ -16615,7 +16928,8 @@
      "sources": [],
      "next": "2026-10-22",
      "prevDay": "2026-10-20",
-     "nextDay": "2026-10-22"
+     "nextDay": "2026-10-22",
+     "top": null
     },
     {
      "day": "2026-10-22",
@@ -16637,7 +16951,8 @@
      "sources": [],
      "next": "2026-10-23",
      "prevDay": "2026-10-21",
-     "nextDay": "2026-10-23"
+     "nextDay": "2026-10-23",
+     "top": null
     },
     {
      "day": "2026-10-23",
@@ -16659,7 +16974,8 @@
      "sources": [],
      "next": "2026-10-26",
      "prevDay": "2026-10-22",
-     "nextDay": "2026-10-24"
+     "nextDay": "2026-10-24",
+     "top": null
     },
     {
      "day": "2026-10-24",
@@ -16681,7 +16997,8 @@
      "sources": [],
      "next": "2026-10-26",
      "prevDay": "2026-10-23",
-     "nextDay": "2026-10-25"
+     "nextDay": "2026-10-25",
+     "top": null
     },
     {
      "day": "2026-10-25",
@@ -16703,7 +17020,8 @@
      "sources": [],
      "next": "2026-10-26",
      "prevDay": "2026-10-24",
-     "nextDay": "2026-10-26"
+     "nextDay": "2026-10-26",
+     "top": null
     },
     {
      "day": "2026-10-26",
@@ -16725,7 +17043,8 @@
      "sources": [],
      "next": "2026-10-27",
      "prevDay": "2026-10-25",
-     "nextDay": "2026-10-27"
+     "nextDay": "2026-10-27",
+     "top": null
     },
     {
      "day": "2026-10-27",
@@ -16747,7 +17066,8 @@
      "sources": [],
      "next": "2026-10-28",
      "prevDay": "2026-10-26",
-     "nextDay": "2026-10-28"
+     "nextDay": "2026-10-28",
+     "top": null
     },
     {
      "day": "2026-10-28",
@@ -16769,7 +17089,8 @@
      "sources": [],
      "next": "2026-10-29",
      "prevDay": "2026-10-27",
-     "nextDay": "2026-10-29"
+     "nextDay": "2026-10-29",
+     "top": null
     },
     {
      "day": "2026-10-29",
@@ -16791,7 +17112,8 @@
      "sources": [],
      "next": "2026-10-30",
      "prevDay": "2026-10-28",
-     "nextDay": "2026-10-30"
+     "nextDay": "2026-10-30",
+     "top": null
     },
     {
      "day": "2026-10-30",
@@ -16813,7 +17135,8 @@
      "sources": [],
      "next": "2026-10-01",
      "prevDay": "2026-10-29",
-     "nextDay": "2026-10-31"
+     "nextDay": "2026-10-31",
+     "top": null
     },
     {
      "day": "2026-10-31",
@@ -16835,7 +17158,8 @@
      "sources": [],
      "next": "2026-10-01",
      "prevDay": "2026-10-30",
-     "nextDay": "2026-11-01"
+     "nextDay": "2026-11-01",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -16845,46 +17169,36 @@
     "logged": 0,
     "expected": 633600,
     "short": 633600,
-    "behind": 604800,
-    "behindDays": [
-     "2026-10-01",
-     "2026-10-02",
-     "2026-10-05",
-     "2026-10-06",
-     "2026-10-07",
-     "2026-10-08",
-     "2026-10-12",
-     "2026-10-13",
-     "2026-10-14",
-     "2026-10-15",
-     "2026-10-16",
-     "2026-10-19",
-     "2026-10-20",
-     "2026-10-21",
-     "2026-10-22",
-     "2026-10-23",
-     "2026-10-26",
-     "2026-10-27",
-     "2026-10-28",
-     "2026-10-29",
-     "2026-10-30"
-    ],
-    "inTempo": 0,
-    "inTempoDays": 0,
     "toLog": 0,
-    "draftDays": [],
-    "missing": [],
-    "missingDays": [],
-    "missingSeconds": 0,
-    "parts": [],
     "barParts": []
    },
-   "todos": [
+   "groups": [
     {
-     "kind": "fillDays",
-     "count": 21,
-     "seconds": 604800,
-     "day": "2026-10-01"
+     "kind": "toFill",
+     "days": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+     ],
+     "seconds": 604800
     }
    ],
    "attention": [
@@ -17063,7 +17377,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-31",
-     "nextDay": "2026-11-02"
+     "nextDay": "2026-11-02",
+     "top": null
     },
     {
      "day": "2026-11-02",
@@ -17085,7 +17400,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-01",
-     "nextDay": "2026-11-03"
+     "nextDay": "2026-11-03",
+     "top": null
     },
     {
      "day": "2026-11-03",
@@ -17107,7 +17423,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-02",
-     "nextDay": "2026-11-04"
+     "nextDay": "2026-11-04",
+     "top": null
     },
     {
      "day": "2026-11-04",
@@ -17129,7 +17446,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-03",
-     "nextDay": "2026-11-05"
+     "nextDay": "2026-11-05",
+     "top": null
     },
     {
      "day": "2026-11-05",
@@ -17151,7 +17469,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-04",
-     "nextDay": "2026-11-06"
+     "nextDay": "2026-11-06",
+     "top": null
     },
     {
      "day": "2026-11-06",
@@ -17173,7 +17492,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-05",
-     "nextDay": "2026-11-07"
+     "nextDay": "2026-11-07",
+     "top": null
     },
     {
      "day": "2026-11-07",
@@ -17195,7 +17515,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-06",
-     "nextDay": "2026-11-08"
+     "nextDay": "2026-11-08",
+     "top": null
     },
     {
      "day": "2026-11-08",
@@ -17217,7 +17538,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-07",
-     "nextDay": "2026-11-09"
+     "nextDay": "2026-11-09",
+     "top": null
     },
     {
      "day": "2026-11-09",
@@ -17239,7 +17561,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-08",
-     "nextDay": "2026-11-10"
+     "nextDay": "2026-11-10",
+     "top": null
     },
     {
      "day": "2026-11-10",
@@ -17261,7 +17584,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-09",
-     "nextDay": "2026-11-11"
+     "nextDay": "2026-11-11",
+     "top": null
     },
     {
      "day": "2026-11-11",
@@ -17283,7 +17607,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-10",
-     "nextDay": "2026-11-12"
+     "nextDay": "2026-11-12",
+     "top": null
     },
     {
      "day": "2026-11-12",
@@ -17305,7 +17630,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-11",
-     "nextDay": "2026-11-13"
+     "nextDay": "2026-11-13",
+     "top": null
     },
     {
      "day": "2026-11-13",
@@ -17327,7 +17653,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-12",
-     "nextDay": "2026-11-14"
+     "nextDay": "2026-11-14",
+     "top": null
     },
     {
      "day": "2026-11-14",
@@ -17349,7 +17676,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-13",
-     "nextDay": "2026-11-15"
+     "nextDay": "2026-11-15",
+     "top": null
     },
     {
      "day": "2026-11-15",
@@ -17371,7 +17699,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-14",
-     "nextDay": "2026-11-16"
+     "nextDay": "2026-11-16",
+     "top": null
     },
     {
      "day": "2026-11-16",
@@ -17393,7 +17722,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-15",
-     "nextDay": "2026-11-17"
+     "nextDay": "2026-11-17",
+     "top": null
     },
     {
      "day": "2026-11-17",
@@ -17415,7 +17745,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-16",
-     "nextDay": "2026-11-18"
+     "nextDay": "2026-11-18",
+     "top": null
     },
     {
      "day": "2026-11-18",
@@ -17437,7 +17768,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-17",
-     "nextDay": "2026-11-19"
+     "nextDay": "2026-11-19",
+     "top": null
     },
     {
      "day": "2026-11-19",
@@ -17459,7 +17791,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-18",
-     "nextDay": "2026-11-20"
+     "nextDay": "2026-11-20",
+     "top": null
     },
     {
      "day": "2026-11-20",
@@ -17481,7 +17814,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-19",
-     "nextDay": "2026-11-21"
+     "nextDay": "2026-11-21",
+     "top": null
     },
     {
      "day": "2026-11-21",
@@ -17503,7 +17837,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-20",
-     "nextDay": "2026-11-22"
+     "nextDay": "2026-11-22",
+     "top": null
     },
     {
      "day": "2026-11-22",
@@ -17525,7 +17860,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-21",
-     "nextDay": "2026-11-23"
+     "nextDay": "2026-11-23",
+     "top": null
     },
     {
      "day": "2026-11-23",
@@ -17547,7 +17883,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-22",
-     "nextDay": "2026-11-24"
+     "nextDay": "2026-11-24",
+     "top": null
     },
     {
      "day": "2026-11-24",
@@ -17569,7 +17906,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-23",
-     "nextDay": "2026-11-25"
+     "nextDay": "2026-11-25",
+     "top": null
     },
     {
      "day": "2026-11-25",
@@ -17591,7 +17929,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-24",
-     "nextDay": "2026-11-26"
+     "nextDay": "2026-11-26",
+     "top": null
     },
     {
      "day": "2026-11-26",
@@ -17613,7 +17952,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-25",
-     "nextDay": "2026-11-27"
+     "nextDay": "2026-11-27",
+     "top": null
     },
     {
      "day": "2026-11-27",
@@ -17635,7 +17975,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-26",
-     "nextDay": "2026-11-28"
+     "nextDay": "2026-11-28",
+     "top": null
     },
     {
      "day": "2026-11-28",
@@ -17657,7 +17998,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-27",
-     "nextDay": "2026-11-29"
+     "nextDay": "2026-11-29",
+     "top": null
     },
     {
      "day": "2026-11-29",
@@ -17679,7 +18021,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-28",
-     "nextDay": "2026-11-30"
+     "nextDay": "2026-11-30",
+     "top": null
     },
     {
      "day": "2026-11-30",
@@ -17701,7 +18044,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-29",
-     "nextDay": "2026-12-01"
+     "nextDay": "2026-12-01",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -17711,19 +18055,37 @@
     "logged": 0,
     "expected": 604800,
     "short": 604800,
-    "behind": 0,
-    "behindDays": [],
-    "inTempo": 0,
-    "inTempoDays": 0,
     "toLog": 0,
-    "draftDays": [],
-    "missing": [],
-    "missingDays": [],
-    "missingSeconds": 0,
-    "parts": [],
     "barParts": []
    },
-   "todos": [],
+   "groups": [
+    {
+     "kind": "upcoming",
+     "days": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30"
+     ],
+     "seconds": 576000
+    }
+   ],
    "attention": [],
    "drafts": [],
    "queue": [],
@@ -17794,7 +18156,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-08-30",
-     "nextDay": "2026-09-01"
+     "nextDay": "2026-09-01",
+     "top": null
     },
     {
      "day": "2026-09-01",
@@ -17842,7 +18205,12 @@
      ],
      "next": null,
      "prevDay": "2026-08-31",
-     "nextDay": "2026-09-02"
+     "nextDay": "2026-09-02",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-02",
@@ -17890,7 +18258,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-01",
-     "nextDay": "2026-09-03"
+     "nextDay": "2026-09-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-03",
@@ -17938,7 +18311,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-02",
-     "nextDay": "2026-09-04"
+     "nextDay": "2026-09-04",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-04",
@@ -17986,7 +18364,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-03",
-     "nextDay": "2026-09-05"
+     "nextDay": "2026-09-05",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-05",
@@ -18008,7 +18391,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-04",
-     "nextDay": "2026-09-06"
+     "nextDay": "2026-09-06",
+     "top": null
     },
     {
      "day": "2026-09-06",
@@ -18030,7 +18414,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-05",
-     "nextDay": "2026-09-07"
+     "nextDay": "2026-09-07",
+     "top": null
     }
    ],
    "worklogs": [
@@ -18467,7 +18852,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-06",
-     "nextDay": "2026-09-08"
+     "nextDay": "2026-09-08",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-08",
@@ -18515,7 +18905,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-07",
-     "nextDay": "2026-09-09"
+     "nextDay": "2026-09-09",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-09",
@@ -18547,7 +18942,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-08",
-     "nextDay": "2026-09-10"
+     "nextDay": "2026-09-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-09-10",
@@ -18595,7 +18995,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-09",
-     "nextDay": "2026-09-11"
+     "nextDay": "2026-09-11",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-11",
@@ -18643,7 +19048,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-10",
-     "nextDay": "2026-09-12"
+     "nextDay": "2026-09-12",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-12",
@@ -18665,7 +19075,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-11",
-     "nextDay": "2026-09-13"
+     "nextDay": "2026-09-13",
+     "top": null
     },
     {
      "day": "2026-09-13",
@@ -18687,7 +19098,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-12",
-     "nextDay": "2026-09-14"
+     "nextDay": "2026-09-14",
+     "top": null
     }
    ],
    "worklogs": [
@@ -19153,7 +19565,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-13",
-     "nextDay": "2026-09-15"
+     "nextDay": "2026-09-15",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-15",
@@ -19201,7 +19618,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-14",
-     "nextDay": "2026-09-16"
+     "nextDay": "2026-09-16",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-16",
@@ -19249,7 +19671,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-15",
-     "nextDay": "2026-09-17"
+     "nextDay": "2026-09-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-17",
@@ -19297,7 +19724,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-16",
-     "nextDay": "2026-09-18"
+     "nextDay": "2026-09-18",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-18",
@@ -19345,7 +19777,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-17",
-     "nextDay": "2026-09-19"
+     "nextDay": "2026-09-19",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-09-19",
@@ -19367,7 +19804,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-18",
-     "nextDay": "2026-09-20"
+     "nextDay": "2026-09-20",
+     "top": null
     },
     {
      "day": "2026-09-20",
@@ -19389,7 +19827,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-19",
-     "nextDay": "2026-09-21"
+     "nextDay": "2026-09-21",
+     "top": null
     }
    ],
    "worklogs": [
@@ -19913,7 +20352,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-20",
-     "nextDay": "2026-09-22"
+     "nextDay": "2026-09-22",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-22",
@@ -19961,7 +20405,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-21",
-     "nextDay": "2026-09-23"
+     "nextDay": "2026-09-23",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-09-23",
@@ -20009,7 +20458,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-22",
-     "nextDay": "2026-09-24"
+     "nextDay": "2026-09-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-24",
@@ -20057,7 +20511,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-23",
-     "nextDay": "2026-09-25"
+     "nextDay": "2026-09-25",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-09-25",
@@ -20105,7 +20564,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-24",
-     "nextDay": "2026-09-26"
+     "nextDay": "2026-09-26",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-26",
@@ -20127,7 +20591,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-25",
-     "nextDay": "2026-09-27"
+     "nextDay": "2026-09-27",
+     "top": null
     },
     {
      "day": "2026-09-27",
@@ -20149,7 +20614,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-26",
-     "nextDay": "2026-09-28"
+     "nextDay": "2026-09-28",
+     "top": null
     }
    ],
    "worklogs": [
@@ -20673,7 +21139,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-27",
-     "nextDay": "2026-09-29"
+     "nextDay": "2026-09-29",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-09-29",
@@ -20695,7 +21166,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-28",
-     "nextDay": "2026-09-30"
+     "nextDay": "2026-09-30",
+     "top": null
     },
     {
      "day": "2026-09-30",
@@ -20717,7 +21189,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-29",
-     "nextDay": "2026-10-01"
+     "nextDay": "2026-10-01",
+     "top": null
     },
     {
      "day": "2026-10-01",
@@ -20765,7 +21238,12 @@
      ],
      "next": null,
      "prevDay": "2026-09-30",
-     "nextDay": "2026-10-02"
+     "nextDay": "2026-10-02",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-02",
@@ -20813,7 +21291,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-01",
-     "nextDay": "2026-10-03"
+     "nextDay": "2026-10-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-03",
@@ -20835,7 +21318,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-02",
-     "nextDay": "2026-10-04"
+     "nextDay": "2026-10-04",
+     "top": null
     },
     {
      "day": "2026-10-04",
@@ -20857,7 +21341,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-03",
-     "nextDay": "2026-10-05"
+     "nextDay": "2026-10-05",
+     "top": null
     }
    ],
    "worklogs": [
@@ -21178,7 +21663,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-04",
-     "nextDay": "2026-10-06"
+     "nextDay": "2026-10-06",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-06",
@@ -21226,7 +21716,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-05",
-     "nextDay": "2026-10-07"
+     "nextDay": "2026-10-07",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 24300
+     }
     },
     {
      "day": "2026-10-07",
@@ -21274,7 +21769,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-06",
-     "nextDay": "2026-10-08"
+     "nextDay": "2026-10-08",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-08",
@@ -21322,7 +21822,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-07",
-     "nextDay": "2026-10-09"
+     "nextDay": "2026-10-09",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-09",
@@ -21354,7 +21859,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-08",
-     "nextDay": "2026-10-10"
+     "nextDay": "2026-10-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-10-10",
@@ -21376,7 +21886,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-09",
-     "nextDay": "2026-10-11"
+     "nextDay": "2026-10-11",
+     "top": null
     },
     {
      "day": "2026-10-11",
@@ -21398,7 +21909,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-10",
-     "nextDay": "2026-10-12"
+     "nextDay": "2026-10-12",
+     "top": null
     }
    ],
    "worklogs": [
@@ -21864,7 +22376,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-11",
-     "nextDay": "2026-10-13"
+     "nextDay": "2026-10-13",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-10-13",
@@ -21912,7 +22429,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-12",
-     "nextDay": "2026-10-14"
+     "nextDay": "2026-10-14",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-10-14",
@@ -21960,7 +22482,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-13",
-     "nextDay": "2026-10-15"
+     "nextDay": "2026-10-15",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-15",
@@ -22008,7 +22535,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-14",
-     "nextDay": "2026-10-16"
+     "nextDay": "2026-10-16",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-16",
@@ -22056,7 +22588,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-15",
-     "nextDay": "2026-10-17"
+     "nextDay": "2026-10-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-17",
@@ -22078,7 +22615,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-16",
-     "nextDay": "2026-10-18"
+     "nextDay": "2026-10-18",
+     "top": null
     },
     {
      "day": "2026-10-18",
@@ -22100,7 +22638,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-17",
-     "nextDay": "2026-10-19"
+     "nextDay": "2026-10-19",
+     "top": null
     }
    ],
    "worklogs": [
@@ -22624,7 +23163,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-18",
-     "nextDay": "2026-10-20"
+     "nextDay": "2026-10-20",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-20",
@@ -22672,7 +23216,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-19",
-     "nextDay": "2026-10-21"
+     "nextDay": "2026-10-21",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-10-21",
@@ -22720,7 +23269,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-20",
-     "nextDay": "2026-10-22"
+     "nextDay": "2026-10-22",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-22",
@@ -22768,7 +23322,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-21",
-     "nextDay": "2026-10-23"
+     "nextDay": "2026-10-23",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-23",
@@ -22816,7 +23375,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-22",
-     "nextDay": "2026-10-24"
+     "nextDay": "2026-10-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-24",
@@ -22838,7 +23402,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-23",
-     "nextDay": "2026-10-25"
+     "nextDay": "2026-10-25",
+     "top": null
     },
     {
      "day": "2026-10-25",
@@ -22860,7 +23425,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-24",
-     "nextDay": "2026-10-26"
+     "nextDay": "2026-10-26",
+     "top": null
     }
    ],
    "worklogs": [
@@ -23384,7 +23950,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-25",
-     "nextDay": "2026-10-27"
+     "nextDay": "2026-10-27",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-27",
@@ -23440,7 +24011,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-26",
-     "nextDay": "2026-10-28"
+     "nextDay": "2026-10-28",
+     "top": {
+      "key": null,
+      "text": "Code review",
+      "seconds": 14400
+     }
     },
     {
      "day": "2026-10-28",
@@ -23488,7 +24064,12 @@
      ],
      "next": null,
      "prevDay": "2026-10-27",
-     "nextDay": "2026-10-29"
+     "nextDay": "2026-10-29",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-10-29",
@@ -23510,7 +24091,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-28",
-     "nextDay": "2026-10-30"
+     "nextDay": "2026-10-30",
+     "top": null
     },
     {
      "day": "2026-10-30",
@@ -23532,7 +24114,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-29",
-     "nextDay": "2026-10-31"
+     "nextDay": "2026-10-31",
+     "top": null
     },
     {
      "day": "2026-10-31",
@@ -23554,7 +24137,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-30",
-     "nextDay": "2026-11-01"
+     "nextDay": "2026-11-01",
+     "top": null
     },
     {
      "day": "2026-11-01",
@@ -23576,7 +24160,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-31",
-     "nextDay": "2026-11-02"
+     "nextDay": "2026-11-02",
+     "top": null
     }
    ],
    "worklogs": [
@@ -23922,7 +24507,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-01",
-     "nextDay": "2026-11-03"
+     "nextDay": "2026-11-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-03",
@@ -23970,7 +24560,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-02",
-     "nextDay": "2026-11-04"
+     "nextDay": "2026-11-04",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-04",
@@ -24018,7 +24613,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-03",
-     "nextDay": "2026-11-05"
+     "nextDay": "2026-11-05",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-05",
@@ -24066,7 +24666,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-04",
-     "nextDay": "2026-11-06"
+     "nextDay": "2026-11-06",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-06",
@@ -24114,7 +24719,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-05",
-     "nextDay": "2026-11-07"
+     "nextDay": "2026-11-07",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-07",
@@ -24136,7 +24746,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-06",
-     "nextDay": "2026-11-08"
+     "nextDay": "2026-11-08",
+     "top": null
     },
     {
      "day": "2026-11-08",
@@ -24158,7 +24769,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-07",
-     "nextDay": "2026-11-09"
+     "nextDay": "2026-11-09",
+     "top": null
     }
    ],
    "worklogs": [
@@ -24666,7 +25278,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-08",
-     "nextDay": "2026-11-10"
+     "nextDay": "2026-11-10",
+     "top": {
+      "key": "LEAVE-1",
+      "text": "Szabadság",
+      "seconds": 28800
+     }
     },
     {
      "day": "2026-11-10",
@@ -24714,7 +25331,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-09",
-     "nextDay": "2026-11-11"
+     "nextDay": "2026-11-11",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-11",
@@ -24762,7 +25384,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-10",
-     "nextDay": "2026-11-12"
+     "nextDay": "2026-11-12",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-12",
@@ -24810,7 +25437,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-11",
-     "nextDay": "2026-11-13"
+     "nextDay": "2026-11-13",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-13",
@@ -24858,7 +25490,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-12",
-     "nextDay": "2026-11-14"
+     "nextDay": "2026-11-14",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-14",
@@ -24880,7 +25517,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-13",
-     "nextDay": "2026-11-15"
+     "nextDay": "2026-11-15",
+     "top": null
     },
     {
      "day": "2026-11-15",
@@ -24902,7 +25540,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-14",
-     "nextDay": "2026-11-16"
+     "nextDay": "2026-11-16",
+     "top": null
     }
    ],
    "worklogs": [
@@ -25368,7 +26007,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-15",
-     "nextDay": "2026-11-17"
+     "nextDay": "2026-11-17",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-17",
@@ -25416,7 +26060,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-16",
-     "nextDay": "2026-11-18"
+     "nextDay": "2026-11-18",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-11-18",
@@ -25464,7 +26113,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-17",
-     "nextDay": "2026-11-19"
+     "nextDay": "2026-11-19",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 27900
+     }
     },
     {
      "day": "2026-11-19",
@@ -25512,7 +26166,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-18",
-     "nextDay": "2026-11-20"
+     "nextDay": "2026-11-20",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-20",
@@ -25560,7 +26219,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-19",
-     "nextDay": "2026-11-21"
+     "nextDay": "2026-11-21",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-21",
@@ -25582,7 +26246,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-20",
-     "nextDay": "2026-11-22"
+     "nextDay": "2026-11-22",
+     "top": null
     },
     {
      "day": "2026-11-22",
@@ -25604,7 +26269,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-21",
-     "nextDay": "2026-11-23"
+     "nextDay": "2026-11-23",
+     "top": null
     }
    ],
    "worklogs": [
@@ -26128,7 +26794,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-22",
-     "nextDay": "2026-11-24"
+     "nextDay": "2026-11-24",
+     "top": {
+      "key": "NOVA-63",
+      "text": "Usage charts for the admin view",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-24",
@@ -26176,7 +26847,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-23",
-     "nextDay": "2026-11-25"
+     "nextDay": "2026-11-25",
+     "top": {
+      "key": "ORB-214",
+      "text": "Offline mode for saved trips",
+      "seconds": 24300
+     }
     },
     {
      "day": "2026-11-25",
@@ -26224,7 +26900,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-24",
-     "nextDay": "2026-11-26"
+     "nextDay": "2026-11-26",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-26",
@@ -26272,7 +26953,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-25",
-     "nextDay": "2026-11-27"
+     "nextDay": "2026-11-27",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-11-27",
@@ -26328,7 +27014,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-26",
-     "nextDay": "2026-11-28"
+     "nextDay": "2026-11-28",
+     "top": {
+      "key": null,
+      "text": "Code review",
+      "seconds": 14400
+     }
     },
     {
      "day": "2026-11-28",
@@ -26350,7 +27041,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-27",
-     "nextDay": "2026-11-29"
+     "nextDay": "2026-11-29",
+     "top": null
     },
     {
      "day": "2026-11-29",
@@ -26372,7 +27064,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-28",
-     "nextDay": "2026-11-30"
+     "nextDay": "2026-11-30",
+     "top": null
     }
    ],
    "worklogs": [
@@ -26895,7 +27588,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-29",
-     "nextDay": "2026-12-01"
+     "nextDay": "2026-12-01",
+     "top": null
     },
     {
      "day": "2026-12-01",
@@ -26943,7 +27637,12 @@
      ],
      "next": null,
      "prevDay": "2026-11-30",
-     "nextDay": "2026-12-02"
+     "nextDay": "2026-12-02",
+     "top": {
+      "key": "ORB-227",
+      "text": "Faster search index rebuild",
+      "seconds": 22500
+     }
     },
     {
      "day": "2026-12-02",
@@ -26991,7 +27690,12 @@
      ],
      "next": null,
      "prevDay": "2026-12-01",
-     "nextDay": "2026-12-03"
+     "nextDay": "2026-12-03",
+     "top": {
+      "key": "ORB-231",
+      "text": "Export trips as calendar files",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-12-03",
@@ -27039,7 +27743,12 @@
      ],
      "next": null,
      "prevDay": "2026-12-02",
-     "nextDay": "2026-12-04"
+     "nextDay": "2026-12-04",
+     "top": {
+      "key": "NOVA-58",
+      "text": "Dashboard filters and saved views",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-12-04",
@@ -27087,7 +27796,12 @@
      ],
      "next": null,
      "prevDay": "2026-12-03",
-     "nextDay": "2026-12-05"
+     "nextDay": "2026-12-05",
+     "top": {
+      "key": "ORB-240",
+      "text": "Push notifications for gate changes",
+      "seconds": 26100
+     }
     },
     {
      "day": "2026-12-05",
@@ -27109,7 +27823,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-04",
-     "nextDay": "2026-12-06"
+     "nextDay": "2026-12-06",
+     "top": null
     },
     {
      "day": "2026-12-06",
@@ -27131,7 +27846,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-05",
-     "nextDay": "2026-12-07"
+     "nextDay": "2026-12-07",
+     "top": null
     }
    ],
    "worklogs": [
@@ -27544,7 +28260,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-08-30",
-     "nextDay": "2026-09-01"
+     "nextDay": "2026-09-01",
+     "top": null
     },
     {
      "day": "2026-09-01",
@@ -27566,7 +28283,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-08-31",
-     "nextDay": "2026-09-02"
+     "nextDay": "2026-09-02",
+     "top": null
     },
     {
      "day": "2026-09-02",
@@ -27588,7 +28306,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-01",
-     "nextDay": "2026-09-03"
+     "nextDay": "2026-09-03",
+     "top": null
     },
     {
      "day": "2026-09-03",
@@ -27610,7 +28329,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-02",
-     "nextDay": "2026-09-04"
+     "nextDay": "2026-09-04",
+     "top": null
     },
     {
      "day": "2026-09-04",
@@ -27632,7 +28352,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-03",
-     "nextDay": "2026-09-05"
+     "nextDay": "2026-09-05",
+     "top": null
     },
     {
      "day": "2026-09-05",
@@ -27654,7 +28375,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-04",
-     "nextDay": "2026-09-06"
+     "nextDay": "2026-09-06",
+     "top": null
     },
     {
      "day": "2026-09-06",
@@ -27676,7 +28398,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-05",
-     "nextDay": "2026-09-07"
+     "nextDay": "2026-09-07",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -27709,7 +28432,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-06",
-     "nextDay": "2026-09-08"
+     "nextDay": "2026-09-08",
+     "top": null
     },
     {
      "day": "2026-09-08",
@@ -27731,7 +28455,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-07",
-     "nextDay": "2026-09-09"
+     "nextDay": "2026-09-09",
+     "top": null
     },
     {
      "day": "2026-09-09",
@@ -27753,7 +28478,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-08",
-     "nextDay": "2026-09-10"
+     "nextDay": "2026-09-10",
+     "top": null
     },
     {
      "day": "2026-09-10",
@@ -27775,7 +28501,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-09",
-     "nextDay": "2026-09-11"
+     "nextDay": "2026-09-11",
+     "top": null
     },
     {
      "day": "2026-09-11",
@@ -27797,7 +28524,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-10",
-     "nextDay": "2026-09-12"
+     "nextDay": "2026-09-12",
+     "top": null
     },
     {
      "day": "2026-09-12",
@@ -27819,7 +28547,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-11",
-     "nextDay": "2026-09-13"
+     "nextDay": "2026-09-13",
+     "top": null
     },
     {
      "day": "2026-09-13",
@@ -27841,7 +28570,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-12",
-     "nextDay": "2026-09-14"
+     "nextDay": "2026-09-14",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -27874,7 +28604,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-13",
-     "nextDay": "2026-09-15"
+     "nextDay": "2026-09-15",
+     "top": null
     },
     {
      "day": "2026-09-15",
@@ -27896,7 +28627,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-14",
-     "nextDay": "2026-09-16"
+     "nextDay": "2026-09-16",
+     "top": null
     },
     {
      "day": "2026-09-16",
@@ -27918,7 +28650,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-15",
-     "nextDay": "2026-09-17"
+     "nextDay": "2026-09-17",
+     "top": null
     },
     {
      "day": "2026-09-17",
@@ -27940,7 +28673,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-16",
-     "nextDay": "2026-09-18"
+     "nextDay": "2026-09-18",
+     "top": null
     },
     {
      "day": "2026-09-18",
@@ -27962,7 +28696,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-17",
-     "nextDay": "2026-09-19"
+     "nextDay": "2026-09-19",
+     "top": null
     },
     {
      "day": "2026-09-19",
@@ -27984,7 +28719,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-18",
-     "nextDay": "2026-09-20"
+     "nextDay": "2026-09-20",
+     "top": null
     },
     {
      "day": "2026-09-20",
@@ -28006,7 +28742,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-19",
-     "nextDay": "2026-09-21"
+     "nextDay": "2026-09-21",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28039,7 +28776,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-20",
-     "nextDay": "2026-09-22"
+     "nextDay": "2026-09-22",
+     "top": null
     },
     {
      "day": "2026-09-22",
@@ -28061,7 +28799,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-21",
-     "nextDay": "2026-09-23"
+     "nextDay": "2026-09-23",
+     "top": null
     },
     {
      "day": "2026-09-23",
@@ -28083,7 +28822,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-22",
-     "nextDay": "2026-09-24"
+     "nextDay": "2026-09-24",
+     "top": null
     },
     {
      "day": "2026-09-24",
@@ -28105,7 +28845,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-23",
-     "nextDay": "2026-09-25"
+     "nextDay": "2026-09-25",
+     "top": null
     },
     {
      "day": "2026-09-25",
@@ -28127,7 +28868,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-24",
-     "nextDay": "2026-09-26"
+     "nextDay": "2026-09-26",
+     "top": null
     },
     {
      "day": "2026-09-26",
@@ -28149,7 +28891,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-25",
-     "nextDay": "2026-09-27"
+     "nextDay": "2026-09-27",
+     "top": null
     },
     {
      "day": "2026-09-27",
@@ -28171,7 +28914,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-26",
-     "nextDay": "2026-09-28"
+     "nextDay": "2026-09-28",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28204,7 +28948,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-27",
-     "nextDay": "2026-09-29"
+     "nextDay": "2026-09-29",
+     "top": null
     },
     {
      "day": "2026-09-29",
@@ -28226,7 +28971,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-28",
-     "nextDay": "2026-09-30"
+     "nextDay": "2026-09-30",
+     "top": null
     },
     {
      "day": "2026-09-30",
@@ -28248,7 +28994,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-29",
-     "nextDay": "2026-10-01"
+     "nextDay": "2026-10-01",
+     "top": null
     },
     {
      "day": "2026-10-01",
@@ -28270,7 +29017,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-09-30",
-     "nextDay": "2026-10-02"
+     "nextDay": "2026-10-02",
+     "top": null
     },
     {
      "day": "2026-10-02",
@@ -28292,7 +29040,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-01",
-     "nextDay": "2026-10-03"
+     "nextDay": "2026-10-03",
+     "top": null
     },
     {
      "day": "2026-10-03",
@@ -28314,7 +29063,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-02",
-     "nextDay": "2026-10-04"
+     "nextDay": "2026-10-04",
+     "top": null
     },
     {
      "day": "2026-10-04",
@@ -28336,7 +29086,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-03",
-     "nextDay": "2026-10-05"
+     "nextDay": "2026-10-05",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28369,7 +29120,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-04",
-     "nextDay": "2026-10-06"
+     "nextDay": "2026-10-06",
+     "top": null
     },
     {
      "day": "2026-10-06",
@@ -28391,7 +29143,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-05",
-     "nextDay": "2026-10-07"
+     "nextDay": "2026-10-07",
+     "top": null
     },
     {
      "day": "2026-10-07",
@@ -28413,7 +29166,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-06",
-     "nextDay": "2026-10-08"
+     "nextDay": "2026-10-08",
+     "top": null
     },
     {
      "day": "2026-10-08",
@@ -28435,7 +29189,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-07",
-     "nextDay": "2026-10-09"
+     "nextDay": "2026-10-09",
+     "top": null
     },
     {
      "day": "2026-10-09",
@@ -28457,7 +29212,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-08",
-     "nextDay": "2026-10-10"
+     "nextDay": "2026-10-10",
+     "top": null
     },
     {
      "day": "2026-10-10",
@@ -28479,7 +29235,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-09",
-     "nextDay": "2026-10-11"
+     "nextDay": "2026-10-11",
+     "top": null
     },
     {
      "day": "2026-10-11",
@@ -28501,7 +29258,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-10",
-     "nextDay": "2026-10-12"
+     "nextDay": "2026-10-12",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28534,7 +29292,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-11",
-     "nextDay": "2026-10-13"
+     "nextDay": "2026-10-13",
+     "top": null
     },
     {
      "day": "2026-10-13",
@@ -28556,7 +29315,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-12",
-     "nextDay": "2026-10-14"
+     "nextDay": "2026-10-14",
+     "top": null
     },
     {
      "day": "2026-10-14",
@@ -28578,7 +29338,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-13",
-     "nextDay": "2026-10-15"
+     "nextDay": "2026-10-15",
+     "top": null
     },
     {
      "day": "2026-10-15",
@@ -28600,7 +29361,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-14",
-     "nextDay": "2026-10-16"
+     "nextDay": "2026-10-16",
+     "top": null
     },
     {
      "day": "2026-10-16",
@@ -28622,7 +29384,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-15",
-     "nextDay": "2026-10-17"
+     "nextDay": "2026-10-17",
+     "top": null
     },
     {
      "day": "2026-10-17",
@@ -28644,7 +29407,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-16",
-     "nextDay": "2026-10-18"
+     "nextDay": "2026-10-18",
+     "top": null
     },
     {
      "day": "2026-10-18",
@@ -28666,7 +29430,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-17",
-     "nextDay": "2026-10-19"
+     "nextDay": "2026-10-19",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28699,7 +29464,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-18",
-     "nextDay": "2026-10-20"
+     "nextDay": "2026-10-20",
+     "top": null
     },
     {
      "day": "2026-10-20",
@@ -28721,7 +29487,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-19",
-     "nextDay": "2026-10-21"
+     "nextDay": "2026-10-21",
+     "top": null
     },
     {
      "day": "2026-10-21",
@@ -28743,7 +29510,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-20",
-     "nextDay": "2026-10-22"
+     "nextDay": "2026-10-22",
+     "top": null
     },
     {
      "day": "2026-10-22",
@@ -28765,7 +29533,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-21",
-     "nextDay": "2026-10-23"
+     "nextDay": "2026-10-23",
+     "top": null
     },
     {
      "day": "2026-10-23",
@@ -28787,7 +29556,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-22",
-     "nextDay": "2026-10-24"
+     "nextDay": "2026-10-24",
+     "top": null
     },
     {
      "day": "2026-10-24",
@@ -28809,7 +29579,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-23",
-     "nextDay": "2026-10-25"
+     "nextDay": "2026-10-25",
+     "top": null
     },
     {
      "day": "2026-10-25",
@@ -28831,7 +29602,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-24",
-     "nextDay": "2026-10-26"
+     "nextDay": "2026-10-26",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -28864,7 +29636,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-25",
-     "nextDay": "2026-10-27"
+     "nextDay": "2026-10-27",
+     "top": null
     },
     {
      "day": "2026-10-27",
@@ -28886,7 +29659,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-26",
-     "nextDay": "2026-10-28"
+     "nextDay": "2026-10-28",
+     "top": null
     },
     {
      "day": "2026-10-28",
@@ -28908,7 +29682,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-27",
-     "nextDay": "2026-10-29"
+     "nextDay": "2026-10-29",
+     "top": null
     },
     {
      "day": "2026-10-29",
@@ -28930,7 +29705,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-28",
-     "nextDay": "2026-10-30"
+     "nextDay": "2026-10-30",
+     "top": null
     },
     {
      "day": "2026-10-30",
@@ -28952,7 +29728,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-29",
-     "nextDay": "2026-10-31"
+     "nextDay": "2026-10-31",
+     "top": null
     },
     {
      "day": "2026-10-31",
@@ -28974,7 +29751,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-30",
-     "nextDay": "2026-11-01"
+     "nextDay": "2026-11-01",
+     "top": null
     },
     {
      "day": "2026-11-01",
@@ -28996,7 +29774,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-10-31",
-     "nextDay": "2026-11-02"
+     "nextDay": "2026-11-02",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -29029,7 +29808,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-01",
-     "nextDay": "2026-11-03"
+     "nextDay": "2026-11-03",
+     "top": null
     },
     {
      "day": "2026-11-03",
@@ -29051,7 +29831,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-02",
-     "nextDay": "2026-11-04"
+     "nextDay": "2026-11-04",
+     "top": null
     },
     {
      "day": "2026-11-04",
@@ -29073,7 +29854,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-03",
-     "nextDay": "2026-11-05"
+     "nextDay": "2026-11-05",
+     "top": null
     },
     {
      "day": "2026-11-05",
@@ -29095,7 +29877,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-04",
-     "nextDay": "2026-11-06"
+     "nextDay": "2026-11-06",
+     "top": null
     },
     {
      "day": "2026-11-06",
@@ -29117,7 +29900,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-05",
-     "nextDay": "2026-11-07"
+     "nextDay": "2026-11-07",
+     "top": null
     },
     {
      "day": "2026-11-07",
@@ -29139,7 +29923,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-06",
-     "nextDay": "2026-11-08"
+     "nextDay": "2026-11-08",
+     "top": null
     },
     {
      "day": "2026-11-08",
@@ -29161,7 +29946,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-07",
-     "nextDay": "2026-11-09"
+     "nextDay": "2026-11-09",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -29194,7 +29980,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-08",
-     "nextDay": "2026-11-10"
+     "nextDay": "2026-11-10",
+     "top": null
     },
     {
      "day": "2026-11-10",
@@ -29216,7 +30003,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-09",
-     "nextDay": "2026-11-11"
+     "nextDay": "2026-11-11",
+     "top": null
     },
     {
      "day": "2026-11-11",
@@ -29238,7 +30026,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-10",
-     "nextDay": "2026-11-12"
+     "nextDay": "2026-11-12",
+     "top": null
     },
     {
      "day": "2026-11-12",
@@ -29260,7 +30049,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-11",
-     "nextDay": "2026-11-13"
+     "nextDay": "2026-11-13",
+     "top": null
     },
     {
      "day": "2026-11-13",
@@ -29282,7 +30072,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-12",
-     "nextDay": "2026-11-14"
+     "nextDay": "2026-11-14",
+     "top": null
     },
     {
      "day": "2026-11-14",
@@ -29304,7 +30095,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-13",
-     "nextDay": "2026-11-15"
+     "nextDay": "2026-11-15",
+     "top": null
     },
     {
      "day": "2026-11-15",
@@ -29326,7 +30118,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-14",
-     "nextDay": "2026-11-16"
+     "nextDay": "2026-11-16",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -29359,7 +30152,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-15",
-     "nextDay": "2026-11-17"
+     "nextDay": "2026-11-17",
+     "top": null
     },
     {
      "day": "2026-11-17",
@@ -29381,7 +30175,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-16",
-     "nextDay": "2026-11-18"
+     "nextDay": "2026-11-18",
+     "top": null
     },
     {
      "day": "2026-11-18",
@@ -29403,7 +30198,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-17",
-     "nextDay": "2026-11-19"
+     "nextDay": "2026-11-19",
+     "top": null
     },
     {
      "day": "2026-11-19",
@@ -29425,7 +30221,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-18",
-     "nextDay": "2026-11-20"
+     "nextDay": "2026-11-20",
+     "top": null
     },
     {
      "day": "2026-11-20",
@@ -29447,7 +30244,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-19",
-     "nextDay": "2026-11-21"
+     "nextDay": "2026-11-21",
+     "top": null
     },
     {
      "day": "2026-11-21",
@@ -29469,7 +30267,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-20",
-     "nextDay": "2026-11-22"
+     "nextDay": "2026-11-22",
+     "top": null
     },
     {
      "day": "2026-11-22",
@@ -29491,7 +30290,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-21",
-     "nextDay": "2026-11-23"
+     "nextDay": "2026-11-23",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -29524,7 +30324,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-22",
-     "nextDay": "2026-11-24"
+     "nextDay": "2026-11-24",
+     "top": null
     },
     {
      "day": "2026-11-24",
@@ -29546,7 +30347,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-23",
-     "nextDay": "2026-11-25"
+     "nextDay": "2026-11-25",
+     "top": null
     },
     {
      "day": "2026-11-25",
@@ -29568,7 +30370,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-24",
-     "nextDay": "2026-11-26"
+     "nextDay": "2026-11-26",
+     "top": null
     },
     {
      "day": "2026-11-26",
@@ -29590,7 +30393,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-25",
-     "nextDay": "2026-11-27"
+     "nextDay": "2026-11-27",
+     "top": null
     },
     {
      "day": "2026-11-27",
@@ -29612,7 +30416,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-26",
-     "nextDay": "2026-11-28"
+     "nextDay": "2026-11-28",
+     "top": null
     },
     {
      "day": "2026-11-28",
@@ -29634,7 +30439,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-27",
-     "nextDay": "2026-11-29"
+     "nextDay": "2026-11-29",
+     "top": null
     },
     {
      "day": "2026-11-29",
@@ -29656,7 +30462,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-28",
-     "nextDay": "2026-11-30"
+     "nextDay": "2026-11-30",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -29689,7 +30496,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-29",
-     "nextDay": "2026-12-01"
+     "nextDay": "2026-12-01",
+     "top": null
     },
     {
      "day": "2026-12-01",
@@ -29711,7 +30519,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-11-30",
-     "nextDay": "2026-12-02"
+     "nextDay": "2026-12-02",
+     "top": null
     },
     {
      "day": "2026-12-02",
@@ -29733,7 +30542,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-01",
-     "nextDay": "2026-12-03"
+     "nextDay": "2026-12-03",
+     "top": null
     },
     {
      "day": "2026-12-03",
@@ -29755,7 +30565,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-02",
-     "nextDay": "2026-12-04"
+     "nextDay": "2026-12-04",
+     "top": null
     },
     {
      "day": "2026-12-04",
@@ -29777,7 +30588,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-03",
-     "nextDay": "2026-12-05"
+     "nextDay": "2026-12-05",
+     "top": null
     },
     {
      "day": "2026-12-05",
@@ -29799,7 +30611,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-04",
-     "nextDay": "2026-12-06"
+     "nextDay": "2026-12-06",
+     "top": null
     },
     {
      "day": "2026-12-06",
@@ -29821,7 +30634,8 @@
      "sources": [],
      "next": null,
      "prevDay": "2026-12-05",
-     "nextDay": "2026-12-07"
+     "nextDay": "2026-12-07",
+     "top": null
     }
    ],
    "worklogs": [],
@@ -33374,7 +34188,12 @@
    ],
    "next": "2026-10-27",
    "prevDay": "2026-10-08",
-   "nextDay": "2026-10-10"
+   "nextDay": "2026-10-10",
+   "top": {
+    "key": "LEAVE-1",
+    "text": "Szabadság",
+    "seconds": 28800
+   }
   },
   "restDay": {
    "day": "2026-10-24",
@@ -33396,7 +34215,8 @@
    "sources": [],
    "next": "2026-10-27",
    "prevDay": "2026-10-23",
-   "nextDay": "2026-10-25"
+   "nextDay": "2026-10-25",
+   "top": null
   },
   "workday": {
    "day": "2026-10-27",
@@ -33452,7 +34272,12 @@
    ],
    "next": "2026-10-29",
    "prevDay": "2026-10-26",
-   "nextDay": "2026-10-28"
+   "nextDay": "2026-10-28",
+   "top": {
+    "key": null,
+    "text": "Code review",
+    "seconds": 14400
+   }
   }
  }
 }

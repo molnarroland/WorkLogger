@@ -72,30 +72,27 @@ type DayDTO struct {
 	Next        *string          `json:"next"`
 	PrevDay     string           `json:"prevDay"`
 	NextDay     string           `json:"nextDay"`
+	Top         *DayTopDTO       `json:"top"`
+}
+
+type DayTopDTO struct {
+	Key     *string `json:"key"`
+	Text    string  `json:"text"`
+	Seconds int     `json:"seconds"`
 }
 
 type SummaryDTO struct {
-	Logged         int       `json:"logged"`
-	Expected       int       `json:"expected"`
-	Short          int       `json:"short"`
-	Behind         int       `json:"behind"`
-	BehindDays     []string  `json:"behindDays"`
-	InTempo        int       `json:"inTempo"`
-	InTempoDays    int       `json:"inTempoDays"`
-	ToLog          int       `json:"toLog"`
-	DraftDays      []string  `json:"draftDays"`
-	Missing        []int64   `json:"missing"`
-	MissingDays    []string  `json:"missingDays"`
-	MissingSeconds int       `json:"missingSeconds"`
-	Parts          []PartDTO `json:"parts"`
-	BarParts       []PartDTO `json:"barParts"`
+	Logged   int       `json:"logged"`
+	Expected int       `json:"expected"`
+	Short    int       `json:"short"`
+	ToLog    int       `json:"toLog"`
+	BarParts []PartDTO `json:"barParts"`
 }
 
-type TodoDTO struct {
-	Kind    string  `json:"kind"`
-	Count   int     `json:"count"`
-	Seconds int     `json:"seconds"`
-	Day     *string `json:"day"`
+type MonthGroupDTO struct {
+	Kind    string   `json:"kind"`
+	Days    []string `json:"days"`
+	Seconds int      `json:"seconds"`
 }
 
 type TicketDayDTO struct {
@@ -183,7 +180,7 @@ type MonthDTO struct {
 	// Settled is the month's days in weeks Tempo has in full: Collect skips them, and they can be cleaned up.
 	Settled       []string         `json:"settled"`
 	Summary       SummaryDTO       `json:"summary"`
-	Todos         []TodoDTO        `json:"todos"`
+	Groups        []MonthGroupDTO  `json:"groups"`
 	Attention     []string         `json:"attention"`
 	Drafts        []string         `json:"drafts"`
 	Queue         []string         `json:"queue"`
@@ -238,9 +235,13 @@ func dayDTO(d view.Day) DayDTO {
 	for _, s := range d.Sources {
 		sources = append(sources, SourceTotalDTO{string(s.Source), s.Seconds})
 	}
+	var top *DayTopDTO
+	if d.Top != nil {
+		top = core.Ptr(DayTopDTO(*d.Top))
+	}
 	return DayDTO{
-		Sources: sources,
-		Day:     d.Day, Expected: d.Expected, Label: d.Label, Absence: d.Absence, Logged: d.Logged, Short: d.Short,
+		Sources: sources, Top: top,
+		Day: d.Day, Expected: d.Expected, Label: d.Label, Absence: d.Absence, Logged: d.Logged, Short: d.Short,
 		Missing: d.Missing, NoComment: d.NoComment, Entries: d.Entries, Drafts: d.Drafts,
 		State: string(d.State), Progress: string(d.Progress), AcceptsWork: d.AcceptsWork, MoveTarget: d.MoveTarget,
 		PeriodIndex: d.PeriodIndex, Parts: partDTOs(d.Parts), Next: d.Next, PrevDay: d.PrevDay, NextDay: d.NextDay,
@@ -265,7 +266,7 @@ func monthDTO(m view.Month, inTempo []string) MonthDTO {
 	out := MonthDTO{
 		Month: m.Month, Today: m.Today, CurrentMonth: m.CurrentMonth, From: m.From, To: m.To, Prev: m.Prev,
 		Next: m.Next, OpenDay: m.OpenDay, AnchorDay: m.AnchorDay, Weeks: m.Weeks, Days: []DayDTO{}, Worklogs: []WorklogDTO{}, InTempo: inTempo, Settled: []string{},
-		Todos: []TodoDTO{}, Attention: m.Attention, Drafts: m.Drafts, Queue: m.Queue, Tickets: []TicketGroupDTO{},
+		Groups: []MonthGroupDTO{}, Attention: m.Attention, Drafts: m.Drafts, Queue: m.Queue, Tickets: []TicketGroupDTO{},
 		TempoProgress: TempoProgressDTO(m.TempoProgress), NeedsTicket: m.NeedsTicket,
 		Exports: exportDTOs(m.Exports),
 		Reports: ReportsDTO{
@@ -281,13 +282,10 @@ func monthDTO(m view.Month, inTempo []string) MonthDTO {
 	}
 	s := m.Summary
 	out.Summary = SummaryDTO{
-		Logged: s.Logged, Expected: s.Expected, Short: s.Short, Behind: s.Behind, BehindDays: s.BehindDays, InTempo: s.InTempo,
-		InTempoDays: s.InTempoDays, ToLog: s.ToLog, DraftDays: s.DraftDays, Missing: s.Missing,
-		MissingDays: s.MissingDays, MissingSeconds: s.MissingSeconds, Parts: partDTOs(s.Parts),
-		BarParts: partDTOs(s.BarParts),
+		Logged: s.Logged, Expected: s.Expected, Short: s.Short, ToLog: s.ToLog, BarParts: partDTOs(s.BarParts),
 	}
-	for _, t := range m.Todos {
-		out.Todos = append(out.Todos, TodoDTO{Kind: string(t.Kind), Count: t.Count, Seconds: t.Seconds, Day: t.Day})
+	for _, g := range m.Groups {
+		out.Groups = append(out.Groups, MonthGroupDTO{Kind: string(g.Kind), Days: g.Days, Seconds: g.Seconds})
 	}
 	for _, g := range m.Tickets {
 		gd := TicketGroupDTO{Key: g.Key, Days: []TicketDayDTO{}, Seconds: g.Seconds, EnteredDays: g.EnteredDays, EnteredSeconds: g.EnteredSeconds, RemainingSeconds: g.RemainingSeconds, Done: g.Done, Text: g.Text}

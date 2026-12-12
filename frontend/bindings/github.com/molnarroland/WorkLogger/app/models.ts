@@ -248,6 +248,13 @@ export interface DayDTO {
     "next": string | null;
     "prevDay": string;
     "nextDay": string;
+    "top": DayTopDTO | null;
+}
+
+export interface DayTopDTO {
+    "key": string | null;
+    "text": string;
+    "seconds": number;
 }
 
 export interface EmailDayDTO {
@@ -479,7 +486,7 @@ export interface MonthDTO {
      */
     "settled": string[] | null;
     "summary": SummaryDTO;
-    "todos": TodoDTO[] | null;
+    "groups": MonthGroupDTO[] | null;
     "attention": string[] | null;
     "drafts": string[] | null;
     "queue": string[] | null;
@@ -492,6 +499,12 @@ export interface MonthDTO {
      * Exports is what the export sheet sends for each setting of its switches.
      */
     "exports": ExportChoiceDTO[] | null;
+}
+
+export interface MonthGroupDTO {
+    "kind": string;
+    "days": string[] | null;
+    "seconds": number;
 }
 
 export interface PartDTO {
@@ -705,16 +718,7 @@ export interface SummaryDTO {
     "logged": number;
     "expected": number;
     "short": number;
-    "behind": number;
-    "behindDays": string[] | null;
-    "inTempo": number;
-    "inTempoDays": number;
     "toLog": number;
-    "draftDays": string[] | null;
-    "missing": number[] | null;
-    "missingDays": string[] | null;
-    "missingSeconds": number;
-    "parts": PartDTO[] | null;
     "barParts": PartDTO[] | null;
 }
 
@@ -747,13 +751,6 @@ export interface TicketGroupDTO {
     "remainingSeconds": number;
     "done": boolean;
     "text": string;
-}
-
-export interface TodoDTO {
-    "kind": string;
-    "count": number;
-    "seconds": number;
-    "day": string | null;
 }
 
 export interface WeekDTO {

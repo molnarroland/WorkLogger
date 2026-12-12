@@ -31,46 +31,50 @@ type Day struct {
 	Next *string
 	// PrevDay and NextDay are the calendar neighbours.
 	PrevDay, NextDay string
+	// Top is the day's main work, for its card: the longest entry without a ticket when there is one, else the
+	// ticket with the most time. Nil on a day without entries.
+	Top *DayTop
 }
 
-// Summary is the month at a glance (Overview).
+// DayTop is a ticket (nil: none yet) with its time on the day and the text of its longest entry.
+type DayTop struct {
+	Key     *string
+	Text    string
+	Seconds int
+}
+
+// Summary is the month's totals.
 type Summary struct {
 	Logged, Expected int
 	// Short is what is still to log this month: Expected minus Logged, never below zero.
 	Short int
-	// Behind is the target left on past workdays (today included): what's late, not what's upcoming.
-	Behind     int
-	BehindDays []string
-	InTempo    int
-	// InTempoDays counts days whose entries are all in Tempo.
-	InTempoDays int
 	// ToLog is logged but not in Tempo yet (drafts and reviewed).
-	ToLog     int
-	DraftDays []string
-	// Missing lists the entries without a ticket, oldest first; MissingDays their days.
-	Missing        []int64
-	MissingDays    []string
-	MissingSeconds int
-	// Parts is the logged time per source; BarParts the same with the time without a ticket split off, last.
-	Parts, BarParts []Part
+	ToLog int
+	// BarParts is the logged time per source, with the time without a ticket split off, last.
+	BarParts []Part
 }
 
-// TodoKind names one of the Overview's "What's left" rows.
-type TodoKind string
+// GroupKind is where a day stands on its way to Tempo.
+type GroupKind string
 
 const (
-	TodoFillDays     TodoKind = "fillDays"
-	TodoAddTickets   TodoKind = "addTickets"
-	TodoReviewDrafts TodoKind = "reviewDrafts"
-	TodoLogInTempo   TodoKind = "logInTempo"
+	// GroupInTempo: everything on the day is in Tempo. GroupReady: reviewed, but not all in Tempo yet.
+	GroupInTempo GroupKind = "inTempo"
+	GroupReady   GroupKind = "ready"
+	// GroupDrafts: full, with drafts to review. GroupNoTicket: an entry has no ticket.
+	GroupDrafts   GroupKind = "drafts"
+	GroupNoTicket GroupKind = "noTicket"
+	// GroupToFill: a past day short of time (empty or partly logged). GroupUpcoming: a day to come, not full yet.
+	GroupToFill   GroupKind = "toFill"
+	GroupUpcoming GroupKind = "upcoming"
 )
 
-// Todo is one row of "What's left". Day is where its action opens; nil means the By ticket page.
-type Todo struct {
-	Kind    TodoKind
-	Count   int
+// MonthGroup is the days that stand at the same point. Seconds is what the group is about: the time logged; for
+// GroupNoTicket the time without a ticket; for GroupToFill and GroupUpcoming the time still to log.
+type MonthGroup struct {
+	Kind    GroupKind
+	Days    []string
 	Seconds int
-	Day     *string
 }
 
 // Month is everything the month's screens show.
@@ -84,7 +88,9 @@ type Month struct {
 	Days               []Day
 	Entries            []Entry
 	Summary            Summary
-	Todos              []Todo
+	// Groups has every day with work, or that should have some, in exactly one group, in the order from done to
+	// still to come; groups without days are left out.
+	Groups []MonthGroup
 	// Attention: past days short of time, and any day with an entry without a ticket. Drafts: full days with
 	// drafts left. Queue: the order "Mark reviewed and go to next" walks, attention first.
 	Attention, Drafts, Queue []string
@@ -159,7 +165,7 @@ func BuildMonth(in MonthInput) Month {
 		m.OpenDay = m.Queue[0]
 	}
 	m.Summary = summarize(m.Days, logs, in.InTempo)
-	m.Todos = Todos(m.Summary)
+	m.Groups = monthGroups(m.Days, m.Entries)
 	m.Tickets = TicketGroups(logs, in.InTempo, in.Planned)
 	m.TempoProgress = TempoProgressOf(m.Tickets)
 	m.Exports = ExportChoices(logs)
@@ -182,6 +188,7 @@ func TriageDay(info DayInfo, logs []core.Worklog, today string) Day {
 	}
 	d.Short = max(0, d.Expected-d.Logged)
 	d.MoveTarget = d.AcceptsWork && d.Expected > 0
+	d.Top = topOf(logs)
 	for _, w := range logs {
 		if w.NeedsIssue() {
 			d.Missing++
@@ -235,65 +242,95 @@ func NextInQueue(queue []string, day string) *string {
 	return first
 }
 
-func summarize(days []Day, logs []core.Worklog, inTempo map[string]bool) Summary {
-	s := Summary{
-		Logged: core.TotalDuration(logs), BehindDays: []string{}, DraftDays: []string{}, Missing: []int64{},
-		MissingDays: []string{}, Parts: SourceParts(logs), BarParts: BarParts(logs),
+// topOf is a day's main work (Day.Top).
+func topOf(logs []core.Worklog) *DayTop {
+	byKey := map[string]*DayTop{}
+	longest := map[string]int{}
+	var top *DayTop
+	for _, w := range logs {
+		key := ""
+		if !w.NeedsIssue() && w.IssueKey != nil {
+			key = *w.IssueKey
+		}
+		t := byKey[key]
+		if t == nil {
+			t = &DayTop{}
+			if key != "" {
+				t.Key = core.Ptr(key)
+			}
+			byKey[key] = t
+		}
+		t.Seconds += w.Duration
+		if t.Text == "" || w.Duration > longest[key] {
+			longest[key], t.Text = w.Duration, w.TempoText()
+		}
+		if top == nil || (top.Key != nil && (t.Key == nil || t.Seconds > top.Seconds)) {
+			top = t
+		}
+	}
+	return top
+}
+
+func monthGroups(days []Day, entries []Entry) []MonthGroup {
+	waiting := map[string]bool{} // days with an entry that isn't in Tempo
+	for _, e := range entries {
+		if !e.InTempo {
+			waiting[e.Day] = true
+		}
+	}
+	groups := []MonthGroup{
+		{Kind: GroupInTempo}, {Kind: GroupReady}, {Kind: GroupDrafts}, {Kind: GroupNoTicket}, {Kind: GroupToFill},
+		{Kind: GroupUpcoming},
 	}
 	for _, d := range days {
-		s.Expected += d.Expected
-		switch d.State {
-		case StateEmpty, StatePartial:
-			s.Behind += max(0, d.Expected-d.Logged)
-			s.BehindDays = append(s.BehindDays, d.Day)
-		case StateDraft:
-			s.DraftDays = append(s.DraftDays, d.Day)
-		}
-	}
-	allIn := map[string]bool{}
-	for _, w := range logs { // sorted by start
-		in := isInTempo(w, inTempo)
-		if in {
-			s.InTempo += w.Duration
-		} else {
-			s.ToLog += w.Duration
-		}
-		if seen, ok := allIn[w.Day]; !ok || seen {
-			allIn[w.Day] = in
-		}
-		if w.NeedsIssue() {
-			s.Missing = append(s.Missing, w.ID)
-			s.MissingSeconds += w.Duration
-			if !slices.Contains(s.MissingDays, w.Day) {
-				s.MissingDays = append(s.MissingDays, w.Day)
+		kind, seconds := groupOf(d, waiting[d.Day])
+		for i := range groups {
+			if groups[i].Kind == kind {
+				groups[i].Days = append(groups[i].Days, d.Day)
+				groups[i].Seconds += seconds
 			}
 		}
 	}
-	for _, in := range allIn {
-		if in {
-			s.InTempoDays++
+	return slices.DeleteFunc(groups, func(g MonthGroup) bool { return len(g.Days) == 0 })
+}
+
+// groupOf is a day's group and its share of the group's Seconds; none for a day with nothing to log.
+func groupOf(d Day, waiting bool) (GroupKind, int) {
+	switch {
+	case d.Missing > 0:
+		missing := 0
+		for _, p := range d.Parts {
+			if p.Kind == PartNoTicket {
+				missing += p.Seconds
+			}
+		}
+		return GroupNoTicket, missing
+	case d.State == StateEmpty || d.State == StatePartial:
+		return GroupToFill, d.Short
+	case d.State == StateUpcoming:
+		return GroupUpcoming, d.Short
+	case d.Entries == 0:
+		return "", 0
+	case d.Drafts > 0:
+		return GroupDrafts, d.Logged
+	case waiting:
+		return GroupReady, d.Logged
+	}
+	return GroupInTempo, d.Logged
+}
+
+func summarize(days []Day, logs []core.Worklog, inTempo map[string]bool) Summary {
+	s := Summary{Logged: core.TotalDuration(logs), BarParts: BarParts(logs)}
+	for _, d := range days {
+		s.Expected += d.Expected
+	}
+	for _, w := range logs {
+		if !isInTempo(w, inTempo) {
+			s.ToLog += w.Duration
 		}
 	}
 	s.Short = max(0, s.Expected-s.Logged)
 	return s
-}
-
-// Todos is the Overview's "What's left", in the order the work gets done. Empty when the month is finished.
-func Todos(s Summary) []Todo {
-	todos := []Todo{}
-	if len(s.BehindDays) > 0 {
-		todos = append(todos, Todo{TodoFillDays, len(s.BehindDays), s.Behind, core.Ptr(s.BehindDays[0])})
-	}
-	if len(s.Missing) > 0 {
-		todos = append(todos, Todo{TodoAddTickets, len(s.Missing), s.MissingSeconds, core.Ptr(s.MissingDays[0])})
-	}
-	if len(s.DraftDays) > 0 {
-		todos = append(todos, Todo{TodoReviewDrafts, len(s.DraftDays), 0, core.Ptr(s.DraftDays[0])})
-	}
-	if s.ToLog > 0 {
-		todos = append(todos, Todo{TodoLogInTempo, 0, s.ToLog, nil})
-	}
-	return todos
 }
 
 func compare(a, b string) int {

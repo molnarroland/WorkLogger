@@ -15,6 +15,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Month replaces Overview and Timesheet**. At the top, how many days are in Tempo, ready to send, drafts to review, in
+  need of a ticket or still to fill, each with the button for the next step. Under it the calendar, tinted the same way,
+  with each day's main ticket; weekends are narrow unless they have work. A day opens in the side panel, where its
+  entries can still be moved to another day.
 - **Days shows what happened beside what goes to Tempo**, in time order: each meeting, chat and commit next to the
   entry made from it. The details panel opens when you click an entry.
 - **A bar at the bottom of the day** always has the next step: add the missing ticket, mark reviewed, send the day,

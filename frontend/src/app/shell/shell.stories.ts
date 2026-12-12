@@ -69,7 +69,7 @@ export const FirstRun: Story = {
     await userEvent.click(await screen.findByRole('button', { name: 'Add folder…' }));
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     // The last page collects the month, then opens the first day to do.
-    const done = await screen.findByRole('button', { name: /^(Go to the first day|Open the overview)$/ });
+    const done = await screen.findByRole('button', { name: /^(Go to the first day|Open the month)$/ });
     await waitFor(() => expect(done).toBeEnabled(), { timeout: 5000 });
     await userEvent.click(done);
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Welcome to WorkLogger' })).toBeNull(), {

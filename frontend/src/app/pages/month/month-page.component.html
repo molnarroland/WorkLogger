@@ -1,25 +1,32 @@
 <sn-inspector-layout class="layout">
-  <section class="main" [attr.aria-label]="'pane.timesheet' | t">
-    <div class="header">
-      <div class="totals">
-        <span class="tabular section-title">
-          {{ 'timesheet.loggedOf' | t: { logged: (logged() | duration), expected: (expected() | duration) } }}
-        </span>
-        <span class="small" [class.needs-ticket]="gap() > 0 || missing() > 0">
-          {{
-            gap() > 0 ? ('timesheet.stillToLog' | t: { gap: (gap() | duration) }) : ('timesheet.everythingLogged' | t)
-          }}
-          @if (missing() > 0) {
-            · {{ 'status.needsTicket' | t: { n: missing() } }}
-          }
-        </span>
-      </div>
-    </div>
+  <section class="main" [attr.aria-label]="'pane.month' | t">
+    <section class="standing" aria-labelledby="month-standing">
+      <h2 id="month-standing" class="sr-only">{{ 'group.title' | t }}</h2>
+      @if (empty()) {
+        <div class="callout">
+          <div class="callout-text">
+            <span class="section-title">{{ 'month.emptyTitle' | t }}</span>
+            <span class="sn-text-muted">{{ 'month.emptyBody' | t }}</span>
+          </div>
+          <button hlmBtn type="button" [disabled]="store.busy()" (click)="store.run('collect')">
+            {{ 'toolbar.collect' | t }}
+          </button>
+        </div>
+      } @else {
+        @if (allDone()) {
+          <p class="note">{{ 'group.allDone' | t }}</p>
+        }
+        <wl-month-groups [groups]="store.groups()" (act)="act($event)" />
+      }
+    </section>
 
     <wl-month-grid
       class="grid"
+      role="group"
+      [attr.aria-label]="'month.calendar' | t"
       [weeks]="store.data()?.weeks ?? []"
       [days]="store.days()"
+      [groups]="groupOf()"
       [worklogs]="store.worklogs()"
       [today]="store.today()"
       [selected]="selected()"
@@ -28,13 +35,25 @@
     />
 
     <footer class="legends">
-      <div class="legend-groups">
-        <wl-source-legend title="legend.days" [parts]="states" [showTime]="false" [round]="true" />
-        @for (g of legendGroups; track g.title) {
-          <wl-source-legend [title]="g.title" [parts]="g.parts" [showTime]="false" />
-        }
-      </div>
-      <p class="sn-text-muted small help">{{ 'timesheet.help' | t }}</p>
+      @if (parts().length) {
+        <wl-source-legend title="month.bySource" [parts]="parts()" />
+      }
+      @if (settled(); as n) {
+        <div class="cleanup">
+          <span class="small sn-text-muted">{{ 'cleanup.hint' | t: { n } }}</span>
+          <button
+            hlmBtn
+            variant="outline"
+            size="sm"
+            type="button"
+            [disabled]="store.busy()"
+            (click)="store.cleanUpSettled()"
+          >
+            {{ 'cleanup.button' | t }}
+          </button>
+        </div>
+      }
+      <p class="sn-text-muted small note">{{ 'month.help' | t }}</p>
     </footer>
   </section>
 
@@ -115,6 +134,7 @@
       </sn-inspector-section>
 
       <div class="actions">
+        <a hlmBtn size="sm" [routerLink]="['/days', d.day]">{{ 'month.openDay' | t }}</a>
         <button hlmBtn variant="outline" size="sm" type="button" (click)="store.addWorklog(d.day)">
           <ng-icon name="phosphorPlus" aria-hidden="true" /> {{ 'day.addEntry' | t }}
         </button>
