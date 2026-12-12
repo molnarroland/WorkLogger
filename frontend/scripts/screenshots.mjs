@@ -10,14 +10,12 @@ const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');
 const out = resolve(root, '../site/img');
 
-// The Month page replaced Overview and Timesheet; their files keep their names until the project page's text changes.
 // Each shot: file name, route (the sample's "today" is 2026-10-30), and colour scheme.
 const shots = [
-  { file: 'overview.jpg', route: 'month' },
-  { file: 'overview-dark.jpg', route: 'month', scheme: 'dark' },
+  { file: 'month.jpg', route: 'month' },
+  { file: 'month-dark.jpg', route: 'month', scheme: 'dark' },
   { file: 'days.jpg', route: 'days/2026-10-27' },
   { file: 'week.jpg', route: 'week/2026-10-27' },
-  { file: 'timesheet.jpg', route: 'month' },
   { file: 'by-ticket.jpg', route: 'by-ticket' },
 ];
 

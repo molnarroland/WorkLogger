@@ -327,7 +327,7 @@ export function Month(month: string): $CancellablePromise<$models.MonthDTO> {
 }
 
 /**
- * MoveWorklogs is drag & drop on the timesheet: entries go to another day, after its last entry, and are locked
+ * MoveWorklogs is drag & drop on the Month page: entries go to another day, after its last entry, and are locked
  * so a rebuild keeps them. Exported entries stay put.
  */
 export function MoveWorklogs(ids: number[] | null, toDay: string): $CancellablePromise<void> {

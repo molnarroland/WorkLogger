@@ -7,7 +7,7 @@ calendar, conversations in Google Chat, the hours your HR system recorded) and t
 the right Jira tickets. You review the drafts, fix what it guessed wrong, and send them to Tempo or Jira in one go,
 or copy them as a checklist and log them by hand.
 
-![The Overview page: the month's days, what is still to do, and time by source](site/img/overview.jpg)
+![The Month page: how many days are in Tempo, to review, missing a ticket or still empty, above a calendar of the month](site/img/month.jpg)
 
 It runs on **macOS, Windows and Linux**, in English and Hungarian. Everything stays on your computer.
 
@@ -45,8 +45,8 @@ The first start opens a short guide: choose your modules and how you log time in
 modules need under **Settings → Profiles** and **Repositories**: your Jira site and API token, a Tempo token if
 WorkLogger should send worklogs for you, your commit email, and the folders that hold your repositories.
 
-At the end of a month: **Collect**, look through the days that need attention, give the leftovers a ticket, mark
-the drafts reviewed, and **Export**.
+At the end of a month, **Collect**. The **Month** page shows which days need a ticket, a review or more time, and takes
+you to them. Then open **Log in Tempo** and send everything you reviewed, or copy it over by hand and tick it off.
 
 ## Your data
 

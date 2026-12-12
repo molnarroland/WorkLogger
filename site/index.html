@@ -14,7 +14,7 @@
       content="Git commits, meetings, chats and work sessions become draft worklogs you review and send to Tempo or Jira."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="img/overview.jpg" />
+    <meta property="og:image" content="img/month.jpg" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="img/icon.png" />
     <style>
@@ -421,6 +421,10 @@
       @media (min-width: 760px) {
         .gallery {
           grid-template-columns: repeat(2, 1fr);
+        }
+        /* An odd one out takes the whole row. */
+        .gallery .shot:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
         }
       }
 
@@ -1212,7 +1216,7 @@
             </li>
             <li>
               <h3>Review</h3>
-              <p>Walk the days that need you. Entries without a ticket are orange; comments for Tempo are one click away.</p>
+              <p>Walk the days that need you. Entries without a ticket are orange and come with suggestions; each comment for Tempo starts as the description.</p>
             </li>
             <li>
               <h3>Send</h3>
@@ -1259,10 +1263,10 @@
             <div>
               <h2 style="font-size: clamp(24px, 3vw, 32px)">Month end, in about ten minutes</h2>
               <ul class="features">
-                <li><b>A to-do list for the month</b><span>Days still empty, entries without a ticket, drafts to review, time not yet in Tempo.</span></li>
-                <li><b>One day at a time</b><span>Each day's entries next to the meetings and chats it came from; use their tickets with a click.</span></li>
-                <li><b>Week and month views</b><span>A calendar of what happened, and a timesheet you can drag entries across.</span></li>
-                <li><b>By ticket</b><span>Every ticket-day with its duration and text, for copying into Tempo or ticking off.</span></li>
+                <li><b>The month on one page</b><span>How many days are in Tempo, waiting for review, missing a ticket or still empty, each with a button for the next step.</span></li>
+                <li><b>One day at a time</b><span>What happened beside what goes to Tempo. A meeting that was never logged says so, and one click logs it.</span></li>
+                <li><b>Week and month calendars</b><span>The week hour by hour, and a month where you can drag a ticket's time to another day.</span></li>
+                <li><b>Log in Tempo</b><span>Tickets by day in one grid. Send everything you reviewed, or copy it over by hand and tick it off.</span></li>
                 <li><b>Your edits are kept</b><span>Change an entry and it locks: rebuilding the drafts never overwrites your work.</span></li>
                 <li><b>Several Jira sites</b><span>Profiles per site, with Jira's own worklogs or Tempo, picked by project key.</span></li>
               </ul>
@@ -1280,15 +1284,15 @@
           </p>
           <figure class="shot">
             <picture>
-              <source srcset="img/overview-dark.jpg" media="(prefers-color-scheme: dark)" />
+              <source srcset="img/month-dark.jpg" media="(prefers-color-scheme: dark)" />
               <img
-                src="img/overview.jpg"
+                src="img/month.jpg"
                 width="1600"
                 height="1000"
-                alt="The Overview: 160 of 176 hours logged in October, split by source; 88 hours in Tempo, 72 not yet, 16 still empty; and a list of what's left: fill two days, one entry without a ticket, review eight draft days, log 72 hours in Tempo."
+                alt="The Month page for October: 11 days in Tempo, 8 with drafts to review, 1 that needs a ticket and 2 still to fill, each with a button for the next step. Below, a calendar in the same colours, with each day's main ticket."
               />
             </picture>
-            <figcaption>Overview: where the month stands, and what's left to do in the order you'd do it.</figcaption>
+            <figcaption>Month: where every day stands, and the next step for each group.</figcaption>
           </figure>
           <div class="gallery">
             <figure class="shot">
@@ -1297,9 +1301,9 @@
                 width="1600"
                 height="1000"
                 loading="lazy"
-                alt="The Days view for Tuesday, October 27: four entries, one of them a four-hour code review without a ticket, highlighted in orange; beside them, the day's meetings with their tickets, ready to use."
+                alt="The Days page for Tuesday, October 27: the day's meetings and commits on the left, the four entries that go to Tempo on the right. Sprint planning has no entry and offers to log one hour. The four-hour code review has no ticket; it is orange and suggests three."
               />
-              <figcaption>Days: fix what blocks Tempo, with that day's meetings and chats beside it.</figcaption>
+              <figcaption>Days: what happened, beside what goes to Tempo.</figcaption>
             </figure>
             <figure class="shot">
               <img
@@ -1313,23 +1317,13 @@
             </figure>
             <figure class="shot">
               <img
-                src="img/timesheet.jpg"
-                width="1600"
-                height="1000"
-                loading="lazy"
-                alt="The Timesheet: a month grid where each day shows its time per source and a bar against eight hours; leave on the 9th in purple, the 29th and 30th in red as still empty."
-              />
-              <figcaption>Timesheet: the month at a glance; drag entries between days.</figcaption>
-            </figure>
-            <figure class="shot">
-              <img
                 src="img/by-ticket.jpg"
                 width="1600"
                 height="1000"
                 loading="lazy"
-                alt="By ticket: ORB-231, Export trips as calendar files, with 5 days and 35 hours 15 minutes, 3 of 5 days already entered in Tempo and ticked off, each row with its duration, description and a copy button."
+                alt="Log in Tempo: a grid with a row per ticket and a column per day, ticks for what is in Tempo and the hours for what is still to log, 72 of 160. Below it, the days of the selected ticket, ORB-231, to copy and tick off; 3 of 5 are entered."
               />
-              <figcaption>By ticket: copy each day into Tempo and tick it off, or send them all.</figcaption>
+              <figcaption>Log in Tempo: send what you reviewed, or copy each day over and tick it off.</figcaption>
             </figure>
           </div>
         </div>
