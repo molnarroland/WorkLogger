@@ -1,0 +1,70 @@
+<table [attr.aria-label]="'ticket.monthTitle' | t">
+  <thead>
+    <tr>
+      <th scope="col" class="ticket">{{ 'ticket.ticket' | t }}</th>
+      @for (c of columns(); track c.day) {
+        <th scope="col" class="day tabular" [class.monday]="c.monday" [title]="c.title">
+          <span aria-hidden="true">{{ c.number }}</span
+          ><span class="sr-only">{{ c.title }}</span>
+        </th>
+      }
+      <th scope="col" class="sum">{{ 'ticket.toLog' | t }}</th>
+      <th scope="col" class="sum">{{ 'ticket.all' | t }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (r of rows(); track r.ticket.key) {
+      @let t = r.ticket;
+      <!-- The row click is for the pointer: the keyboard picks with the heading's button. -->
+      <tr [class.selected]="t.key === selected()" (click)="pick.emit(t.key)">
+        <th scope="row" class="ticket">
+          <span class="name">
+            <button type="button" class="issue-key" [class.missing]="!t.key" [attr.aria-pressed]="t.key === selected()">
+              {{ t.key ?? ('issue.none' | t) }}
+            </button>
+            <span class="what small" [title]="t.days[0]?.description">{{ t.days[0]?.description }}</span>
+          </span>
+        </th>
+        @for (c of columns(); track c.day) {
+          <td class="day tabular" [class.monday]="c.monday">
+            @if (r.byDay.get(c.day); as d) {
+              @if (d.entered) {
+                <span class="entered" [title]="'ticket.cellInTempo' | t: { d: (d.seconds | duration) }"
+                  ><ng-icon name="phosphorCheck" aria-hidden="true" /><span class="sr-only">{{
+                    'ticket.cellInTempo' | t: { d: (d.seconds | duration) }
+                  }}</span></span
+                >
+              } @else {
+                <span
+                  class="open"
+                  [class.missing]="!t.key"
+                  [title]="'ticket.cellToLog' | t: { d: (d.seconds | duration) }"
+                  ><span aria-hidden="true">{{ hours(d.seconds) }}</span
+                  ><span class="sr-only">{{ 'ticket.cellToLog' | t: { d: (d.seconds | duration) } }}</span></span
+                >
+              }
+            }
+          </td>
+        }
+        <td class="sum tabular" [class.left]="t.remainingSeconds > 0" [class.needs-ticket]="!t.key">
+          @if (t.remainingSeconds > 0) {
+            {{ t.remainingSeconds | duration }}
+          } @else {
+            <span class="sn-text-muted">{{ 'ticket.done' | t }}</span>
+          }
+        </td>
+        <td class="sum tabular">{{ t.seconds | duration }}</td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" class="ticket">{{ 'ticket.dayTotal' | t }}</th>
+      @for (c of columns(); track c.day) {
+        <td class="day tabular" [class.monday]="c.monday" [class.late]="c.late">{{ hours(c.logged) }}</td>
+      }
+      <td class="sum tabular">{{ toLog() | duration }}</td>
+      <td class="sum tabular">{{ logged() | duration }}</td>
+    </tr>
+  </tfoot>
+</table>

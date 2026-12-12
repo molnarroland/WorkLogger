@@ -110,3 +110,12 @@ Mockups: https://claude.ai/artifact/7yjp22gfuaqDkFSYixgUuc
 - An entry without a ticket offers up to three tickets (planned, the day's, the period's) and the picker.
 - A draft's comment starts as its description and is saved when the entry is marked reviewed.
 - The bar at the bottom has the next step: ticket, comment, review, send, next day.
+
+**Log in Tempo (done)**
+
+- `ui/ticket-grid` replaces the ticket list: tickets by day, hours to log or a tick, what is left per ticket. Its totals
+  are the backend's (`remainingSeconds`, `DayDto.logged`, `summary.toLog`).
+- The picked ticket's days stay under it for logging by hand. Planned time shows there, not in the grid.
+- Send reviewed to Tempo… is the Week page's `sendRange` for the whole month.
+
+Not started: Month (Overview and Timesheet in one page), and the worded status bar instead of the source dock.

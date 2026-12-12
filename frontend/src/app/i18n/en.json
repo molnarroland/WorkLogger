@@ -124,14 +124,15 @@
   "worklog.delete": "Delete",
   "ticket.monthTitle": "Tickets this month",
   "ticket.entered": "{entered} of {total} ticket-days entered",
-  "ticket.daysNeedTicket": {
-    "one": "{n} day needs a ticket",
-    "other": "{n} days need a ticket"
-  },
-  "ticket.daysAnd": {
-    "one": "{n} day · {text}",
-    "other": "{n} days · {text}"
-  },
+  "ticket.ticket": "Ticket",
+  "ticket.toLog": "To log",
+  "ticket.all": "Total",
+  "ticket.done": "Done",
+  "ticket.dayTotal": "Hours in the day",
+  "ticket.cellInTempo": "{d} in Tempo",
+  "ticket.cellToLog": "{d} to log",
+  "ticket.send": "Send reviewed to Tempo…",
+  "ticket.sendHelp": "Sends the month's reviewed entries, after asking. Days that still have drafts are left out.",
   "ticket.days": {
     "one": "{n} day",
     "other": "{n} days"

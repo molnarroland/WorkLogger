@@ -11,6 +11,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   from the work it overlaps, so the day's total stays the same.
 - **Ticket suggestions** on an entry without a ticket: what Tempo planned for the day, the day's other tickets and the
   project period's, one click each. Choose… opens the ticket picker.
+- **Send reviewed to Tempo…** on Log in Tempo sends the month's reviewed entries, after asking.
 
 ### Changed
 
@@ -20,6 +21,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   next day.
 - **A draft's comment for Tempo starts as its description**. Marking the day or the entry reviewed saves it as it shows,
   so Use the descriptions is gone.
+- **Log in Tempo shows the month as a grid**: a row per ticket, a column per day, with the hours still to log or a tick
+  for what is in Tempo. The picked ticket's days, to copy and tick off, are under it.
 
 ## [0.3.1] - 2026-11-25
 

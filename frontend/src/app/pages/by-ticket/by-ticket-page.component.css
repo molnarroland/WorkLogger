@@ -1,4 +1,4 @@
-/* Layout only; the list pane takes the sidebar material, the separator a theme token. */
+/* Layout only: the grid takes the room it needs, the picked ticket's days sit under it. */
 :host {
   display: flex;
   flex-direction: column;
@@ -7,61 +7,43 @@
 }
 
 .split {
-  display: grid;
-  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
-  flex: 1;
-  min-block-size: 0;
-}
-
-.list-pane {
   display: flex;
-  flex-direction: column;
-  min-block-size: 0;
-  border-inline-end: 1px solid var(--sn-color-border);
-}
-
-.list-head {
-  padding: 0.875rem 0.875rem 0.25rem;
-}
-
-.list-head p {
-  margin: 0;
-}
-
-.list {
   flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
   min-block-size: 0;
-  padding: 0.25rem 0.5rem 0.5rem;
+  padding: 0.5rem 1rem 0;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.grid {
+  flex: 0 1 auto;
+  min-block-size: 10rem;
+}
+
+.detail {
+  display: flex;
+  flex: 1 0 40%;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-block-size: 0;
+  max-block-size: 60%;
+  padding-block-end: 1rem;
   overflow: auto;
 }
 
-.ticket {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem 0.625rem;
-}
-
-/* Secondary text derives from currentColor, so it stays readable on the macOS accent selection. */
-.secondary {
-  opacity: 0.7;
-}
-
-.ticket-top,
 .detail-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.detail {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-block-size: 0;
-  padding: 1.25rem;
-  overflow: auto;
 }
 
 .detail-head {

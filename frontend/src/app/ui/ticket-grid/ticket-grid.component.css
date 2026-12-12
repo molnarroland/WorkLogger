@@ -1,0 +1,164 @@
+/* A table that scrolls inside its box, with the heading, the totals and the tickets always in view. */
+:host {
+  /* Cells stay opaque: rows scroll under the sticky ones. */
+  --solid: var(--sn-color-surface-solid, var(--sn-color-surface));
+  display: block;
+  overflow: auto;
+  border: 1px solid var(--sn-color-stroke);
+  border-radius: var(--sn-radius-surface);
+  background: var(--sn-color-surface);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  padding: 0.25rem 1px;
+  border-block-end: 1px solid var(--sn-color-stroke);
+  background: var(--row, var(--solid));
+  font-weight: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+thead th,
+tfoot th,
+tfoot td {
+  position: sticky;
+  z-index: 1;
+  font-size: var(--sn-font-size-small);
+}
+
+thead th {
+  inset-block-start: 0;
+}
+
+tfoot th,
+tfoot td {
+  inset-block-end: 0;
+  border-block: 1px solid var(--sn-color-stroke);
+  border-block-end: 0;
+  font-weight: var(--sn-font-weight-strong);
+}
+
+/* The ticket takes what the days leave. */
+.ticket {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  min-inline-size: 10rem;
+  max-inline-size: 10rem;
+  padding-inline: 0.75rem 0.5rem;
+  text-align: start;
+}
+
+thead .ticket,
+tfoot .ticket {
+  z-index: 2;
+}
+
+.day {
+  min-inline-size: 1.75rem;
+}
+
+/* A line where each week starts. */
+.monday {
+  border-inline-start: 1px solid var(--sn-color-stroke);
+}
+
+.sum {
+  padding-inline: 0.5rem;
+  text-align: end;
+}
+
+.left {
+  font-weight: var(--sn-font-weight-strong);
+}
+
+.late {
+  color: var(--wl-state-empty);
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  --row: color-mix(in srgb, var(--sn-color-primary) 5%, var(--solid));
+}
+
+tbody tr.selected {
+  --row: color-mix(in srgb, var(--sn-color-primary) 13%, var(--solid));
+}
+
+tbody tr.selected .ticket {
+  box-shadow: inset 3px 0 0 var(--sn-color-primary);
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+button.issue-key {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.issue-key.missing {
+  color: var(--wl-needs-ticket);
+}
+
+button.issue-key:focus-visible {
+  outline: 2px solid var(--sn-color-ring);
+  outline-offset: 2px;
+}
+
+.what {
+  min-inline-size: 0;
+  overflow: hidden;
+  opacity: 0.75;
+  text-overflow: ellipsis;
+}
+
+.entered {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--wl-state-complete);
+}
+
+.open {
+  display: block;
+  padding: 0.125rem 0;
+  border-radius: 4px;
+  background: var(--sn-color-primary);
+  color: var(--sn-color-primary-fg);
+  font-size: var(--sn-font-size-small);
+  font-weight: var(--sn-font-weight-strong);
+}
+
+.open.missing {
+  background: color-mix(in srgb, var(--wl-needs-ticket) 18%, var(--solid));
+  box-shadow: inset 0 0 0 1px var(--wl-needs-ticket);
+  color: var(--sn-color-fg);
+}
+
+@media (forced-colors: active) {
+  .open {
+    border: 1px solid CanvasText;
+  }
+  tbody tr.selected .ticket {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

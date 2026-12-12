@@ -1,40 +1,29 @@
 @if (current(); as g) {
   <div class="split">
-    <aside class="list-pane">
-      <div class="list-head">
-        <h1 class="section-title">{{ 'ticket.monthTitle' | t }}</h1>
-        <p class="sn-text-muted small tabular">
-          {{ 'ticket.entered' | t: { entered: store.progress().entered, total: store.progress().total } }}
-        </p>
-      </div>
-      <div
-        class="list"
-        snSelectable
-        [multiple]="false"
-        [selection]="selection()"
-        (selectionChange)="chosen.set($event)"
-        [attr.aria-label]="'ticket.monthTitle' | t"
+    <div class="bar">
+      <span class="sn-text-muted tabular">{{
+        'ticket.entered' | t: { entered: store.progress().entered, total: store.progress().total }
+      }}</span>
+      <button
+        hlmBtn
+        size="sm"
+        type="button"
+        [title]="'ticket.sendHelp' | t"
+        [disabled]="store.busy() || store.progress().entered === store.progress().total"
+        (click)="send()"
       >
-        @for (t of store.tickets(); track keyOf(t)) {
-          <div class="ticket" snSelectableItem [value]="keyOf(t)" [snSelectableLabel]="t.key ?? ''">
-            <span class="ticket-top">
-              <span class="issue-key" [class.missing]="!t.key">{{ t.key ?? ('issue.none' | t) }}</span>
-              <span class="tabular">{{ t.seconds | duration }}</span>
-            </span>
-            <span class="small truncate secondary">
-              @if (t.key) {
-                {{ 'ticket.daysAnd' | t: { n: t.days.length, text: t.days[0]?.description ?? '' } }}
-              } @else {
-                {{ 'ticket.daysNeedTicket' | t: { n: t.days.length } }}
-              }
-            </span>
-            @if (t.key) {
-              <wl-source-bar [parts]="progress(t)" [scale]="t.days.length" [height]="0.25" />
-            }
-          </div>
-        }
-      </div>
-    </aside>
+        <ng-icon name="phosphorPaperPlaneTilt" aria-hidden="true" /> {{ 'ticket.send' | t }}
+      </button>
+    </div>
+    <wl-ticket-grid
+      class="grid"
+      [tickets]="store.tickets()"
+      [days]="store.data()?.days ?? []"
+      [toLog]="store.summary()?.toLog ?? 0"
+      [logged]="store.summary()?.logged ?? 0"
+      [selected]="g.key"
+      (pick)="chosen.set($event)"
+    />
 
     <section class="detail" [attr.aria-label]="g.key ?? ('issue.none' | t)">
       @if (g.key) {
@@ -42,7 +31,7 @@
           <h2 class="page-title issue-key">{{ g.key }}</h2>
           <span class="buttons">
             <wl-copy-button [label]="'ticket.copyKey' | t" [text]="g.key" />
-            <wl-copy-button [prominent]="true" [label]="'ticket.copyAll' | t" [text]="text()" />
+            <wl-copy-button [label]="'ticket.copyAll' | t" [text]="text()" />
           </span>
         </div>
         <div class="badges tabular">
@@ -87,8 +76,8 @@
                   }
                 </td>
                 <td hlmTd class="nowrap">{{ title(d.day) }}</td>
-                <td hlmTd class="issue-key tabular" [class.struck]="d.entered">
-                  {{ d.seconds | duration }}
+                <td hlmTd class="issue-key tabular">
+                  <span [class.struck]="d.entered">{{ d.seconds | duration }}</span>
                   @if (d.planned) {
                     <span class="planned small sn-text-muted" [snTooltip]="'plans.plannedHelp' | t">
                       {{ 'plans.plannedShort' | t: { d: (d.planned | duration) } }}

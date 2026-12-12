@@ -124,14 +124,15 @@
   "worklog.delete": "Törlés",
   "ticket.monthTitle": "E havi jegyek",
   "ticket.entered": "{entered}/{total} jegy-nap rögzítve",
-  "ticket.daysNeedTicket": {
-    "one": "{n} napnak nincs jegye",
-    "other": "{n} napnak nincs jegye"
-  },
-  "ticket.daysAnd": {
-    "one": "{n} nap · {text}",
-    "other": "{n} nap · {text}"
-  },
+  "ticket.ticket": "Jegy",
+  "ticket.toLog": "Rögzítendő",
+  "ticket.all": "Összesen",
+  "ticket.done": "Kész",
+  "ticket.dayTotal": "A nap órái",
+  "ticket.cellInTempo": "{d} a Tempóban",
+  "ticket.cellToLog": "{d} rögzítendő",
+  "ticket.send": "Átnézettek küldése a Tempóba…",
+  "ticket.sendHelp": "Kérdés után elküldi a hónap átnézett bejegyzéseit. A még vázlatot tartalmazó napok kimaradnak.",
   "ticket.days": {
     "one": "{n} nap",
     "other": "{n} nap"
