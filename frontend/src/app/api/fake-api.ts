@@ -696,7 +696,7 @@ export class FakeApi implements Api {
     const work = logs.find(
       (w) =>
         w.day === meeting.day &&
-        !['meeting', 'chat', 'absence'].includes(w.source) &&
+        !['meeting', 'chat', 'absence', 'manual'].includes(w.source) &&
         Date.parse(w.start) <= from &&
         Date.parse(w.start) + w.duration * 1000 > from,
     );

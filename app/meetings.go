@@ -45,11 +45,15 @@ func (s *Service) Meetings(from, to string) (MeetingsDTO, error) {
 	return meetingsDTO(meetingRows(b, list, logs, records, s.today()), s.Days), nil
 }
 
-// meetingRows is the meetings with what the rules make of them. Meetings on leave and those still to come are never
-// unlogged: the builder doesn't log the first, and the second may not happen.
+// meetingRows is the meetings with what the rules make of them. Meetings on leave, on days already in Tempo and still
+// to come are never unlogged: the builder doesn't log the first, the second are closed, and the third may not happen.
 func meetingRows(b core.Builder, list []core.Meeting, logs []core.Worklog, records map[string]*core.DayRecord, today string) []view.MeetingRow {
 	logged := map[string]bool{}
+	closed := map[string]bool{} // every entry of the day is exported
 	for _, w := range logs {
+		if others, seen := closed[w.Day]; !seen || others {
+			closed[w.Day] = exported(w)
+		}
 		for _, r := range w.Refs() {
 			logged[r] = true
 		}
@@ -60,7 +64,7 @@ func meetingRows(b core.Builder, list []core.Meeting, logs []core.Worklog, recor
 		leave := records[day] != nil && records[day].Status == core.DayLeave
 		rows = append(rows, view.MeetingRow{
 			Meeting: m, IssueKey: b.MeetingIssue(m), SkippedByKeyword: b.SkippedByKeyword(m),
-			Unlogged: !logged[m.ID] && !b.IsSkipped(m) && m.End.After(m.Start) && !leave && day <= today,
+			Unlogged: !logged[m.ID] && !b.IsSkipped(m) && m.End.After(m.Start) && !leave && !closed[day] && day <= today,
 		})
 	}
 	return rows

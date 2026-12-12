@@ -41,7 +41,14 @@ type Story = StoryObj<DayTimelineComponent>;
 
 /** The 27th: a manual entry without a ticket, and a sprint planning no entry covers. */
 export const NeedsTicket: Story = {};
-export const InTempo: Story = { args: { ...on('2026-10-14'), canUse: false } };
+/** A day in Tempo is closed: its design review has no entry, and none is offered. */
+export const InTempo: Story = {
+  args: { ...on('2026-10-14'), canUse: false },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Design review: booking flow')).toBeVisible();
+    await expect(canvas.queryByText('No entry for it')).toBeNull();
+  },
+};
 export const Selected: Story = { args: { selected: logsOn('2026-10-27')[1].id } };
 export const NoEntries: Story = { args: on('2026-10-29') };
 export const Hungarian: Story = { parameters: { lang: 'hu' } };

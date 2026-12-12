@@ -283,16 +283,16 @@ func (b Builder) MeetingWorklog(m Meeting) Worklog {
 }
 
 // SplitOut takes the time of entry out of the work it overlaps and returns the entries that changed (locked, like any
-// edit). Only estimated work gives time: meetings, chats and leave have their own, and what is in Tempo stays. Each
-// keeps at least minimum seconds, so when the work is too short the day grows by the rest. Work that starts inside
-// the entry moves to its end; work that starts earlier only gets shorter, as blocks the builder places around
+// edit). Meetings, chats, leave and entries made by hand keep their time, and what is in Tempo stays. Each entry keeps
+// at least minimum seconds, so when the work is too short the day grows by the rest. Work that starts inside the entry
+// moves to its end; work that starts earlier only gets shorter, as blocks the builder places around
 // meetings do.
 func SplitOut(logs []Worklog, entry Worklog, minimum int) []Worklog {
 	var changed []Worklog
 	left := entry.Duration
 	for _, w := range logs {
 		switch w.Source {
-		case SourceMeeting, SourceChat, SourceAbsence:
+		case SourceMeeting, SourceChat, SourceAbsence, SourceManual:
 			continue
 		default:
 		}

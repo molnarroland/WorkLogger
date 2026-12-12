@@ -538,10 +538,10 @@ func TestSplitOut(t *testing.T) {
 	}{
 		{"work that starts with the meeting moves to its end", []core.Worklog{entry(1, "10:00", 4*3600, core.SourceGit, core.StatusDraft)}, "11:00", []int{3 * 3600}},
 		{"work around the meeting only gets shorter", []core.Worklog{entry(1, "09:00", 4*3600, core.SourceGit, core.StatusDraft)}, "09:00", []int{3 * 3600}},
-		{"work keeps its minimum", []core.Worklog{entry(1, "09:30", 3600, core.SourceManual, core.StatusDraft)}, "09:30", []int{g}},
+		{"work keeps its minimum", []core.Worklog{entry(1, "09:30", 3600, core.SourceGit, core.StatusDraft)}, "09:30", []int{g}},
 		{"the rest comes from the next", []core.Worklog{entry(1, "09:30", 2700, core.SourceGit, core.StatusDraft), entry(2, "10:15", 7200, core.SourceJira, core.StatusReviewed)}, "09:30", []int{g, 7200 - 1800}},
 		{"work elsewhere in the day stays", []core.Worklog{entry(1, "11:00", 3600, core.SourceGit, core.StatusDraft), entry(2, "09:00", 3600, core.SourceGit, core.StatusDraft)}, "", nil},
-		{"meetings, chats and leave have their own time", []core.Worklog{entry(1, "10:00", 7200, core.SourceMeeting, core.StatusDraft), entry(2, "10:00", 7200, core.SourceChat, core.StatusDraft), entry(3, "08:00", 8*3600, core.SourceAbsence, core.StatusDraft)}, "", nil},
+		{"meetings, chats, leave and entries made by hand keep their time", []core.Worklog{entry(1, "10:00", 7200, core.SourceMeeting, core.StatusDraft), entry(2, "10:00", 7200, core.SourceChat, core.StatusDraft), entry(3, "08:00", 8*3600, core.SourceAbsence, core.StatusDraft), entry(4, "10:00", 7200, core.SourceManual, core.StatusDraft)}, "", nil},
 		{"what is in Tempo stays", []core.Worklog{entry(1, "09:00", 4*3600, core.SourceGit, core.StatusExported)}, "", nil},
 	}
 	for _, c := range cases {

@@ -153,6 +153,12 @@ func TestLogMeeting(t *testing.T) {
 	if u := unlogged(); !u["plan"] || u["off"] {
 		t.Errorf("before: %v", u)
 	}
+	// A day that is all in Tempo is closed.
+	must(t, s.SetEntered([]int64{work}, true))
+	if u := unlogged(); u["plan"] {
+		t.Error("a day in Tempo offers its meeting")
+	}
+	must(t, s.SetEntered([]int64{work}, false))
 	// Logging it twice makes one entry and takes its time once.
 	must(t, s.LogMeeting("plan"))
 	must(t, s.LogMeeting("plan"))
