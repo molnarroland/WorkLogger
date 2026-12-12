@@ -369,7 +369,7 @@
 }
 
 .tasks-badge.failed {
-  color: var(--sn-color-danger);
+  color: var(--sn-color-danger-text);
 }
 
 /* The pager's steps: how many days the arrow moves (±1 a day, ±7 a week, ±30 a month), as a badge on its corner. */

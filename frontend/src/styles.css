@@ -28,6 +28,8 @@ body {
   --wl-state-ready: color-mix(in srgb, var(--sn-color-success) 50%, var(--sn-color-primary));
   --wl-state-partial: var(--sn-color-warning);
   --wl-state-empty: var(--sn-color-danger);
+  /* The same as text: the fill red is too dark to read in dark mode. */
+  --wl-state-empty-text: var(--sn-color-danger-text);
   --wl-state-extra: var(--sn-color-primary);
   --wl-state-idle: var(--sn-color-fg-muted);
   --wl-state-leave: var(--sn-color-category-4);

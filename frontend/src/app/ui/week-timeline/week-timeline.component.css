@@ -72,7 +72,7 @@
 }
 
 .sum.short {
-  color: var(--wl-state-empty);
+  color: var(--wl-state-empty-text);
 }
 
 .dot {

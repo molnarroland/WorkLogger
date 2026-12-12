@@ -81,7 +81,7 @@ tfoot .ticket {
 }
 
 .late {
-  color: var(--wl-state-empty);
+  color: var(--wl-state-empty-text);
 }
 
 tbody tr {

@@ -67,7 +67,7 @@
 }
 
 .bad {
-  color: var(--sn-color-danger);
+  color: var(--sn-color-danger-text);
 }
 
 @media (max-width: 44rem) {

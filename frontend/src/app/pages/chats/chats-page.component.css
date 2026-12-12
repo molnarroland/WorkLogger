@@ -89,5 +89,5 @@
 }
 
 .error {
-  color: var(--sn-color-danger);
+  color: var(--sn-color-danger-text);
 }

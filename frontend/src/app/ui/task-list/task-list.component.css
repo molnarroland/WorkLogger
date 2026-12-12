@@ -52,7 +52,7 @@
 
 .failed .icon,
 .failed .message {
-  color: var(--sn-color-danger);
+  color: var(--sn-color-danger-text);
 }
 
 .ok {
