@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/molnarroland/WorkLogger/internal/core"
 	"github.com/molnarroland/WorkLogger/internal/git"
@@ -119,7 +120,7 @@ func TestCollectAndEdit(t *testing.T) {
 	}
 	added, err := s.AddWorklog("2026-03-03")
 	must(t, err)
-	if added.Start != rfc(ts.At("2026-03-03", "13:00")) || added.Source != "manual" {
+	if !startsAt(added, "2026-03-03", "13:00") || added.Source != "manual" {
 		t.Errorf("manual entry goes after the last one: %+v", added)
 	}
 	must(t, s.MoveWorklogs([]int64{added.ID}, "2026-03-04"))
@@ -128,13 +129,19 @@ func TestCollectAndEdit(t *testing.T) {
 	must(t, s.Rebuild("2026-03-01", "2026-03-31")) // both are locked now: nothing is rebuilt over them
 	m, _ = s.Month("2026-03")
 	if len(m.Worklogs) != 2 || m.Worklogs[0].Status != "exported" || m.Worklogs[1].Day != "2026-03-04" ||
-		*m.Worklogs[1].IssueKey != "INT-12" || m.Worklogs[1].Start != rfc(ts.At("2026-03-04", "09:00")) {
+		*m.Worklogs[1].IssueKey != "INT-12" || !startsAt(m.Worklogs[1], "2026-03-04", "09:00") {
 		t.Errorf("after edits and rebuild: %+v", m.Worklogs)
 	}
 	text, _ := s.ExportText([]int64{w.ID, added.ID})
 	if !strings.Contains(text, "| 1 | PROJ-1 | 09:00 | 4h |") {
 		t.Errorf("export:\n%s", text)
 	}
+}
+
+// startsAt compares the moment: the service writes times in the machine's zone, which needn't be the tests' one.
+func startsAt(w WorklogDTO, day, hm string) bool {
+	start, err := time.Parse(time.RFC3339, w.Start)
+	return err == nil && start.Equal(ts.At(day, hm))
 }
 
 func TestSettingsKeepMacOnlyKeys(t *testing.T) {
