@@ -117,7 +117,7 @@ func CollectHRmaster(ctx context.Context, page core.PageDriver, base string, mon
 		}
 		if r.Error == "no-calendar" {
 			// What the page showed instead, for the activity console and the status line.
-			return nil, fmt.Errorf("%s (page %s, calendar panel found: %v, month label: %q).",
+			return nil, fmt.Errorf("%s (page %s, calendar panel found: %v, month label: %q)",
 				hrMessage(r.Error, r.Label, m), r.URL, r.Panel, r.Label)
 		}
 		if r.Error != "" {

@@ -73,3 +73,7 @@
   text-align: center;
   pointer-events: none;
 }
+
+.count::before {
+  content: attr(data-count);
+}

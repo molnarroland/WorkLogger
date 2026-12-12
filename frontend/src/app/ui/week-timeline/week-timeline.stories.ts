@@ -11,10 +11,10 @@ const week = (day: string) => {
 const meta: Meta<WeekTimelineComponent> = {
   title: 'UI/Week timeline',
   component: WeekTimelineComponent,
-  args: { ...week('2026-10-27'), today: '2026-10-30', open: fn() },
+  args: { ...week('2026-10-27'), today: '2026-10-30', open: fn(), openEntry: fn() },
   render: (args) => ({
     props: args,
-    template: `<wl-week-timeline style="height: 40rem" [days]="days" [logs]="logs" [today]="today" (open)="open($event)" />`,
+    template: `<wl-week-timeline style="height: 40rem" [days]="days" [logs]="logs" [today]="today" (open)="open($event)" (openEntry)="openEntry($event)" />`,
   }),
 };
 export default meta;
@@ -32,7 +32,16 @@ export const Dark: Story = { globals: { scheme: 'dark' } };
 
 export const OpenADay: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /^No issue Code review/ }));
+    await userEvent.click(canvas.getByRole('button', { name: /^Tue 27/ }));
     await expect(args.open).toHaveBeenCalledWith('2026-10-27');
+  },
+};
+/** An entry's block opens its day with the entry selected. */
+export const OpenAnEntry: Story = {
+  play: async ({ canvas, userEvent, args }) => {
+    const entry = args.logs.find((w) => w.needsIssue)!;
+    await userEvent.click(canvas.getByRole('button', { name: /^No issue Code review/ }));
+    await expect(args.openEntry).toHaveBeenCalledWith({ day: '2026-10-27', id: entry.id });
+    await expect(args.open).not.toHaveBeenCalled();
   },
 };

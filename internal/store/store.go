@@ -11,8 +11,8 @@ import (
 	"github.com/molnarroland/WorkLogger/internal/core"
 
 	"github.com/ncruces/go-sqlite3"
-	"github.com/ncruces/go-sqlite3/driver" // pure Go (SQLite translated from Wasm), no cgo
-	_ "github.com/ncruces/go-sqlite3/vfs/adiantum"
+	"github.com/ncruces/go-sqlite3/driver"         // pure Go (SQLite translated from Wasm), no cgo
+	_ "github.com/ncruces/go-sqlite3/vfs/adiantum" // registers the "adiantum" VFS that encrypts the database (encrypt.go)
 )
 
 type queryer interface {

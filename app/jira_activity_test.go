@@ -47,9 +47,9 @@ func TestBuildJiraFeed(t *testing.T) {
 		act("11:05", "PROJ-1", "change", "Attachment", "trace.log", ""),
 		act("11:10", "PROJ-1", "change", "assignee", "Me", ""),
 	}
-	log := func(id int64, hm string, min int, key *string) core.Worklog {
+	log := func(id int64, hm string, minutes int, key *string) core.Worklog {
 		return core.Worklog{
-			ID: id, Day: "2026-03-03", Start: ts.At("2026-03-03", hm), Duration: min * 60, IssueKey: key,
+			ID: id, Day: "2026-03-03", Start: ts.At("2026-03-03", hm), Duration: minutes * 60, IssueKey: key,
 			Source: core.SourceGit, Status: core.StatusDraft,
 		}
 	}

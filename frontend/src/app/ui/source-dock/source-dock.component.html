@@ -25,7 +25,8 @@
   >
     <ng-icon [name]="sideIcon(it.icon, it.id === active())" aria-hidden="true" />
     @if (it.count) {
-      <span class="count tabular" aria-hidden="true">{{ it.count > 99 ? '99+' : it.count }}</span>
+      <!-- Drawn by CSS: the button's name has the exact count, which "99+" would contradict. -->
+      <span class="count tabular" aria-hidden="true" [attr.data-count]="it.count > 99 ? '99+' : it.count"></span>
     }
   </button>
 </ng-template>

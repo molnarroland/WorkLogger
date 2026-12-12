@@ -126,11 +126,11 @@ func (s *Service) CheckEmail(profileID string) ([]tempo.Line, error) {
 	defer sess.Close()
 	yes := true
 	lines := []tempo.Line{{Title: signIn, Detail: "Signed in to " + imap.Address(p.URL) + ".", OK: &yes}}
-	if name, err := sess.FindSent(); err != nil {
+	name, err := sess.FindSent()
+	if err != nil {
 		return append(lines, tempo.Line{Title: sent, Detail: err.Error(), OK: &no}), nil
-	} else {
-		return append(lines, tempo.Line{Title: sent, Detail: "Reading \"" + name + "\" (read-only).", OK: &yes}), nil
 	}
+	return append(lines, tempo.Line{Title: sent, Detail: "Reading \"" + name + "\" (read-only).", OK: &yes}), nil
 }
 
 // ── Email page ──────────────────────────────────────────────────────────────

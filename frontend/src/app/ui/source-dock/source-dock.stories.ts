@@ -7,7 +7,7 @@ const meta: Meta<SourceDockComponent> = {
   args: {
     active: 'meetings',
     items: [
-      { id: 'repositories', label: 'pane.repositories', icon: 'phosphorHardDrive', count: 2 },
+      { id: 'repositories', label: 'pane.repositories', icon: 'phosphorGitBranch', count: 2 },
       { id: 'meetings', label: 'pane.meetings', icon: 'phosphorUsers', count: 4 },
       { id: 'sessions', label: 'pane.sessions', icon: 'phosphorClock', count: 0 },
       { id: 'chats', label: 'pane.chats', icon: 'phosphorChats', count: 12 },

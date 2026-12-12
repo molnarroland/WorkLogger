@@ -47,7 +47,7 @@ var appID = func() string {
 		return "WorkLogger"
 	}
 	for _, r := range p {
-		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_') {
+		if (r < 'a' || r > 'z') && (r < 'A' || r > 'Z') && (r < '0' || r > '9') && r != '-' && r != '_' {
 			log.Fatalf("WORKLOGGER_PROFILE may only hold letters, digits, - and _: %q", p)
 		}
 	}
