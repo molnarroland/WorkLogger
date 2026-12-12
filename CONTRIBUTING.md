@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Go (the version in `go.mod`), Node 24, [Task](https://taskfile.dev) and the
+You need Go (the version in `go.mod`), Node 26, [Task](https://taskfile.dev) and the
 [Wails v3 CLI](https://v3alpha.wails.io/). Then:
 
 ```sh

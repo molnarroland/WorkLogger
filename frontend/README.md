@@ -4,7 +4,7 @@ The Angular app inside the WorkLogger window. In the app it talks to the Go back
 in a plain browser it runs against `FakeApi`, an in-memory backend with a sample month, so most UI work needs no Go
 at all. How it fits together: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-Needs Node 24 (`.nvmrc` at the repository root). After `npm ci`:
+Needs Node 26 (`.nvmrc` at the repository root). After `npm ci`:
 
 | Command | What it does |
 | --- | --- |

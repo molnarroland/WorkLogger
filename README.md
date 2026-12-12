@@ -80,7 +80,7 @@ WorkLogger grew out of one team's month ends. Some parts are general, some are n
 
 ## Build from source
 
-You need Go 1.26 or later (it fetches the pinned 1.27.5 toolchain), Node 24, [Task](https://taskfile.dev) and the Wails CLI
+You need Go 1.26 or later (it fetches the pinned 1.27.5 toolchain), Node 26, [Task](https://taskfile.dev) and the Wails CLI
 (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0`). On Linux, also the GTK 4 and WebKitGTK 6.0
 development packages.
 
